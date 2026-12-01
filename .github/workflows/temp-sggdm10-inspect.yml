@@ -12,8 +12,14 @@ jobs:
   transfer:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out exact repository branch
+      - name: Check out only the uploaded desktop package
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            ARCHIVES 8-30-2026/SGG/sggdm/SGG_DM_1.0_COMPLETE_DESKTOP.zip
+          sparse-checkout-cone-mode: false
       - name: Stage and verify the uploaded desktop package
         shell: bash
         run: |
