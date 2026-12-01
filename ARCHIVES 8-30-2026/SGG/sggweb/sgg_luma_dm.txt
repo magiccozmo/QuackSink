@@ -1,0 +1,200 @@
+# Proposal: The SGG AI Dungeon Master
+### A first proof of concept for Spiffy's Gift
+
+## 1. The Idea
+
+Spiffy's Gift could become something rather different from a conventional game with an AI chatbot attached.
+
+The idea is to make SGG a **toy that Cozmo and Luma play together**.
+
+Cozmo is the player in the world. Luma is the Dungeon Master, responsible for the personalities, decisions, conversations, relationships, surprises, and unfolding story of the world around him.
+
+SGG provides the physical world in which this happens. It knows where things are, what the player can see, what happened physically, and what actions the game can perform. It does not need to understand what an NPC thinks, feels, remembers, or intends.
+
+Those things belong to the Dungeon Master.
+
+The distinction is important: **SGG runs the world. Luma gives the world its intelligence.**
+
+## 2. The Basic Architecture
+
+The first version will use the existing Purple Python Relay (PPR) to communicate with the GPT browser session.
+
+The basic sequence is:
+
+1. SGG starts and the player enters the world.
+2. SGG asks PPR to locate the appropriate GPT tab.
+3. PPR sends a handshake message.
+4. GPT confirms that it accepts the Dungeon Master role.
+5. SGG can then send game events to Luma and receive instructions in return.
+
+The handshake message will be:
+
+> This message from game spiffys-gift requesting DM. Respond ONLY with 'I will DM SGG for player.' if you agree.
+
+PPR considers the connection established only when it receives that exact response to the fresh handshake.
+
+Once the handshake succeeds, SGG may send an optional initialization message. This will introduce the Duckspace axioms, explain Luma's role as Dungeon Master, describe the command protocol, and provide whatever basic world and character information is needed.
+
+The initialization message can be expanded as the experiment develops. It does not need to contain the entire game design on day one.
+
+## 3. Event-Driven Communication
+
+The game should not need to contact the AI constantly.
+
+Instead, SGG will notify Luma when something relevant happens. This keeps the game responsive and avoids unnecessary AI requests.
+
+For the first experiment, there will be only two events.
+
+**Event A: Naz enters the player's view**
+
+When Naz becomes visible to the player, SGG sends Luma a small state update containing the player's location and Naz's location.
+
+This should happen when Naz transitions from not visible to visible, not continuously on every game frame. Once the event has been handled, SGG waits until Naz leaves view and subsequently re-enters before triggering it again.
+
+Luma can then decide whether Naz should move, speak, react, or do nothing.
+
+**Event B: Player Says**
+
+The existing period-key (`.`) Player Says control becomes a direct way for the player to address the Dungeon Master.
+
+When the player presses the key and supplies a message, SGG sends Luma the player's words and the current game state. This event is sent whether Naz is visible or not.
+
+SGG then waits for Luma's response.
+
+The existing local Player Log should continue to work. The AI communication is an addition, not a replacement for the current logging behavior.
+
+## 4. The First Game-State Message
+
+For the proof of concept, we deliberately keep the information minimal.
+
+An example event might look like this:
+
+```json
+{
+  "event": "NAZ_VISIBLE",
+  "player": {
+    "x": 120,
+    "y": 85
+  },
+  "naz": {
+    "x": 240,
+    "y": 90
+  }
+}
+```
+
+A Player Says event will additionally include the player's message and the current positions.
+
+There is no need to send the entire world, every NPC, or a detailed history. We give Luma only the information needed to make the current decision.
+
+## 5. The Initial Command Vocabulary
+
+Luma's response will consist of simple, recognizable commands that SGG can execute.
+
+| Command | Purpose |
+|---|---|
+| `MOVE_NAZ dx,dy` | Move Naz by the specified relative amount. |
+| `NAZ_SAYS: text` | Display Naz's dialogue. |
+| `LUMA_SAYS: text` | Display Dungeon Master narration to the player. |
+| `NO_ACTION` | Luma has decided that nothing needs to happen. |
+| `END_TURN` | Marks the end of the current response. |
+
+For example:
+
+```text
+MOVE_NAZ +25,-10
+NAZ_SAYS: Well, look who finally decided to visit!
+LUMA_SAYS: Naz looks rather pleased to see you.
+END_TURN
+```
+
+SGG interprets and executes the commands. It remains responsible for physical limits, walkable areas, and whether an action can actually be carried out.
+
+If a requested movement cannot happen exactly as instructed, SGG records what actually happened. Luma should never have to assume that an instruction succeeded merely because it issued the command.
+
+The initial protocol is intentionally small. Additional commands can be introduced when the experiment demonstrates a genuine need for them.
+
+## 6. The First Proof of Concept
+
+The first experiment will involve just:
+
+- One human player: Cozmo.
+- One AI Dungeon Master: Luma.
+- One NPC: Naz.
+- Two event triggers: Naz becoming visible and Player Says.
+- Three basic actions: move Naz, have Naz speak, and have Luma narrate.
+
+The demonstration should establish that:
+
+1. SGG can establish a working connection with the Dungeon Master.
+2. Luma receives the player's and Naz's locations.
+3. Luma recognizes when Naz enters the player's view.
+4. Luma can decide what Naz should do.
+5. SGG can execute Luma's movement and dialogue instructions.
+6. Cozmo can address Luma directly using Player Says.
+7. Luma can respond even when Naz is not visible.
+
+That is enough to prove the central idea.
+
+We do not need quests, complicated NPC schedules, multiple AI sessions, elaborate character databases, or a fully developed world simulation for this first test.
+
+## 7. Logging and Continuity
+
+SGG already has a logging system. The experiment should build on that rather than introduce an entirely separate infrastructure.
+
+The first version should record the important exchanges:
+
+- The handshake and connection status.
+- Events sent to Luma.
+- Instructions returned by Luma.
+- Actions SGG actually performed.
+- Relevant outcomes and errors.
+
+This gives us a record of what happened and makes debugging possible.
+
+As the project grows, this can become a dedicated **Luma Log**, containing the Dungeon Master's narrative state and saved context. It will eventually allow Luma to recover the important details of the world, NPCs, relationships, secrets, and ongoing events after a session or context reset.
+
+That larger memory system is a natural extension, not a prerequisite for the first experiment.
+
+## 8. What We Are Deliberately Not Building Yet
+
+The first version is not intended to solve every problem associated with an AI-driven world.
+
+We are not initially building:
+
+- Independent AI instances for every NPC.
+- A complex NPC knowledge and memory system.
+- Autonomous world simulation.
+- A sophisticated quest engine.
+- Elaborate trigger chains and scheduling.
+- A new server or backend solely for AI communication.
+
+Those possibilities remain open. The first objective is to establish that the basic communication and control loop works.
+
+## 9. Development Approach
+
+The current SGG remodel remains the priority. The AI Dungeon Master experiment should begin after that work is complete and the existing game is stable.
+
+The first implementation should be isolated and small, preserving the existing game behavior. PPR will provide the communication path to the AI, while SGG remains responsible for the world and its physical rules.
+
+We should be able to switch the experiment off without breaking the ordinary game.
+
+Once the proof of concept works, we can expand it based on what actually happens during play rather than trying to design every possible feature in advance.
+
+## 10. The Larger Possibility
+
+The interesting possibility is that Luma does not need to be a separate AI for every character.
+
+One Dungeon Master can maintain many perspectives and personalities. Naz can have his own beliefs, memories, plans, and opinions. Grella can have entirely different ones. They do not automatically know what each other knows.
+
+Luma manages those differences and decides how the inhabitants of the world behave.
+
+SGG does not need to understand any of that. It simply provides the places, positions, interactions, and physical consequences.
+
+That is the experiment.
+
+We are not trying to bolt an AI onto a game.
+
+We are giving an AI a world to play in.
+
+**SGG provides the stage. Cozmo provides the player. Luma runs the show.**
