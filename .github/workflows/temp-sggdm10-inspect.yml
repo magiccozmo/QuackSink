@@ -1,0 +1,34 @@
+name: Temporary SGG_DM 1.0 inspection transfer
+
+on:
+  push:
+    branches:
+      - temp/sggdm10-inspect-20261201
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact repository branch
+        uses: actions/checkout@v4
+      - name: Stage and verify the uploaded desktop package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p transfer
+          SOURCE='ARCHIVES 8-30-2026/SGG/sggdm/SGG_DM_1.0_COMPLETE_DESKTOP.zip'
+          test -s "$SOURCE"
+          cp "$SOURCE" transfer/
+          unzip -t "transfer/SGG_DM_1.0_COMPLETE_DESKTOP.zip"
+          stat -c '%n %s bytes' transfer/SGG_DM_1.0_COMPLETE_DESKTOP.zip | tee transfer/FILE_SIZE.txt
+          sha256sum transfer/SGG_DM_1.0_COMPLETE_DESKTOP.zip | tee transfer/SHA256SUMS.txt
+      - name: Upload verified package as temporary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SGG_DM_1.0_DESKTOP_INSPECTION
+          path: transfer/
+          retention-days: 1
+          if-no-files-found: error
