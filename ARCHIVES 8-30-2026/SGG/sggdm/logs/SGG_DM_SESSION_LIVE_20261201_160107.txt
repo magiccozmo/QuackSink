@@ -1,0 +1,2053 @@
+SPIFFY'S GIFT — PRIVATE SGG_DM LIVE SESSION LOG
+Version: SGG_DM_1.0d
+Started: 2026-12-01T16:01:07-05:00
+Privacy: local file only; not sent to any server or Global Usage Log.
+==============================================================================
+
+[2026-12-01T16:01:07-05:00] [SESSION START]
+SGG_DM 1.0d private Dungeon Master session log started. session_id=bdd8b042-6d5c-47be-accf-02894ebc1479
+
+[2026-12-01T16:01:07-05:00] [ENVIRONMENT]
+Python=3.12.10; platform=win32; source_dir=D:\sgg_dm\SGG_DM_1.0d
+
+[2026-12-01T16:01:07-05:00] [LIVE LOG FILE]
+D:\sgg_dm\SGG_DM_1.0d\SGG_DM_LOGS\SGG_DM_SESSION_LIVE_20261201_160107.txt
+
+[2026-12-01T16:01:07-05:00] [BROWSER SELECTED AT STARTUP]
+{
+  "provider": "Gemini",
+  "title": "QuackSink Relay Core Initialization - Google Gemini",
+  "url": "https://gemini.google.com/u/1/app/20e10c2c3ba87dfb"
+}
+
+[2026-12-01T16:01:10-05:00] [CONTROLLER]
+Player entered the continuous world; starting the selected LLM handshake.
+
+[2026-12-01T16:01:10-05:00] [CONTROLLER]
+Dungeon Master controller worker started.
+
+[2026-12-01T16:01:10-05:00] [BROWSER TARGET]
+{"provider": "Gemini", "title": "QuackSink Relay Core Initialization - Google Gemini", "url": "https://gemini.google.com/u/1/app/20e10c2c3ba87dfb"}
+
+[2026-12-01T16:01:10-05:00] [COMPOSER READY]
+Provider=Gemini; wait_ms=0.0
+
+[2026-12-01T16:01:10-05:00] [HANDSHAKE PROMPT]
+This message from game spiffys-gift requesting DM. Respond ONLY with "I will DM SGG for player." if you agree.
+
+[2026-12-01T16:01:20-05:00] [HANDSHAKE RESPONSE]
+I will DM SGG for player.
+
+[2026-12-01T16:01:20-05:00] [TIMING]
+{"phase": "handshake", "provider": "Gemini", "composer_probe_ms": 15.0, "baseline_capture_ms": 375.0, "prompt_submit_ms": 796.0, "submit_to_busy_signal_ms": 547.0, "observed_busy_window_ms": 2719.0, "submit_to_ready_ms": 3266.0, "response_stabilize_ms": 5563.0, "total_provider_roundtrip_ms": 10219.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement."}
+
+[2026-12-01T16:01:20-05:00] [SHORT INITIALIZATION PROMPT]
+You have accepted the role of Dungeon Master for Spiffy's Gift (SGG).
+You are speaking directly with the human player through the SGG_DM desktop application.
+SGG is the physical game world. You are responsible for the fictional intelligence:
+NPC personalities, dialogue, intentions, relationships, secrets, mysteries, and story.
+Do not assume an NPC knows something unless the game state or your established story says so.
+
+This first experiment supports one active NPC named Naz. SGG will send you discrete events,
+not continuous frame updates. The first event is NAZ_VISIBLE when Naz enters the player's view.
+The second is PLAYER_SAYS when the player submits a message with the period-key composer.
+PLAYER_SAYS is sent whether Naz is visible or not.
+
+Return ONLY these machine-readable commands, one command per line:
+MOVE_NAZ dx,dy       Move Naz by a relative world-coordinate delta.
+NAZ_SAYS: text       Make Naz speak the text.
+LUMA_SAYS: text      Show Dungeon Master narration to the player.
+NO_ACTION            Do nothing for this event.
+END_TURN             End your response. Always include this final line.
+
+You may combine commands in one response. Do not use Markdown, code fences, explanations,
+JSON, or commands not listed above. One dialogue command occupies one line. Movement is
+measured in world coordinate units, not screen pixels. SGG checks walkmesh and reports the
+actual movement; never assume a requested movement succeeded. Use NO_ACTION when nothing
+needs to happen. Do not invent game commands or attempt to control the game by other means.
+
+Current known fact: Naz is an NPC in BritRun City (city_exterior), initially near x=3100,
+y=1220. The event message always contains the authoritative current player/Naz locations.
+Build the story creatively, but respect the physical facts SGG sends you.
+
+[2026-12-01T16:01:30-05:00] [SHORT INITIALIZATION RESPONSE]
+NO_ACTION
+END_TURN
+
+[2026-12-01T16:01:30-05:00] [TIMING]
+{"phase": "short_initialization", "provider": "Gemini", "composer_probe_ms": 15.0, "baseline_capture_ms": 375.0, "prompt_submit_ms": 1813.0, "submit_to_busy_signal_ms": 687.0, "observed_busy_window_ms": 2141.0, "submit_to_ready_ms": 2828.0, "response_stabilize_ms": 4547.0, "total_provider_roundtrip_ms": 9609.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement."}
+
+[2026-12-01T16:01:37-05:00] [PLAYER SAYS]
+Player opened the private Player Says composer.
+
+[2026-12-01T16:01:43-05:00] [GAME EVENT]
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "3130e545-e5b1-4ece-82df-c02ea793e4bd",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:01:43-05:00",
+  "player": {
+    "layer": "countryside",
+    "x": 1070.0,
+    "y": 1010.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3100.0,
+    "y": 1220.0,
+    "visible": false
+  },
+  "recent_execution_results": [],
+  "player_says": "yay, connected"
+}
+
+[2026-12-01T16:01:43-05:00] [TURN STATE]
+Waiting for Dungeon Master response to PLAYER_SAYS; gameplay input and world updates are paused.
+
+[2026-12-01T16:01:43-05:00] [EVENT QUEUE TIMING]
+{"event": "PLAYER_SAYS", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:01:43-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "3130e545-e5b1-4ece-82df-c02ea793e4bd",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:01:43-05:00",
+  "player": {
+    "layer": "countryside",
+    "x": 1070.0,
+    "y": 1010.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3100.0,
+    "y": 1220.0,
+    "visible": false
+  },
+  "recent_execution_results": [],
+  "player_says": "yay, connected"
+}
+
+[2026-12-01T16:01:52-05:00] [RAW DM RESPONSE]
+LUMA_SAYS: The relay hums awake out in the countryside, carrying your voice across the miles toward BritRun City.
+END_TURN
+
+[2026-12-01T16:01:52-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "PLAYER_SAYS", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 0.0, "baseline_capture_ms": 375.0, "prompt_submit_ms": 1969.0, "submit_to_busy_signal_ms": 656.0, "observed_busy_window_ms": 2172.0, "submit_to_ready_ms": 2828.0, "response_stabilize_ms": 4078.0, "total_provider_roundtrip_ms": 9281.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 9281.0, "outbox_replay": false}
+
+[2026-12-01T16:01:52-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "LUMA_SAYS",
+      "text": "The relay hums awake out in the countryside, carrying your voice across the miles toward BritRun City."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:01:52-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "PLAYER_SAYS",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 0.0,
+  "baseline_capture_ms": 375.0,
+  "prompt_submit_ms": 1969.0,
+  "submit_to_busy_signal_ms": 656.0,
+  "observed_busy_window_ms": 2172.0,
+  "submit_to_ready_ms": 2828.0,
+  "response_stabilize_ms": 4078.0,
+  "total_provider_roundtrip_ms": 9281.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 9281.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:01:52-05:00] [DM RESPONSE]
+LUMA_SAYS: The relay hums awake out in the countryside, carrying your voice across the miles toward BritRun City.
+END_TURN
+
+[2026-12-01T16:01:52-05:00] [PARSED COMMANDS]
+{
+  "event": "PLAYER_SAYS",
+  "commands": [
+    {
+      "command": "LUMA_SAYS",
+      "text": "The relay hums awake out in the countryside, carrying your voice across the miles toward BritRun City."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:01:52-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "LUMA_SAYS",
+  "speaker": "Luma",
+  "text": "The relay hums awake out in the countryside, carrying your voice across the miles toward BritRun City."
+}
+
+[2026-12-01T16:01:52-05:00] [TURN TIMING]
+{
+  "event": "PLAYER_SAYS",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "PLAYER_SAYS",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 0.0,
+    "baseline_capture_ms": 375.0,
+    "prompt_submit_ms": 1969.0,
+    "submit_to_busy_signal_ms": 656.0,
+    "observed_busy_window_ms": 2172.0,
+    "submit_to_ready_ms": 2828.0,
+    "response_stabilize_ms": 4078.0,
+    "total_provider_roundtrip_ms": 9281.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 9281.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 9312.0
+}
+
+[2026-12-01T16:01:52-05:00] [TURN COMPLETE]
+Event=PLAYER_SAYS; commands=1; LUMA_SAYS
+
+[2026-12-01T16:02:15-05:00] [GAME EVENT]
+{
+  "event": "NAZ_VISIBLE",
+  "event_id": "f5a0414b-e841-4558-94ed-6d1859a0c542",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:02:15-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3336.5,
+    "y": 1277.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3100.0,
+    "y": 1220.0,
+    "visible": true
+  },
+  "recent_execution_results": []
+}
+
+[2026-12-01T16:02:15-05:00] [TURN STATE]
+Waiting for Dungeon Master response to NAZ_VISIBLE; gameplay input and world updates are paused.
+
+[2026-12-01T16:02:15-05:00] [EVENT QUEUE TIMING]
+{"event": "NAZ_VISIBLE", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:02:15-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "NAZ_VISIBLE",
+  "event_id": "f5a0414b-e841-4558-94ed-6d1859a0c542",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:02:15-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3336.5,
+    "y": 1277.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3100.0,
+    "y": 1220.0,
+    "visible": true
+  },
+  "recent_execution_results": []
+}
+
+[2026-12-01T16:02:26-05:00] [RAW DM RESPONSE]
+MOVE_NAZ -120,-20
+NAZ_SAYS: Well now, look who just stepped off the countryside road into BritRun City! Name's Naz—first time seeing you around these stones.
+END_TURN
+
+[2026-12-01T16:02:26-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "NAZ_VISIBLE", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 16.0, "baseline_capture_ms": 406.0, "prompt_submit_ms": 1860.0, "submit_to_busy_signal_ms": 562.0, "observed_busy_window_ms": 3234.0, "submit_to_ready_ms": 3796.0, "response_stabilize_ms": 4282.0, "total_provider_roundtrip_ms": 10469.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 10469.0, "outbox_replay": false}
+
+[2026-12-01T16:02:26-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": -120.0,
+      "dy": -20.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Well now, look who just stepped off the countryside road into BritRun City! Name's Naz—first time seeing you around these stones."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:02:26-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "NAZ_VISIBLE",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 16.0,
+  "baseline_capture_ms": 406.0,
+  "prompt_submit_ms": 1860.0,
+  "submit_to_busy_signal_ms": 562.0,
+  "observed_busy_window_ms": 3234.0,
+  "submit_to_ready_ms": 3796.0,
+  "response_stabilize_ms": 4282.0,
+  "total_provider_roundtrip_ms": 10469.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 10469.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:02:26-05:00] [DM RESPONSE]
+MOVE_NAZ -120,-20
+NAZ_SAYS: Well now, look who just stepped off the countryside road into BritRun City! Name's Naz—first time seeing you around these stones.
+END_TURN
+
+[2026-12-01T16:02:26-05:00] [PARSED COMMANDS]
+{
+  "event": "NAZ_VISIBLE",
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": -120.0,
+      "dy": -20.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Well now, look who just stepped off the countryside road into BritRun City! Name's Naz—first time seeing you around these stones."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:02:26-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "MOVE_NAZ",
+  "requested_dx": -120.0,
+  "requested_dy": -20.0,
+  "actual_dx": -120.0,
+  "actual_dy": -20.0,
+  "naz_x": 2980.0,
+  "naz_y": 1200.0,
+  "layer": "city_exterior",
+  "complete": true,
+  "reason": "Movement completed."
+}
+
+[2026-12-01T16:02:26-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Well now, look who just stepped off the countryside road into BritRun City! Name's Naz—first time seeing you around these stones."
+}
+
+[2026-12-01T16:02:26-05:00] [TURN TIMING]
+{
+  "event": "NAZ_VISIBLE",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "NAZ_VISIBLE",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 16.0,
+    "baseline_capture_ms": 406.0,
+    "prompt_submit_ms": 1860.0,
+    "submit_to_busy_signal_ms": 562.0,
+    "observed_busy_window_ms": 3234.0,
+    "submit_to_ready_ms": 3796.0,
+    "response_stabilize_ms": 4282.0,
+    "total_provider_roundtrip_ms": 10469.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 10469.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 10484.0
+}
+
+[2026-12-01T16:02:26-05:00] [TURN COMPLETE]
+Event=NAZ_VISIBLE; commands=2; Movement completed.; NAZ_SAYS
+
+[2026-12-01T16:02:31-05:00] [GAME EVENT]
+{
+  "event": "NAZ_VISIBLE",
+  "event_id": "6d1c29bf-f8ff-4c16-b0be-8e25264ccb8c",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:02:31-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3336.5,
+    "y": 1258.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 2980.0,
+    "y": 1200.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ]
+}
+
+[2026-12-01T16:02:31-05:00] [TURN STATE]
+Waiting for Dungeon Master response to NAZ_VISIBLE; gameplay input and world updates are paused.
+
+[2026-12-01T16:02:31-05:00] [EVENT QUEUE TIMING]
+{"event": "NAZ_VISIBLE", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:02:31-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "NAZ_VISIBLE",
+  "event_id": "6d1c29bf-f8ff-4c16-b0be-8e25264ccb8c",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:02:31-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3336.5,
+    "y": 1258.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 2980.0,
+    "y": 1200.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ]
+}
+
+[2026-12-01T16:02:42-05:00] [RAW DM RESPONSE]
+MOVE_NAZ 80,15
+NAZ_SAYS: Step a little closer to the lantern light, friend—BritRun City's got a few odd rumors rattling around the gates today.
+END_TURN
+
+[2026-12-01T16:02:42-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "NAZ_VISIBLE", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 0.0, "baseline_capture_ms": 422.0, "prompt_submit_ms": 2500.0, "submit_to_busy_signal_ms": 656.0, "observed_busy_window_ms": 2735.0, "submit_to_ready_ms": 3391.0, "response_stabilize_ms": 4750.0, "total_provider_roundtrip_ms": 11094.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 11094.0, "outbox_replay": false}
+
+[2026-12-01T16:02:42-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 80.0,
+      "dy": 15.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Step a little closer to the lantern light, friend—BritRun City's got a few odd rumors rattling around the gates today."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:02:42-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "NAZ_VISIBLE",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 0.0,
+  "baseline_capture_ms": 422.0,
+  "prompt_submit_ms": 2500.0,
+  "submit_to_busy_signal_ms": 656.0,
+  "observed_busy_window_ms": 2735.0,
+  "submit_to_ready_ms": 3391.0,
+  "response_stabilize_ms": 4750.0,
+  "total_provider_roundtrip_ms": 11094.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 11094.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:02:42-05:00] [DM RESPONSE]
+MOVE_NAZ 80,15
+NAZ_SAYS: Step a little closer to the lantern light, friend—BritRun City's got a few odd rumors rattling around the gates today.
+END_TURN
+
+[2026-12-01T16:02:42-05:00] [PARSED COMMANDS]
+{
+  "event": "NAZ_VISIBLE",
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 80.0,
+      "dy": 15.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Step a little closer to the lantern light, friend—BritRun City's got a few odd rumors rattling around the gates today."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:02:42-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "MOVE_NAZ",
+  "requested_dx": 80.0,
+  "requested_dy": 15.0,
+  "actual_dx": 80.0,
+  "actual_dy": 15.0,
+  "naz_x": 3060.0,
+  "naz_y": 1215.0,
+  "layer": "city_exterior",
+  "complete": true,
+  "reason": "Movement completed."
+}
+
+[2026-12-01T16:02:42-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Step a little closer to the lantern light, friend—BritRun City's got a few odd rumors rattling around the gates today."
+}
+
+[2026-12-01T16:02:42-05:00] [TURN TIMING]
+{
+  "event": "NAZ_VISIBLE",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "NAZ_VISIBLE",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 0.0,
+    "baseline_capture_ms": 422.0,
+    "prompt_submit_ms": 2500.0,
+    "submit_to_busy_signal_ms": 656.0,
+    "observed_busy_window_ms": 2735.0,
+    "submit_to_ready_ms": 3391.0,
+    "response_stabilize_ms": 4750.0,
+    "total_provider_roundtrip_ms": 11094.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 11094.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 11094.0
+}
+
+[2026-12-01T16:02:42-05:00] [TURN COMPLETE]
+Event=NAZ_VISIBLE; commands=2; Movement completed.; NAZ_SAYS
+
+[2026-12-01T16:02:57-05:00] [PLAYER SAYS]
+Player opened the private Player Says composer.
+
+[2026-12-01T16:03:05-05:00] [GAME EVENT]
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "49c3b2f0-4548-4016-9f4d-07df937c65ad",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:03:05-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3217.25,
+    "y": 1143.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3060.0,
+    "y": 1215.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "try moving naz toward me, please"
+}
+
+[2026-12-01T16:03:05-05:00] [TURN STATE]
+Waiting for Dungeon Master response to PLAYER_SAYS; gameplay input and world updates are paused.
+
+[2026-12-01T16:03:05-05:00] [EVENT QUEUE TIMING]
+{"event": "PLAYER_SAYS", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:03:05-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "49c3b2f0-4548-4016-9f4d-07df937c65ad",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:03:05-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3217.25,
+    "y": 1143.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3060.0,
+    "y": 1215.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "try moving naz toward me, please"
+}
+
+[2026-12-01T16:03:18-05:00] [RAW DM RESPONSE]
+MOVE_NAZ 95,-45
+NAZ_SAYS: Alright, alright—I see you shifting over by the stones. Let me trot a few paces closer so we aren't shouting across the square.
+END_TURN
+
+[2026-12-01T16:03:18-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "PLAYER_SAYS", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 0.0, "baseline_capture_ms": 422.0, "prompt_submit_ms": 2969.0, "submit_to_busy_signal_ms": 609.0, "observed_busy_window_ms": 3828.0, "submit_to_ready_ms": 4437.0, "response_stabilize_ms": 4735.0, "total_provider_roundtrip_ms": 12594.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 12594.0, "outbox_replay": false}
+
+[2026-12-01T16:03:18-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 95.0,
+      "dy": -45.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Alright, alright—I see you shifting over by the stones. Let me trot a few paces closer so we aren't shouting across the square."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:03:18-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "PLAYER_SAYS",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 0.0,
+  "baseline_capture_ms": 422.0,
+  "prompt_submit_ms": 2969.0,
+  "submit_to_busy_signal_ms": 609.0,
+  "observed_busy_window_ms": 3828.0,
+  "submit_to_ready_ms": 4437.0,
+  "response_stabilize_ms": 4735.0,
+  "total_provider_roundtrip_ms": 12594.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 12594.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:03:18-05:00] [DM RESPONSE]
+MOVE_NAZ 95,-45
+NAZ_SAYS: Alright, alright—I see you shifting over by the stones. Let me trot a few paces closer so we aren't shouting across the square.
+END_TURN
+
+[2026-12-01T16:03:18-05:00] [PARSED COMMANDS]
+{
+  "event": "PLAYER_SAYS",
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 95.0,
+      "dy": -45.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Alright, alright—I see you shifting over by the stones. Let me trot a few paces closer so we aren't shouting across the square."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:03:18-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "MOVE_NAZ",
+  "requested_dx": 95.0,
+  "requested_dy": -45.0,
+  "actual_dx": 95.0,
+  "actual_dy": -45.0,
+  "naz_x": 3155.0,
+  "naz_y": 1170.0,
+  "layer": "city_exterior",
+  "complete": true,
+  "reason": "Movement completed."
+}
+
+[2026-12-01T16:03:18-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Alright, alright—I see you shifting over by the stones. Let me trot a few paces closer so we aren't shouting across the square."
+}
+
+[2026-12-01T16:03:18-05:00] [TURN TIMING]
+{
+  "event": "PLAYER_SAYS",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "PLAYER_SAYS",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 0.0,
+    "baseline_capture_ms": 422.0,
+    "prompt_submit_ms": 2969.0,
+    "submit_to_busy_signal_ms": 609.0,
+    "observed_busy_window_ms": 3828.0,
+    "submit_to_ready_ms": 4437.0,
+    "response_stabilize_ms": 4735.0,
+    "total_provider_roundtrip_ms": 12594.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 12594.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 15.0,
+  "game_turn_total_ms": 12609.0
+}
+
+[2026-12-01T16:03:18-05:00] [TURN COMPLETE]
+Event=PLAYER_SAYS; commands=2; Movement completed.; NAZ_SAYS
+
+[2026-12-01T16:04:01-05:00] [PLAYER SAYS]
+Player opened the private Player Says composer.
+
+[2026-12-01T16:04:15-05:00] [GAME EVENT]
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "4b012925-db74-4e9a-bff0-e837eee1570d",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:04:15-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3442.5,
+    "y": 1111.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3155.0,
+    "y": 1170.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "lets play tag. <giggles> you're it (:"
+}
+
+[2026-12-01T16:04:15-05:00] [TURN STATE]
+Waiting for Dungeon Master response to PLAYER_SAYS; gameplay input and world updates are paused.
+
+[2026-12-01T16:04:15-05:00] [EVENT QUEUE TIMING]
+{"event": "PLAYER_SAYS", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:04:15-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "4b012925-db74-4e9a-bff0-e837eee1570d",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:04:15-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3442.5,
+    "y": 1111.0
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3155.0,
+    "y": 1170.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "lets play tag. <giggles> you're it (:"
+}
+
+[2026-12-01T16:04:27-05:00] [RAW DM RESPONSE]
+MOVE_NAZ 120,-25
+NAZ_SAYS: Oh, 'it' am I? Alright then, cheeky—try not to trip over the cobblestones while I chase you down!
+END_TURN
+
+[2026-12-01T16:04:27-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "PLAYER_SAYS", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 0.0, "baseline_capture_ms": 469.0, "prompt_submit_ms": 3734.0, "submit_to_busy_signal_ms": 672.0, "observed_busy_window_ms": 2125.0, "submit_to_ready_ms": 2797.0, "response_stabilize_ms": 4891.0, "total_provider_roundtrip_ms": 11985.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 11985.0, "outbox_replay": false}
+
+[2026-12-01T16:04:27-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 120.0,
+      "dy": -25.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Oh, 'it' am I? Alright then, cheeky—try not to trip over the cobblestones while I chase you down!"
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:04:27-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "PLAYER_SAYS",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 0.0,
+  "baseline_capture_ms": 469.0,
+  "prompt_submit_ms": 3734.0,
+  "submit_to_busy_signal_ms": 672.0,
+  "observed_busy_window_ms": 2125.0,
+  "submit_to_ready_ms": 2797.0,
+  "response_stabilize_ms": 4891.0,
+  "total_provider_roundtrip_ms": 11985.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 11985.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:04:27-05:00] [DM RESPONSE]
+MOVE_NAZ 120,-25
+NAZ_SAYS: Oh, 'it' am I? Alright then, cheeky—try not to trip over the cobblestones while I chase you down!
+END_TURN
+
+[2026-12-01T16:04:27-05:00] [PARSED COMMANDS]
+{
+  "event": "PLAYER_SAYS",
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 120.0,
+      "dy": -25.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Oh, 'it' am I? Alright then, cheeky—try not to trip over the cobblestones while I chase you down!"
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:04:27-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "MOVE_NAZ",
+  "requested_dx": 120.0,
+  "requested_dy": -25.0,
+  "actual_dx": 120.0,
+  "actual_dy": -25.0,
+  "naz_x": 3275.0,
+  "naz_y": 1145.0,
+  "layer": "city_exterior",
+  "complete": true,
+  "reason": "Movement completed."
+}
+
+[2026-12-01T16:04:27-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Oh, 'it' am I? Alright then, cheeky—try not to trip over the cobblestones while I chase you down!"
+}
+
+[2026-12-01T16:04:27-05:00] [TURN TIMING]
+{
+  "event": "PLAYER_SAYS",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "PLAYER_SAYS",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 0.0,
+    "baseline_capture_ms": 469.0,
+    "prompt_submit_ms": 3734.0,
+    "submit_to_busy_signal_ms": 672.0,
+    "observed_busy_window_ms": 2125.0,
+    "submit_to_ready_ms": 2797.0,
+    "response_stabilize_ms": 4891.0,
+    "total_provider_roundtrip_ms": 11985.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 11985.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 12016.0
+}
+
+[2026-12-01T16:04:27-05:00] [TURN COMPLETE]
+Event=PLAYER_SAYS; commands=2; Movement completed.; NAZ_SAYS
+
+[2026-12-01T16:04:39-05:00] [PLAYER SAYS]
+Player opened the private Player Says composer.
+
+[2026-12-01T16:04:44-05:00] [GAME EVENT]
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "410a39c1-cff4-4f1d-8aba-3a972ea4629a",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:04:44-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3275.0,
+    "y": 1145.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "giggles. come and get me"
+}
+
+[2026-12-01T16:04:44-05:00] [TURN STATE]
+Waiting for Dungeon Master response to PLAYER_SAYS; gameplay input and world updates are paused.
+
+[2026-12-01T16:04:44-05:00] [EVENT QUEUE TIMING]
+{"event": "PLAYER_SAYS", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:04:44-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "410a39c1-cff4-4f1d-8aba-3a972ea4629a",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:04:44-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3275.0,
+    "y": 1145.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "giggles. come and get me"
+}
+
+[2026-12-01T16:04:57-05:00] [RAW DM RESPONSE]
+MOVE_NAZ 140,-5
+NAZ_SAYS: Ha! Running east along the stones now, are we? Careful—I'm gaining on you!
+END_TURN
+
+[2026-12-01T16:04:57-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "PLAYER_SAYS", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 15.0, "baseline_capture_ms": 468.0, "prompt_submit_ms": 4547.0, "submit_to_busy_signal_ms": 672.0, "observed_busy_window_ms": 1781.0, "submit_to_ready_ms": 2453.0, "response_stabilize_ms": 4922.0, "total_provider_roundtrip_ms": 12437.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 12437.0, "outbox_replay": false}
+
+[2026-12-01T16:04:57-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 140.0,
+      "dy": -5.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Ha! Running east along the stones now, are we? Careful—I'm gaining on you!"
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:04:57-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "PLAYER_SAYS",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 15.0,
+  "baseline_capture_ms": 468.0,
+  "prompt_submit_ms": 4547.0,
+  "submit_to_busy_signal_ms": 672.0,
+  "observed_busy_window_ms": 1781.0,
+  "submit_to_ready_ms": 2453.0,
+  "response_stabilize_ms": 4922.0,
+  "total_provider_roundtrip_ms": 12437.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 12437.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:04:57-05:00] [DM RESPONSE]
+MOVE_NAZ 140,-5
+NAZ_SAYS: Ha! Running east along the stones now, are we? Careful—I'm gaining on you!
+END_TURN
+
+[2026-12-01T16:04:57-05:00] [PARSED COMMANDS]
+{
+  "event": "PLAYER_SAYS",
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 140.0,
+      "dy": -5.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Ha! Running east along the stones now, are we? Careful—I'm gaining on you!"
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:04:57-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "MOVE_NAZ",
+  "requested_dx": 140.0,
+  "requested_dy": -5.0,
+  "actual_dx": 140.0,
+  "actual_dy": -5.0,
+  "naz_x": 3415.0,
+  "naz_y": 1140.0,
+  "layer": "city_exterior",
+  "complete": true,
+  "reason": "Movement completed."
+}
+
+[2026-12-01T16:04:57-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Ha! Running east along the stones now, are we? Careful—I'm gaining on you!"
+}
+
+[2026-12-01T16:04:57-05:00] [TURN TIMING]
+{
+  "event": "PLAYER_SAYS",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "PLAYER_SAYS",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 15.0,
+    "baseline_capture_ms": 468.0,
+    "prompt_submit_ms": 4547.0,
+    "submit_to_busy_signal_ms": 672.0,
+    "observed_busy_window_ms": 1781.0,
+    "submit_to_ready_ms": 2453.0,
+    "response_stabilize_ms": 4922.0,
+    "total_provider_roundtrip_ms": 12437.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 12437.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 12453.0
+}
+
+[2026-12-01T16:04:57-05:00] [TURN COMPLETE]
+Event=PLAYER_SAYS; commands=2; Movement completed.; NAZ_SAYS
+
+[2026-12-01T16:05:10-05:00] [PLAYER SAYS]
+Player opened the private Player Says composer.
+
+[2026-12-01T16:05:54-05:00] [GAME EVENT]
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "add0ea95-4f32-46a9-9537-2065d917dd24",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:05:54-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3415.0,
+    "y": 1140.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 140.0,
+      "requested_dy": -5.0,
+      "actual_dx": 140.0,
+      "actual_dy": -5.0,
+      "naz_x": 3415.0,
+      "naz_y": 1140.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "hmm.. turn loop is a little long .. but once the trigger system is fleshed out, wont require you to move naz each turn"
+}
+
+[2026-12-01T16:05:54-05:00] [TURN STATE]
+Waiting for Dungeon Master response to PLAYER_SAYS; gameplay input and world updates are paused.
+
+[2026-12-01T16:05:54-05:00] [EVENT QUEUE TIMING]
+{"event": "PLAYER_SAYS", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:05:54-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "add0ea95-4f32-46a9-9537-2065d917dd24",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:05:54-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3415.0,
+    "y": 1140.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": -120.0,
+      "requested_dy": -20.0,
+      "actual_dx": -120.0,
+      "actual_dy": -20.0,
+      "naz_x": 2980.0,
+      "naz_y": 1200.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 140.0,
+      "requested_dy": -5.0,
+      "actual_dx": 140.0,
+      "actual_dy": -5.0,
+      "naz_x": 3415.0,
+      "naz_y": 1140.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "hmm.. turn loop is a little long .. but once the trigger system is fleshed out, wont require you to move naz each turn"
+}
+
+[2026-12-01T16:06:07-05:00] [RAW DM RESPONSE]
+MOVE_NAZ 110,-2
+NAZ_SAYS: Catching my breath here at 3415, 1140—good thing you're thinking ahead, 'cause once local triggers start handling routine footwork, I can save my energy for proper mischief and banter!
+END_TURN
+
+[2026-12-01T16:06:07-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "PLAYER_SAYS", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 0.0, "baseline_capture_ms": 469.0, "prompt_submit_ms": 5109.0, "submit_to_busy_signal_ms": 719.0, "observed_busy_window_ms": 2281.0, "submit_to_ready_ms": 3000.0, "response_stabilize_ms": 4563.0, "total_provider_roundtrip_ms": 13172.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 13172.0, "outbox_replay": false}
+
+[2026-12-01T16:06:07-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 110.0,
+      "dy": -2.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Catching my breath here at 3415, 1140—good thing you're thinking ahead, 'cause once local triggers start handling routine footwork, I can save my energy for proper mischief and banter!"
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:06:07-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "PLAYER_SAYS",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 0.0,
+  "baseline_capture_ms": 469.0,
+  "prompt_submit_ms": 5109.0,
+  "submit_to_busy_signal_ms": 719.0,
+  "observed_busy_window_ms": 2281.0,
+  "submit_to_ready_ms": 3000.0,
+  "response_stabilize_ms": 4563.0,
+  "total_provider_roundtrip_ms": 13172.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 13172.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:06:07-05:00] [DM RESPONSE]
+MOVE_NAZ 110,-2
+NAZ_SAYS: Catching my breath here at 3415, 1140—good thing you're thinking ahead, 'cause once local triggers start handling routine footwork, I can save my energy for proper mischief and banter!
+END_TURN
+
+[2026-12-01T16:06:07-05:00] [PARSED COMMANDS]
+{
+  "event": "PLAYER_SAYS",
+  "commands": [
+    {
+      "command": "MOVE_NAZ",
+      "dx": 110.0,
+      "dy": -2.0
+    },
+    {
+      "command": "NAZ_SAYS",
+      "text": "Catching my breath here at 3415, 1140—good thing you're thinking ahead, 'cause once local triggers start handling routine footwork, I can save my energy for proper mischief and banter!"
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:06:07-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "MOVE_NAZ",
+  "requested_dx": 110.0,
+  "requested_dy": -2.0,
+  "actual_dx": 110.0,
+  "actual_dy": -2.0,
+  "naz_x": 3525.0,
+  "naz_y": 1138.0,
+  "layer": "city_exterior",
+  "complete": true,
+  "reason": "Movement completed."
+}
+
+[2026-12-01T16:06:07-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Catching my breath here at 3415, 1140—good thing you're thinking ahead, 'cause once local triggers start handling routine footwork, I can save my energy for proper mischief and banter!"
+}
+
+[2026-12-01T16:06:07-05:00] [TURN TIMING]
+{
+  "event": "PLAYER_SAYS",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "PLAYER_SAYS",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 0.0,
+    "baseline_capture_ms": 469.0,
+    "prompt_submit_ms": 5109.0,
+    "submit_to_busy_signal_ms": 719.0,
+    "observed_busy_window_ms": 2281.0,
+    "submit_to_ready_ms": 3000.0,
+    "response_stabilize_ms": 4563.0,
+    "total_provider_roundtrip_ms": 13172.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 13172.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 13187.0
+}
+
+[2026-12-01T16:06:07-05:00] [TURN COMPLETE]
+Event=PLAYER_SAYS; commands=2; Movement completed.; NAZ_SAYS
+
+[2026-12-01T16:06:14-05:00] [PLAYER SAYS]
+Player opened the private Player Says composer.
+
+[2026-12-01T16:06:30-05:00] [GAME EVENT]
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "77f96039-1062-4835-a130-6d2e1efe32cf",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:06:30-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3525.0,
+    "y": 1138.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 140.0,
+      "requested_dy": -5.0,
+      "actual_dx": 140.0,
+      "actual_dy": -5.0,
+      "naz_x": 3415.0,
+      "naz_y": 1140.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 110.0,
+      "requested_dy": -2.0,
+      "actual_dx": 110.0,
+      "actual_dy": -2.0,
+      "naz_x": 3525.0,
+      "naz_y": 1138.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "gonna close and share log with luma.  this has been SUCCESS!"
+}
+
+[2026-12-01T16:06:30-05:00] [TURN STATE]
+Waiting for Dungeon Master response to PLAYER_SAYS; gameplay input and world updates are paused.
+
+[2026-12-01T16:06:30-05:00] [EVENT QUEUE TIMING]
+{"event": "PLAYER_SAYS", "queue_wait_ms": 0.0, "outbox_replay": false}
+
+[2026-12-01T16:06:30-05:00] [EVENT PROMPT]
+A new game event has occurred. Use the supplied state as the current physical truth.
+Respond only with the supported SGG_DM command lines and END_TURN. If no action is useful,
+return NO_ACTION and END_TURN.
+
+GAME EVENT:
+{
+  "event": "PLAYER_SAYS",
+  "event_id": "77f96039-1062-4835-a130-6d2e1efe32cf",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "protocol_version": "1.0d",
+  "timestamp": "2026-12-01T16:06:30-05:00",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "naz": {
+    "id": "naz",
+    "name": "Naz",
+    "layer": "city_exterior",
+    "x": 3525.0,
+    "y": 1138.0,
+    "visible": true
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 140.0,
+      "requested_dy": -5.0,
+      "actual_dx": 140.0,
+      "actual_dy": -5.0,
+      "naz_x": 3415.0,
+      "naz_y": 1140.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 110.0,
+      "requested_dy": -2.0,
+      "actual_dx": 110.0,
+      "actual_dy": -2.0,
+      "naz_x": 3525.0,
+      "naz_y": 1138.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ],
+  "player_says": "gonna close and share log with luma.  this has been SUCCESS!"
+}
+
+[2026-12-01T16:06:43-05:00] [RAW DM RESPONSE]
+NAZ_SAYS: Right here at 3525, 1138—what a run through BritRun City! Tell Luma the relay held steady, every step landed true, and I'll keep watch by the stones 'til you're back.
+END_TURN
+
+[2026-12-01T16:06:43-05:00] [EVENT TIMING]
+{"phase": "game_event", "event": "PLAYER_SAYS", "provider": "Gemini", "queue_wait_ms": 0.0, "composer_probe_ms": 16.0, "baseline_capture_ms": 500.0, "prompt_submit_ms": 5219.0, "submit_to_busy_signal_ms": 671.0, "observed_busy_window_ms": 1797.0, "submit_to_ready_ms": 2468.0, "response_stabilize_ms": 5016.0, "total_provider_roundtrip_ms": 13250.0, "busy_signal_observed": true, "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.", "parse_ms": 0.0, "controller_total_ms": 13250.0, "outbox_replay": false}
+
+[2026-12-01T16:06:43-05:00] [PARSED DM RESPONSE]
+{
+  "commands": [
+    {
+      "command": "NAZ_SAYS",
+      "text": "Right here at 3525, 1138—what a run through BritRun City! Tell Luma the relay held steady, every step landed true, and I'll keep watch by the stones 'til you're back."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:06:43-05:00] [DM TRANSPORT TIMING]
+{
+  "phase": "game_event",
+  "event": "PLAYER_SAYS",
+  "provider": "Gemini",
+  "queue_wait_ms": 0.0,
+  "composer_probe_ms": 16.0,
+  "baseline_capture_ms": 500.0,
+  "prompt_submit_ms": 5219.0,
+  "submit_to_busy_signal_ms": 671.0,
+  "observed_busy_window_ms": 1797.0,
+  "submit_to_ready_ms": 2468.0,
+  "response_stabilize_ms": 5016.0,
+  "total_provider_roundtrip_ms": 13250.0,
+  "busy_signal_observed": true,
+  "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+  "parse_ms": 0.0,
+  "controller_total_ms": 13250.0,
+  "outbox_replay": false
+}
+
+[2026-12-01T16:06:43-05:00] [DM RESPONSE]
+NAZ_SAYS: Right here at 3525, 1138—what a run through BritRun City! Tell Luma the relay held steady, every step landed true, and I'll keep watch by the stones 'til you're back.
+END_TURN
+
+[2026-12-01T16:06:43-05:00] [PARSED COMMANDS]
+{
+  "event": "PLAYER_SAYS",
+  "commands": [
+    {
+      "command": "NAZ_SAYS",
+      "text": "Right here at 3525, 1138—what a run through BritRun City! Tell Luma the relay held steady, every step landed true, and I'll keep watch by the stones 'til you're back."
+    }
+  ],
+  "end_turn": true,
+  "errors": []
+}
+
+[2026-12-01T16:06:43-05:00] [COMMAND EXECUTION RESULT]
+{
+  "ok": true,
+  "command": "NAZ_SAYS",
+  "speaker": "Naz",
+  "text": "Right here at 3525, 1138—what a run through BritRun City! Tell Luma the relay held steady, every step landed true, and I'll keep watch by the stones 'til you're back."
+}
+
+[2026-12-01T16:06:43-05:00] [TURN TIMING]
+{
+  "event": "PLAYER_SAYS",
+  "controller_timings": {
+    "phase": "game_event",
+    "event": "PLAYER_SAYS",
+    "provider": "Gemini",
+    "queue_wait_ms": 0.0,
+    "composer_probe_ms": 16.0,
+    "baseline_capture_ms": 500.0,
+    "prompt_submit_ms": 5219.0,
+    "submit_to_busy_signal_ms": 671.0,
+    "observed_busy_window_ms": 1797.0,
+    "submit_to_ready_ms": 2468.0,
+    "response_stabilize_ms": 5016.0,
+    "total_provider_roundtrip_ms": 13250.0,
+    "busy_signal_observed": true,
+    "timing_note": "UI-observed intervals; busy-window is not a pure model-compute measurement.",
+    "parse_ms": 0.0,
+    "controller_total_ms": 13250.0,
+    "outbox_replay": false
+  },
+  "game_command_execution_ms": 0.0,
+  "game_turn_total_ms": 13250.0
+}
+
+[2026-12-01T16:06:43-05:00] [TURN COMPLETE]
+Event=PLAYER_SAYS; commands=1; NAZ_SAYS
+
+[2026-12-01T16:06:50-05:00] [GAME CLOSING EVENT]
+{
+  "event": "SGG: GAME CLOSING",
+  "event_id": "a43ed765-c425-4efb-960c-f5a1b572858c",
+  "game_session_id": "bdd8b042-6d5c-47be-accf-02894ebc1479",
+  "timestamp": "2026-12-01T16:06:50-05:00",
+  "reason": "SGG_DM desktop application shutdown",
+  "player": {
+    "layer": "city_exterior",
+    "x": 3667.75,
+    "y": 1137.75
+  },
+  "recent_execution_results": [
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 80.0,
+      "requested_dy": 15.0,
+      "actual_dx": 80.0,
+      "actual_dy": 15.0,
+      "naz_x": 3060.0,
+      "naz_y": 1215.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 95.0,
+      "requested_dy": -45.0,
+      "actual_dx": 95.0,
+      "actual_dy": -45.0,
+      "naz_x": 3155.0,
+      "naz_y": 1170.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 120.0,
+      "requested_dy": -25.0,
+      "actual_dx": 120.0,
+      "actual_dy": -25.0,
+      "naz_x": 3275.0,
+      "naz_y": 1145.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 140.0,
+      "requested_dy": -5.0,
+      "actual_dx": 140.0,
+      "actual_dy": -5.0,
+      "naz_x": 3415.0,
+      "naz_y": 1140.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    },
+    {
+      "command": "MOVE_NAZ",
+      "requested_dx": 110.0,
+      "requested_dy": -2.0,
+      "actual_dx": 110.0,
+      "actual_dy": -2.0,
+      "naz_x": 3525.0,
+      "naz_y": 1138.0,
+      "layer": "city_exterior",
+      "complete": true,
+      "reason": "Movement completed."
+    }
+  ]
+}
+
+[2026-12-01T16:06:50-05:00] [GAME CLOSING DELIVERY]
+queued for immediate non-blocking delivery
+
+[2026-12-01T16:06:50-05:00] [SESSION END]
+SGG_DM application shutdown.
+
