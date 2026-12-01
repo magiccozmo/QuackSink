@@ -1,0 +1,36 @@
+name: Temporary SGG_DM 1.0c retrieval
+on:
+  push:
+    branches:
+      - work/sggdm-1.0c-retrieval-20261201
+    paths:
+      - ".github/workflows/retrieve-sggdm-1.0c.yml"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/sggdm-1.0c-retrieval-20261201
+          sparse-checkout: |
+            ARCHIVES 8-30-2026/SGG/sggdm/SGG_DM_1.0c_COMPLETE_DESKTOP.zip
+          sparse-checkout-cone-mode: false
+      - name: Verify and stage exact baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC='ARCHIVES 8-30-2026/SGG/sggdm/SGG_DM_1.0c_COMPLETE_DESKTOP.zip'
+          test -s "$SRC"
+          mkdir -p stage
+          cp "$SRC" stage/
+          unzip -t stage/SGG_DM_1.0c_COMPLETE_DESKTOP.zip
+          sha256sum stage/SGG_DM_1.0c_COMPLETE_DESKTOP.zip
+          stat -c '%n %s bytes' stage/SGG_DM_1.0c_COMPLETE_DESKTOP.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sggdm-1.0c-baseline
+          path: stage/SGG_DM_1.0c_COMPLETE_DESKTOP.zip
+          retention-days: 1
