@@ -32867,11 +32867,13 @@
       ],
       "dictionary_crosscheck": {
         "source_grammar_lexical_forms_considered": 380,
-        "forms_missing_from_compiled_dictionary": [
+        "forms_missing_from_compiled_dictionary": [],
+        "heuristic_artifacts_excluded": [
           "'",
           "'m",
           "onbit"
-        ]
+        ],
+        "note": "The initial lexical cross-check counted two fragments created by splitting an apostrophe contraction and one ZIL scope flag (ONBIT) as if they were player-enterable lexemes. They are not missing command words."
       },
       "verification_caveat": "These are exact declarations extracted from the repository's archived syntax.zil. The repository itself warns that this historical ZIL snapshot is not proven identical to the final compiled story's production source."
     },
@@ -32935,7 +32937,36 @@
         "Resolve object references using the current scene, possession, visibility/scope filters, dictionary words, adjectives and ambiguity rules.",
         "When the parser would ask a clarification or return an error, stop before world-state mutation.",
         "Preserve parser turn-cost behavior only when verified for the corresponding command path; do not assume every parser rejection advances time."
-      ]
+      ],
+      "z_machine_v3_typed_input": {
+        "standard": "Z-machine Standard 1.1, sections 3.3 and 3.7",
+        "rules": [
+          "Typed input is normalized to lower case for dictionary lookup.",
+          "Abbreviation encodings are not permitted in typed player input.",
+          "For Versions 1-3, the dictionary lookup spelling is six Z-characters; long words are guillotined to the six-character dictionary form.",
+          "The story file itself may use abbreviation codes in stored descriptions; those are not additional words the player may type.",
+          "The story's actual dictionary separators are period, comma and quotation mark."
+        ],
+        "examples": [
+          {
+            "typed": "EXAMINE",
+            "dictionary_token": "EXAMIN"
+          },
+          {
+            "typed": "DARKNESS",
+            "dictionary_token": "DARKNE"
+          },
+          {
+            "typed": "NOTHING",
+            "dictionary_token": "NOTHIN"
+          },
+          {
+            "typed": "PARTICLE",
+            "dictionary_token": "PARTIC"
+          }
+        ],
+        "reference_url": "https://zspec.jaredreisinger.com/03-text"
+      }
     }
   },
   "sensory_darkness_puzzle": {
@@ -33101,7 +33132,73 @@
         "topic": "default sensory action handlers and generic fallback responses"
       }
     ],
-    "confidence": "High confidence for source logic; not yet proven byte-for-byte against the Release 60 machine code. The compiled Z-code dictionary independently contains the associated words, but the dark routine body has not been fully disassembled."
+    "confidence": "High confidence for source logic; not yet proven byte-for-byte against the Release 60 machine code. The compiled Z-code dictionary independently contains the associated words, but the dark routine body has not been fully disassembled.",
+    "parser_token_forms": {
+      "dark_object_dictionary_forms": [
+        "DARK",
+        "DARKNE",
+        "NOTHIN"
+      ],
+      "commands": [
+        {
+          "sense": "HEARING",
+          "typed_examples": [
+            "HEAR DARKNESS",
+            "LISTEN TO DARKNESS"
+          ],
+          "dictionary_tokens": [
+            "HEAR DARKNE",
+            "LISTEN TO DARKNE"
+          ]
+        },
+        {
+          "sense": "SIGHT",
+          "typed_examples": [
+            "EXAMINE DARKNESS",
+            "LOOK AT DARKNESS",
+            "INSPECT DARKNESS",
+            "SEE DARKNESS"
+          ],
+          "dictionary_tokens": [
+            "EXAMIN DARKNE",
+            "LOOK AT DARKNE",
+            "INSPEC DARKNE",
+            "SEE DARKNE"
+          ]
+        },
+        {
+          "sense": "TOUCH",
+          "typed_examples": [
+            "TOUCH DARKNESS",
+            "FEEL DARKNESS",
+            "PAT DARKNESS",
+            "PET DARKNESS",
+            "RUB DARKNESS"
+          ],
+          "dictionary_tokens": [
+            "TOUCH DARKNE",
+            "FEEL DARKNE",
+            "PAT DARKNE",
+            "PET DARKNE",
+            "RUB DARKNE"
+          ]
+        },
+        {
+          "sense": "SMELL",
+          "typed_examples": [
+            "SMELL DARKNESS",
+            "SNIFF DARKNESS",
+            "WHIFF DARKNESS"
+          ],
+          "dictionary_tokens": [
+            "SMELL DARKNE",
+            "SNIFF DARKNE",
+            "WHIFF DARKNE"
+          ]
+        }
+      ],
+      "caution": "These are syntax-valid command shapes from syntax.zil, cross-checked against the compiled dictionary. Whether each phrase produces the expected reveal still depends on DARK-FLAG and the MISSING? gate."
+    }
   },
   "separate_maze_common_sense_puzzle": {
     "title": "Separate Maze 'Common Sense' wordplay puzzle",
