@@ -1,0 +1,2929 @@
+{
+  "format": "duckspace-world-map",
+  "schema_version": "0.1.0",
+  "map_id": "infocom-hitchhikers-guide-1984-zil",
+  "title": "The Hitchhiker's Guide to the Galaxy — Duckspace DM Map",
+  "edition_scope": "Historical Infocom source collection (ZIL snapshot), with a separate compiled Z-machine story file available in the same repository.",
+  "created_utc": "2026-12-03T09:45:02.119192+00:00",
+  "status": "Initial structural and operational map; not yet runtime-validated against the compiled story file.",
+  "metadata": {
+    "game_year": 1984,
+    "authors": [
+      "Douglas Adams",
+      "Steve Meretzky"
+    ],
+    "publisher": "Infocom",
+    "implementation_language": "ZIL (Zork Implementation Language), not Inform",
+    "source_repository": "https://github.com/historicalsource/hitchhikersguide",
+    "compiled_story_file": "https://raw.githubusercontent.com/historicalsource/hitchhikersguide/master/COMPILED/s4.z3",
+    "compiled_story_filename": "s4.z3",
+    "compiled_story_file_size_bytes": 113330,
+    "source_counts": {
+      "room_definitions_including_special_dark_location": 31,
+      "object_definitions": 189,
+      "global_variables_parsed": 221,
+      "named_routines_parsed": 505,
+      "timer_or_interrupt_routines_indexed": 28
+    },
+    "source_readme_cautions": [
+      "The repository describes its ZIL sources as an anonymously contributed historical development snapshot, and says they may not exactly match the released production source arrangement.",
+      "The repository README says the historical ZILCH/TOPS-20 compilation toolchain is lost and there is no known way to rebuild the archived sources into the final story file.",
+      "The source repository is marked as not under an open license; use it for historical study and do not assume redistribution rights."
+    ]
+  },
+  "provenance": {
+    "source_authority": "The cited ZIL modules are the primary evidence for this map's structure and rule summaries. The compiled s4.z3 file has not yet been executed or byte-inspected in this mapping pass.",
+    "confidence_labels": {
+      "source_static": "Directly extracted or summarized from archived ZIL definitions/routines.",
+      "source_inference": "Reasoned connection across multiple source handlers; verify before treating as exact runtime behavior.",
+      "runtime_verified": "Observed in the original compiled story interpreter. None assigned yet in this version.",
+      "unknown": "Not established by the current source extraction."
+    },
+    "module_urls": {
+      "s4.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/s4.zil",
+      "earth.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/earth.zil",
+      "globals.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/globals.zil",
+      "heart.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/heart.zil",
+      "misc.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/misc.zil",
+      "parser.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/parser.zil",
+      "syntax.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/syntax.zil",
+      "unearth.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/unearth.zil",
+      "verbs.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/verbs.zil",
+      "vogon.zil": "https://github.com/historicalsource/hitchhikersguide/blob/master/vogon.zil"
+    },
+    "readme": "https://github.com/historicalsource/hitchhikersguide/blob/master/README.md",
+    "compiled_file": "https://github.com/historicalsource/hitchhikersguide/blob/master/COMPILED/s4.z3"
+  },
+  "duckspace_model": {
+    "axioms_applied": [
+      {
+        "number": 1,
+        "name": "Relational Primacy",
+        "mapping_use": "Represent places, objects, actors, rules, player identities, and timers primarily through their relationships."
+      },
+      {
+        "number": 2,
+        "name": "Dynamic Equilibrium",
+        "mapping_use": "Represent turn-driven events, counters, deadlines, probability weights, and changing conditions."
+      },
+      {
+        "number": 3,
+        "name": "Layered Representation",
+        "mapping_use": "Keep spatial, operational, semantic, temporal, and narrative layers distinct but cross-linked."
+      },
+      {
+        "number": 4,
+        "name": "Recursion of Meaning",
+        "mapping_use": "Record that the player/observer can change state through actions, and the map must change as observations arrive."
+      },
+      {
+        "number": 5,
+        "name": "Continuity of Transformation",
+        "mapping_use": "Treat dream episodes and identity changes as transitions in one connected game-state system, not unrelated mini-games."
+      },
+      {
+        "number": 6,
+        "name": "Contextual Gravity",
+        "mapping_use": "Track current room, actor identity, visibility, light, local/global scope, and active event context when resolving an action."
+      },
+      {
+        "number": 7,
+        "name": "Emergent Coherence / Duck Principle",
+        "mapping_use": "Puzzle solutions emerge from aligning object affordances, narrative clues, action preconditions, and timed events."
+      },
+      {
+        "number": 8,
+        "name": "Continuity of Representation (later proposal)",
+        "mapping_use": "The persistent JSON map and a separate runtime-state ledger preserve the world model across turns and across different DM models.",
+        "status": "Proposed in a later Duckspace discussion; not part of the original seven-axiom sheet."
+      }
+    ],
+    "layers": {
+      "structural": "Rooms, exits, object containment, actor locations, local/global scope, entity relationships.",
+      "operational": "Action handlers, verbs, preconditions, effects, movement callbacks, puzzle logic, and failure paths.",
+      "semantic": "Parser vocabulary, synonyms, descriptions, clue text, actor dialogue, and narrative meaning.",
+      "temporal": "Moves, turn counters, scheduled interrupts, timed NPC behavior, deadlines, random/probability choices.",
+      "identity_narrative": "Current player persona and scene/episode identity: Arthur, Ford, Trillian, Zaphod; DREAMING and episode probabilities."
+    }
+  },
+  "spatial_topology": {
+    "note": "Room edges with TO are direct source exits. PER edges invoke a callback routine and must not be treated as unconditional links. Conditions are abbreviated from source attributes. Rooms with no static exits may still be entered or left through callbacks, actor events, or scripted transitions. Directional text responses (for example, a locked direction with a printed message) are tracked separately under special_exit_responses; this list is not yet a complete dump of every directional message.",
+    "rooms": [
+      {
+        "id": "BEDROOM",
+        "source_module": "earth",
+        "label": "Bedroom",
+        "exits": [
+          {
+            "source": "SOUTH",
+            "kind": "PER",
+            "target_or_handler": "BEDROOM-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "PER",
+            "target_or_handler": "BEDROOM-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "DOWN",
+            "kind": "PER",
+            "target_or_handler": "BEDROOM-EXIT-F",
+            "condition": null
+          }
+        ],
+        "room_handler": "BEDROOM-F"
+      },
+      {
+        "id": "FRONT-PORCH",
+        "source_module": "earth",
+        "label": "Front Porch",
+        "exits": [
+          {
+            "source": "UP",
+            "kind": "TO",
+            "target_or_handler": "BEDROOM",
+            "condition": null
+          },
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "BEDROOM",
+            "condition": null
+          },
+          {
+            "source": "SOUTH",
+            "kind": "PER",
+            "target_or_handler": "CLOTHES-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "PER",
+            "target_or_handler": "CLOTHES-EXIT-F",
+            "condition": null
+          }
+        ],
+        "room_handler": null
+      },
+      {
+        "id": "FRONT-OF-HOUSE",
+        "source_module": "earth",
+        "label": "Front of House",
+        "exits": [
+          {
+            "source": "NORTH",
+            "kind": "PER",
+            "target_or_handler": "HOUSE-ENTER-F",
+            "condition": null
+          },
+          {
+            "source": "SOUTH",
+            "kind": "TO",
+            "target_or_handler": "COUNTRY-LANE",
+            "condition": null
+          }
+        ],
+        "room_handler": "FRONT-OF-HOUSE-F"
+      },
+      {
+        "id": "BACK-OF-HOUSE",
+        "source_module": "earth",
+        "label": "Back of House",
+        "exits": [],
+        "room_handler": "BACK-OF-HOUSE-F"
+      },
+      {
+        "id": "COUNTRY-LANE",
+        "source_module": "earth",
+        "label": "Country Lane",
+        "exits": [
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "FRONT-OF-HOUSE",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "PUB",
+            "condition": null
+          },
+          {
+            "source": "IN",
+            "kind": "TO",
+            "target_or_handler": "PUB",
+            "condition": null
+          }
+        ],
+        "room_handler": "COUNTRY-LANE-F"
+      },
+      {
+        "id": "PUB",
+        "source_module": "earth",
+        "label": "Pub",
+        "exits": [
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "COUNTRY-LANE",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "COUNTRY-LANE",
+            "condition": null
+          }
+        ],
+        "room_handler": "PUB-F"
+      },
+      {
+        "id": "DARK",
+        "source_module": "globals",
+        "label": "Dark (special darkness state/location)",
+        "exits": [],
+        "room_handler": "DARK-F"
+      },
+      {
+        "id": "PANTRY",
+        "source_module": "heart",
+        "label": "Marvin's Pantry",
+        "exits": [
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "AFT-CORRIDOR",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "AFT-CORRIDOR",
+            "condition": null
+          }
+        ],
+        "room_handler": "PANTRY-F"
+      },
+      {
+        "id": "GALLEY",
+        "source_module": "heart",
+        "label": "Galley",
+        "exits": [
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "FORE-CORRIDOR",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "FORE-CORRIDOR",
+            "condition": null
+          }
+        ],
+        "room_handler": "GALLEY-F"
+      },
+      {
+        "id": "BRIDGE",
+        "source_module": "heart",
+        "label": "Bridge",
+        "exits": [
+          {
+            "source": "DOWN",
+            "kind": "TO",
+            "target_or_handler": "FORE-CORRIDOR",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "PER",
+            "target_or_handler": "SAUNA-ENTER-F",
+            "condition": null
+          }
+        ],
+        "room_handler": "BRIDGE-F"
+      },
+      {
+        "id": "FORE-CORRIDOR",
+        "source_module": "heart",
+        "label": "Corridor, Fore End",
+        "exits": [
+          {
+            "source": "UP",
+            "kind": "TO",
+            "target_or_handler": "BRIDGE",
+            "condition": null
+          },
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "ENTRY-BAY",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "GALLEY",
+            "condition": null
+          },
+          {
+            "source": "SOUTH",
+            "kind": "TO",
+            "target_or_handler": "AFT-CORRIDOR",
+            "condition": null
+          }
+        ],
+        "room_handler": "FORE-CORRIDOR-F"
+      },
+      {
+        "id": "AFT-CORRIDOR",
+        "source_module": "heart",
+        "label": "Corridor, Aft End",
+        "exits": [
+          {
+            "source": "SOUTH",
+            "kind": "PER",
+            "target_or_handler": "ENGINE-ROOM-ENTER-F",
+            "condition": null
+          },
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "FORE-CORRIDOR",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "PANTRY",
+            "condition": "SCREENING-DOOR-OPEN"
+          },
+          {
+            "source": "DOWN",
+            "kind": "TO",
+            "target_or_handler": "HATCHWAY",
+            "condition": null
+          }
+        ],
+        "room_handler": "AFT-CORRIDOR-F"
+      },
+      {
+        "id": "ENTRY-BAY",
+        "source_module": "heart",
+        "label": "Entry Bay Number Two",
+        "exits": [
+          {
+            "source": "SOUTH",
+            "kind": "TO",
+            "target_or_handler": "FORE-CORRIDOR",
+            "condition": null
+          }
+        ],
+        "room_handler": "ENTRY-BAY-F"
+      },
+      {
+        "id": "ENGINE-ROOM",
+        "source_module": "heart",
+        "label": "Engine Room",
+        "exits": [
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "AFT-CORRIDOR",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "AFT-CORRIDOR",
+            "condition": null
+          }
+        ],
+        "room_handler": "ENGINE-ROOM-F"
+      },
+      {
+        "id": "HATCHWAY",
+        "source_module": "heart",
+        "label": "Hatchway",
+        "exits": [
+          {
+            "source": "UP",
+            "kind": "TO",
+            "target_or_handler": "AFT-CORRIDOR",
+            "condition": null
+          },
+          {
+            "source": "DOWN",
+            "kind": "TO",
+            "target_or_handler": "RAMP",
+            "condition": "HATCH-OPEN"
+          },
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "RAMP",
+            "condition": "HATCH-OPEN"
+          },
+          {
+            "source": "EAST",
+            "kind": "PER",
+            "target_or_handler": "ACCESS-SPACE-ENTER-F",
+            "condition": null
+          }
+        ],
+        "room_handler": "HATCHWAY-F"
+      },
+      {
+        "id": "ACCESS-SPACE",
+        "source_module": "heart",
+        "label": "Access Space",
+        "exits": [
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "HATCHWAY",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "HATCHWAY",
+            "condition": null
+          }
+        ],
+        "room_handler": "ACCESS-SPACE-F"
+      },
+      {
+        "id": "RAMP",
+        "source_module": "heart",
+        "label": "Ramp",
+        "exits": [],
+        "room_handler": "RAMP-F"
+      },
+      {
+        "id": "LAIR",
+        "source_module": "unearth",
+        "label": "Lair",
+        "exits": [
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "OUTER-LAIR",
+            "condition": null
+          }
+        ],
+        "room_handler": "LAIR-F"
+      },
+      {
+        "id": "OUTER-LAIR",
+        "source_module": "unearth",
+        "label": "Beast's Outer Lair",
+        "exits": [
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "LAIR",
+            "condition": null
+          }
+        ],
+        "room_handler": "OUTER-LAIR-F"
+      },
+      {
+        "id": "INNER-LAIR",
+        "source_module": "unearth",
+        "label": "Inner Lair",
+        "exits": [],
+        "room_handler": null
+      },
+      {
+        "id": "WAR-CHAMBER",
+        "source_module": "unearth",
+        "label": "War Chamber",
+        "exits": [],
+        "room_handler": "WAR-CHAMBER-F"
+      },
+      {
+        "id": "MAZE",
+        "source_module": "unearth",
+        "label": "Maze",
+        "exits": [
+          {
+            "source": "NORTH",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "EAST",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "SOUTH",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "UP",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "DOWN",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "IN",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "PER",
+            "target_or_handler": "MAZE-EXIT-F",
+            "condition": null
+          }
+        ],
+        "room_handler": null
+      },
+      {
+        "id": "LIVING-ROOM",
+        "source_module": "unearth",
+        "label": "Living Room",
+        "exits": [
+          {
+            "source": "SOUTH",
+            "kind": "PER",
+            "target_or_handler": "PARTY-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "DINING-ROOM",
+            "condition": null
+          },
+          {
+            "source": "SW",
+            "kind": "TO",
+            "target_or_handler": "KITCHEN",
+            "condition": null
+          }
+        ],
+        "room_handler": "LIVING-ROOM-F"
+      },
+      {
+        "id": "DINING-ROOM",
+        "source_module": "unearth",
+        "label": "Dining Room",
+        "exits": [
+          {
+            "source": "SOUTH",
+            "kind": "TO",
+            "target_or_handler": "KITCHEN",
+            "condition": null
+          },
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "LIVING-ROOM",
+            "condition": null
+          }
+        ],
+        "room_handler": "DINING-ROOM-F"
+      },
+      {
+        "id": "KITCHEN",
+        "source_module": "unearth",
+        "label": "Kitchen",
+        "exits": [
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "DINING-ROOM",
+            "condition": null
+          }
+        ],
+        "room_handler": "KITCHEN-F"
+      },
+      {
+        "id": "SPEEDBOAT",
+        "source_module": "unearth",
+        "label": "Presidential Speedboat",
+        "exits": [
+          {
+            "source": "NORTH",
+            "kind": "TO",
+            "target_or_handler": "DAIS",
+            "condition": "BOAT-DOCKED"
+          },
+          {
+            "source": "OUT",
+            "kind": "TO",
+            "target_or_handler": "DAIS",
+            "condition": "BOAT-DOCKED"
+          }
+        ],
+        "room_handler": "SPEEDBOAT-F"
+      },
+      {
+        "id": "DAIS",
+        "source_module": "unearth",
+        "label": "Dais",
+        "exits": [
+          {
+            "source": "EAST",
+            "kind": "PER",
+            "target_or_handler": "DAIS-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "IN",
+            "kind": "PER",
+            "target_or_handler": "DAIS-EXIT-F",
+            "condition": null
+          },
+          {
+            "source": "OUT",
+            "kind": "PER",
+            "target_or_handler": "DAIS-EXIT-F",
+            "condition": null
+          }
+        ],
+        "room_handler": "DAIS-F"
+      },
+      {
+        "id": "INSIDE-WHALE",
+        "source_module": "unearth",
+        "label": "Inside the Sperm Whale",
+        "exits": [],
+        "room_handler": "INSIDE-WHALE-F"
+      },
+      {
+        "id": "HOLD",
+        "source_module": "vogon",
+        "label": "Vogon Hold",
+        "exits": [
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "AIRLOCK",
+            "condition": "VOGON-INNER-DOOR-OPEN"
+          }
+        ],
+        "room_handler": "HOLD-F"
+      },
+      {
+        "id": "CAPTAINS-QUARTERS",
+        "source_module": "vogon",
+        "label": "Captain's Quarters",
+        "exits": [],
+        "room_handler": "CAPTAINS-QUARTERS-F"
+      },
+      {
+        "id": "AIRLOCK",
+        "source_module": "vogon",
+        "label": "Airlock",
+        "exits": [
+          {
+            "source": "WEST",
+            "kind": "TO",
+            "target_or_handler": "HOLD",
+            "condition": "VOGON-INNER-DOOR-OPEN"
+          },
+          {
+            "source": "EAST",
+            "kind": "TO",
+            "target_or_handler": "HOLD",
+            "condition": "VOGON-OUTER-DOOR-OPEN"
+          }
+        ],
+        "room_handler": "AIRLOCK-F"
+      }
+    ],
+    "special_locations": [
+      {
+        "id": "DARK",
+        "kind": "darkness/transit state",
+        "note": "Do not treat as a normal spatial room; global DARK logic and probability-driven transitions use it."
+      }
+    ],
+    "scripted_and_conditional_transitions": [
+      {
+        "from": "BEDROOM",
+        "callback": "BEDROOM-EXIT-F",
+        "known_conditions": "Bedroom door must be open; headache can prevent successful exit movement.",
+        "evidence": "earth.zil",
+        "confidence": "source_static"
+      },
+      {
+        "from": "FRONT-PORCH",
+        "callback": "CLOTHES-EXIT-F",
+        "known_conditions": "Wearing the gown is required to go outside without triggering the indecent-exposure arrest response.",
+        "evidence": "earth.zil",
+        "confidence": "source_static"
+      },
+      {
+        "from": "FRONT-OF-HOUSE",
+        "callback": "HOUSE-ENTER-F",
+        "known_conditions": "Entry depends on house status, player identity, and Prosser scene state.",
+        "evidence": "earth.zil",
+        "confidence": "source_static"
+      },
+      {
+        "from": "AFT-CORRIDOR",
+        "callback": "ENGINE-ROOM-ENTER-F",
+        "known_conditions": "An escalating sequence of confirmation prompts governs entering the engine room.",
+        "evidence": "heart.zil",
+        "confidence": "source_static"
+      },
+      {
+        "from": "HATCHWAY",
+        "callback": "ACCESS-SPACE-ENTER-F",
+        "known_conditions": "Access depends on hatch state and an interactive timed Marvin repair sequence.",
+        "evidence": "heart.zil",
+        "confidence": "source_static"
+      },
+      {
+        "from": "LIVING-ROOM",
+        "callback": "PARTY-EXIT-F",
+        "known_conditions": "The party door and a timed response prompt govern exit behavior.",
+        "evidence": "unearth.zil",
+        "confidence": "source_static"
+      },
+      {
+        "from": "DAIS",
+        "callback": "DAIS-EXIT-F",
+        "known_conditions": "Movement is callback-controlled and depends on the current episode/scene state.",
+        "evidence": "unearth.zil",
+        "confidence": "source_static"
+      }
+    ],
+    "special_exit_responses": [
+      {
+        "room": "HOLD",
+        "direction": "WEST",
+        "kind": "message/locked passage",
+        "message_summary": "The corridor door is locked from the outside. The VOGON-CORRIDOR-DOOR object has an action handler that attempts WEST movement when opened, unlocked, or passed through.",
+        "object": "VOGON-CORRIDOR-DOOR",
+        "handler": "VOGON-CORRIDOR-DOOR-F",
+        "source_module": "vogon",
+        "confidence": "source_static"
+      }
+    ]
+  },
+  "entity_graph": {
+    "special_containers": {
+      "GLOBAL-OBJECTS": "Global object root/scope container; not a room.",
+      "LOCAL-GLOBALS": "Shared/local-global object namespace; not a room. Objects located here are generally available through room-global scoping, not physically in the current room."
+    },
+    "entities": [
+      {
+        "id": "HOME",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "HOME-F"
+      },
+      {
+        "id": "HOUSE",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "HOUSE-F"
+      },
+      {
+        "id": "RUBBLE",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "HOME-F"
+      },
+      {
+        "id": "HANGOVER",
+        "source_module": "earth",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": "HANGOVER-F"
+      },
+      {
+        "id": "PHONE",
+        "source_module": "earth",
+        "parent": "BEDROOM",
+        "action_handler": "PHONE-F"
+      },
+      {
+        "id": "BEDROOM-DOOR",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "GLOBAL-BED",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "GLOBAL-BED-F"
+      },
+      {
+        "id": "BED",
+        "source_module": "earth",
+        "parent": "BEDROOM",
+        "action_handler": "BED-F"
+      },
+      {
+        "id": "STUFF-UNDER-BED",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "CURTAINS",
+        "source_module": "earth",
+        "parent": "BEDROOM",
+        "action_handler": "CURTAINS-F"
+      },
+      {
+        "id": "GOWN",
+        "source_module": "earth",
+        "parent": "BEDROOM",
+        "action_handler": "GOWN-F"
+      },
+      {
+        "id": "SLEEVES",
+        "source_module": "earth",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": "SLEEVES-F"
+      },
+      {
+        "id": "THING",
+        "source_module": "earth",
+        "parent": "GOWN",
+        "action_handler": "THING-F"
+      },
+      {
+        "id": "POCKET-FLUFF",
+        "source_module": "earth",
+        "parent": "GOWN",
+        "action_handler": null
+      },
+      {
+        "id": "TABLET",
+        "source_module": "earth",
+        "parent": "GOWN",
+        "action_handler": "TABLET-F"
+      },
+      {
+        "id": "SINK",
+        "source_module": "earth",
+        "parent": "BEDROOM",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "BEDROOM-FURNISHINGS",
+        "source_module": "earth",
+        "parent": "BEDROOM",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "MAIL",
+        "source_module": "earth",
+        "parent": "FRONT-PORCH",
+        "action_handler": "MAIL-F"
+      },
+      {
+        "id": "ROSES",
+        "source_module": "earth",
+        "parent": "FRONT-OF-HOUSE",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "BULLDOZER-DRIVER",
+        "source_module": "earth",
+        "parent": "FRONT-OF-HOUSE",
+        "action_handler": "BULLDOZER-DRIVER-F"
+      },
+      {
+        "id": "BULLDOZER",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "BULLDOZER-F"
+      },
+      {
+        "id": "PROSSER",
+        "source_module": "earth",
+        "parent": "FRONT-OF-HOUSE",
+        "action_handler": "PROSSER-F"
+      },
+      {
+        "id": "DIGITAL-WATCH",
+        "source_module": "earth",
+        "parent": "PROSSER",
+        "action_handler": "DIGITAL-WATCH-F"
+      },
+      {
+        "id": "TIME",
+        "source_module": "earth",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "FORD",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "FORD-F"
+      },
+      {
+        "id": "SATCHEL",
+        "source_module": "earth",
+        "parent": "FORD",
+        "action_handler": "SATCHEL-F"
+      },
+      {
+        "id": "SATCHEL-FLUFF",
+        "source_module": "earth",
+        "parent": "SATCHEL",
+        "action_handler": null
+      },
+      {
+        "id": "TOWEL",
+        "source_module": "earth",
+        "parent": "FORD",
+        "action_handler": "TOWEL-F"
+      },
+      {
+        "id": "DOG",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "DOG-F"
+      },
+      {
+        "id": "PUB-OBJECT",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "PUB-OBJECT-F"
+      },
+      {
+        "id": "BAR",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "BAR-F"
+      },
+      {
+        "id": "PUB-SHELF",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "PUB-SHELF-F"
+      },
+      {
+        "id": "MUSIC",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "MUSIC-F"
+      },
+      {
+        "id": "JUKEBOX",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "JUKEBOX-F"
+      },
+      {
+        "id": "PUB-FURNISHINGS",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "BARMAN",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "BARMAN-F"
+      },
+      {
+        "id": "BEER",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "BEER-F"
+      },
+      {
+        "id": "PEANUTS",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "PEANUTS-F"
+      },
+      {
+        "id": "SANDWICH",
+        "source_module": "earth",
+        "parent": "PUB",
+        "action_handler": "SANDWICH-F"
+      },
+      {
+        "id": "FLEET",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "FLEET-F"
+      },
+      {
+        "id": "ARTHUR",
+        "source_module": "earth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "ARTHUR-F"
+      },
+      {
+        "id": "GLOBAL-OBJECTS",
+        "source_module": "globals",
+        "parent": null,
+        "action_handler": null
+      },
+      {
+        "id": "LOCAL-GLOBALS",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "ROOMS",
+        "source_module": "globals",
+        "parent": "TO",
+        "action_handler": null
+      },
+      {
+        "id": "INTNUM",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "PSEUDO-OBJECT",
+        "source_module": "globals",
+        "parent": null,
+        "action_handler": "ME-F"
+      },
+      {
+        "id": "IT",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "NOT-HERE-OBJECT",
+        "source_module": "globals",
+        "parent": null,
+        "action_handler": "NOT-HERE-OBJECT-F"
+      },
+      {
+        "id": "FRUSTATION",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": "FRUSTRATION-F"
+      },
+      {
+        "id": "DARK-OBJECT",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "SHADOW",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "LIQUID",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "PAINFUL-LIGHT",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "STAR-DRIVE",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "TOOTHBRUSH",
+        "source_module": "globals",
+        "parent": "BEDROOM",
+        "action_handler": "TOOTHBRUSH-F"
+      },
+      {
+        "id": "SCREWDRIVER",
+        "source_module": "globals",
+        "parent": "BEDROOM",
+        "action_handler": null
+      },
+      {
+        "id": "WRENCH",
+        "source_module": "globals",
+        "parent": "TOOLBOX",
+        "action_handler": null
+      },
+      {
+        "id": "CHISEL",
+        "source_module": "globals",
+        "parent": "PANTRY",
+        "action_handler": null
+      },
+      {
+        "id": "AWL",
+        "source_module": "globals",
+        "parent": "WAR-CHAMBER",
+        "action_handler": null
+      },
+      {
+        "id": "PLIERS",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "TWEEZERS",
+        "source_module": "globals",
+        "parent": "HANDBAG",
+        "action_handler": null
+      },
+      {
+        "id": "PINCER",
+        "source_module": "globals",
+        "parent": "BRIDGE",
+        "action_handler": null
+      },
+      {
+        "id": "RASP",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "CHIPPER",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "TEA",
+        "source_module": "globals",
+        "parent": "PAD",
+        "action_handler": "TEA-F"
+      },
+      {
+        "id": "NO-TEA",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": "NO-TEA-F"
+      },
+      {
+        "id": "THUMB",
+        "source_module": "globals",
+        "parent": "SATCHEL",
+        "action_handler": "THUMB-F"
+      },
+      {
+        "id": "RED-BUTTON",
+        "source_module": "globals",
+        "parent": "THUMB",
+        "action_handler": "RED-BUTTON-F"
+      },
+      {
+        "id": "GREEN-BUTTON",
+        "source_module": "globals",
+        "parent": "THUMB",
+        "action_handler": "GREEN-BUTTON-F"
+      },
+      {
+        "id": "GUARANTEE",
+        "source_module": "globals",
+        "parent": "THUMB",
+        "action_handler": "GUARANTEE-F"
+      },
+      {
+        "id": "ENGINEER",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "ENGINEER-F"
+      },
+      {
+        "id": "BIKE",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "GUIDE",
+        "source_module": "globals",
+        "parent": "SATCHEL",
+        "action_handler": "GUIDE-F"
+      },
+      {
+        "id": "HEART-OF-GOLD",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "HEART-OF-GOLD-F"
+      },
+      {
+        "id": "SCREENING-DOOR",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "SCREENING-DOOR-F"
+      },
+      {
+        "id": "MARVIN",
+        "source_module": "heart",
+        "parent": "PANTRY",
+        "action_handler": "MARVIN-F"
+      },
+      {
+        "id": "PLANT",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "PLANT-F"
+      },
+      {
+        "id": "FRUIT",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "FRUIT-F"
+      },
+      {
+        "id": "NUTRIMAT",
+        "source_module": "heart",
+        "parent": "GALLEY",
+        "action_handler": "NUTRIMAT-F"
+      },
+      {
+        "id": "PAD",
+        "source_module": "heart",
+        "parent": "GALLEY",
+        "action_handler": "PAD-F"
+      },
+      {
+        "id": "SLOT",
+        "source_module": "heart",
+        "parent": "GALLEY",
+        "action_handler": "SLOT-F"
+      },
+      {
+        "id": "BOARD",
+        "source_module": "heart",
+        "parent": "NUTRIMAT",
+        "action_handler": "BOARD-F"
+      },
+      {
+        "id": "DIPSWITCH",
+        "source_module": "heart",
+        "parent": "BOARD",
+        "action_handler": "DIPSWITCH-F"
+      },
+      {
+        "id": "SUBSTITUTE",
+        "source_module": "heart",
+        "parent": "PAD",
+        "action_handler": "SUBSTITUTE-F"
+      },
+      {
+        "id": "INTERFACE-BOX",
+        "source_module": "heart",
+        "parent": "GALLEY",
+        "action_handler": "INTERFACE-BOX-F"
+      },
+      {
+        "id": "BEAST-GUN",
+        "source_module": "heart",
+        "parent": "INTERFACE-BOX",
+        "action_handler": "BEAST-GUN-F"
+      },
+      {
+        "id": "EDDIE",
+        "source_module": "heart",
+        "parent": "BRIDGE",
+        "action_handler": "EDDIE-F"
+      },
+      {
+        "id": "LARGE-RECEPTACLE",
+        "source_module": "heart",
+        "parent": "BRIDGE",
+        "action_handler": "LARGE-RECEPTACLE-F"
+      },
+      {
+        "id": "PHIL",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "ZAPHOD-F"
+      },
+      {
+        "id": "ZAPHOD",
+        "source_module": "heart",
+        "parent": "BRIDGE",
+        "action_handler": "ZAPHOD-F"
+      },
+      {
+        "id": "TRILLIAN",
+        "source_module": "heart",
+        "parent": "BRIDGE",
+        "action_handler": "TRILLIAN-F"
+      },
+      {
+        "id": "HANDBAG",
+        "source_module": "heart",
+        "parent": "TRILLIAN",
+        "action_handler": "HANDBAG-F"
+      },
+      {
+        "id": "SALES-BROCHURE",
+        "source_module": "heart",
+        "parent": "ENTRY-BAY",
+        "action_handler": "SALES-BROCHURE-F"
+      },
+      {
+        "id": "MAIN-DRIVE",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "MAIN-DRIVE-F"
+      },
+      {
+        "id": "SPARE-DRIVE",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "SPARE-DRIVE-F"
+      },
+      {
+        "id": "LARGE-PLUG",
+        "source_module": "heart",
+        "parent": "SPARE-DRIVE",
+        "action_handler": "LARGE-PLUG-F"
+      },
+      {
+        "id": "SMALL-PLUG",
+        "source_module": "heart",
+        "parent": "SPARE-DRIVE",
+        "action_handler": "SMALL-PLUG-F"
+      },
+      {
+        "id": "SWITCH",
+        "source_module": "heart",
+        "parent": "SPARE-DRIVE",
+        "action_handler": "SWITCH-F"
+      },
+      {
+        "id": "PLOTTER",
+        "source_module": "heart",
+        "parent": "GLASS-CASE",
+        "action_handler": "PLOTTER-F"
+      },
+      {
+        "id": "SMALL-RECEPTACLE",
+        "source_module": "heart",
+        "parent": "PLOTTER",
+        "action_handler": null
+      },
+      {
+        "id": "DANGLY-BIT",
+        "source_module": "heart",
+        "parent": "PLOTTER",
+        "action_handler": "DANGLY-BIT-F"
+      },
+      {
+        "id": "HATCH",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "HATCH-F"
+      },
+      {
+        "id": "MECHANISM",
+        "source_module": "heart",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "MECHANISM-F"
+      },
+      {
+        "id": "LAIR-OBJECT",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "LAIR-OBJECT-F"
+      },
+      {
+        "id": "MEMORIAL",
+        "source_module": "unearth",
+        "parent": "OUTER-LAIR",
+        "action_handler": "MEMORIAL-F"
+      },
+      {
+        "id": "STONE",
+        "source_module": "unearth",
+        "parent": "OUTER-LAIR",
+        "action_handler": "STONE-F"
+      },
+      {
+        "id": "BEAST",
+        "source_module": "unearth",
+        "parent": "LAIR",
+        "action_handler": "BEAST-F"
+      },
+      {
+        "id": "NAME",
+        "source_module": "unearth",
+        "parent": "BEDROOM",
+        "action_handler": null
+      },
+      {
+        "id": "SARCASTIC-NAME",
+        "source_module": "unearth",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "YOUR-NAME",
+        "source_module": "unearth",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": "YOUR-NAME-F"
+      },
+      {
+        "id": "BEAST-NAME",
+        "source_module": "unearth",
+        "parent": "GLOBAL-OBJECTS",
+        "action_handler": null
+      },
+      {
+        "id": "SKELETON",
+        "source_module": "unearth",
+        "parent": "INNER-LAIR",
+        "action_handler": null
+      },
+      {
+        "id": "NUT-COM-INTERFACE",
+        "source_module": "unearth",
+        "parent": "INNER-LAIR",
+        "action_handler": "NUT-COM-INTERFACE-F"
+      },
+      {
+        "id": "MICROSCOPIC-FLEET",
+        "source_module": "unearth",
+        "parent": "WAR-CHAMBER",
+        "action_handler": "MICROSCOPIC-FLEET-F"
+      },
+      {
+        "id": "CANOPY",
+        "source_module": "unearth",
+        "parent": "WAR-CHAMBER",
+        "action_handler": "CANOPY-F"
+      },
+      {
+        "id": "VLHURG",
+        "source_module": "unearth",
+        "parent": "WAR-CHAMBER",
+        "action_handler": "VLHURG-F"
+      },
+      {
+        "id": "GGUGVUNT",
+        "source_module": "unearth",
+        "parent": "WAR-CHAMBER",
+        "action_handler": "GGUGVUNT-F"
+      },
+      {
+        "id": "OTHER-PLANETS",
+        "source_module": "unearth",
+        "parent": "WAR-CHAMBER",
+        "action_handler": null
+      },
+      {
+        "id": "THIRD-PLANET",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "THIRD-PLANET-F"
+      },
+      {
+        "id": "BRAIN",
+        "source_module": "unearth",
+        "parent": "MAZE",
+        "action_handler": "GLOBAL-ROOM-F"
+      },
+      {
+        "id": "SYNAPSE",
+        "source_module": "unearth",
+        "parent": "MAZE",
+        "action_handler": null
+      },
+      {
+        "id": "PARTICLE",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "PARTICLE-F"
+      },
+      {
+        "id": "APARTMENT",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "APARTMENT-F"
+      },
+      {
+        "id": "APARTMENT-DOOR",
+        "source_module": "unearth",
+        "parent": "LIVING-ROOM",
+        "action_handler": "APARTMENT-DOOR-F"
+      },
+      {
+        "id": "WINE",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "WINE-F"
+      },
+      {
+        "id": "APPETIZERS",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "APPETIZERS-F"
+      },
+      {
+        "id": "HOSTESS",
+        "source_module": "unearth",
+        "parent": "LIVING-ROOM",
+        "action_handler": "HOSTESS-F"
+      },
+      {
+        "id": "JACKET-FLUFF",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "CAGE",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "DAMOGRAN",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "BOAT-OBJECT",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": "BOAT-OBJECT-F"
+      },
+      {
+        "id": "PILOT-SEAT",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": "PILOT-SEAT-F"
+      },
+      {
+        "id": "KEY",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "KEY-F"
+      },
+      {
+        "id": "CUSHION-FLUFF",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": null
+      },
+      {
+        "id": "TOOLBOX",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": "TOOLBOX-F"
+      },
+      {
+        "id": "MAGNIFYING-GLASS",
+        "source_module": "unearth",
+        "parent": "TOOLBOX",
+        "action_handler": "MAGNIFYING-GLASS-F"
+      },
+      {
+        "id": "AUTOPILOT-BUTTON",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": "AUTOPILOT-BUTTON-F"
+      },
+      {
+        "id": "CHANNEL",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": null
+      },
+      {
+        "id": "SPIRE",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": "DESTINATION-F"
+      },
+      {
+        "id": "CLIFF",
+        "source_module": "unearth",
+        "parent": "SPEEDBOAT",
+        "action_handler": "DESTINATION-F"
+      },
+      {
+        "id": "PLATFORM",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "PLATFORM-F"
+      },
+      {
+        "id": "BANNER",
+        "source_module": "unearth",
+        "parent": "DAIS",
+        "action_handler": null
+      },
+      {
+        "id": "BLASTER",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "BLASTER-F"
+      },
+      {
+        "id": "RIFLES",
+        "source_module": "unearth",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "RIFLES-F"
+      },
+      {
+        "id": "WHALE-OBJECT",
+        "source_module": "unearth",
+        "parent": "INSIDE-WHALE",
+        "action_handler": "WHALE-OBJECT-F"
+      },
+      {
+        "id": "MINERAL-WATER",
+        "source_module": "vogon",
+        "parent": "SATCHEL",
+        "action_handler": "MINERAL-WATER-F"
+      },
+      {
+        "id": "HOLD-FURNISHINGS",
+        "source_module": "vogon",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "DISPENSER",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "DISPENSER-F"
+      },
+      {
+        "id": "DISPENSER-BUTTON",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "DISPENSER-BUTTON-F"
+      },
+      {
+        "id": "FISH-HOLE",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "FISH-HOLE-F"
+      },
+      {
+        "id": "HOOK",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "HOOK-F"
+      },
+      {
+        "id": "DRAIN",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "DRAIN-F"
+      },
+      {
+        "id": "ROBOT-PANEL",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "ROBOT-PANEL-F"
+      },
+      {
+        "id": "BABEL-FISH",
+        "source_module": "vogon",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "BABEL-FISH-F"
+      },
+      {
+        "id": "GLASS-CASE",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "GLASS-CASE-F"
+      },
+      {
+        "id": "KEYBOARD",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": null
+      },
+      {
+        "id": "CASE-SWITCH",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "CASE-SWITCH-F"
+      },
+      {
+        "id": "POETRY-APPRECIATION-CHAIR",
+        "source_module": "vogon",
+        "parent": "CAPTAINS-QUARTERS",
+        "action_handler": "POETRY-APPRECIATION-CHAIR-F"
+      },
+      {
+        "id": "VOGON-CAPTAIN",
+        "source_module": "vogon",
+        "parent": "CAPTAINS-QUARTERS",
+        "action_handler": "VOGON-CAPTAIN-F"
+      },
+      {
+        "id": "POETRY",
+        "source_module": "vogon",
+        "parent": "CAPTAINS-QUARTERS",
+        "action_handler": "POETRY-F"
+      },
+      {
+        "id": "VOGON-CORRIDOR-DOOR",
+        "source_module": "vogon",
+        "parent": "HOLD",
+        "action_handler": "VOGON-CORRIDOR-DOOR-F"
+      },
+      {
+        "id": "VOGON-INNER-DOOR",
+        "source_module": "vogon",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "VOGON-AIRLOCK-DOOR-F"
+      },
+      {
+        "id": "VOGON-OUTER-DOOR",
+        "source_module": "vogon",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "VOGON-AIRLOCK-DOOR-F"
+      },
+      {
+        "id": "AIRLOCK-OBJECT",
+        "source_module": "vogon",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "AIRLOCK-OBJECT-F"
+      },
+      {
+        "id": "EQUATIONS",
+        "source_module": "vogon",
+        "parent": "LOCAL-GLOBALS",
+        "action_handler": "UNIMPORTANT-THING-F"
+      },
+      {
+        "id": "LIGHT",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "light",
+        "action_handler": "LIGHT-F",
+        "synonyms": [
+          "LIGHT",
+          "LIGHTS",
+          "LAMP"
+        ]
+      },
+      {
+        "id": "GLOBAL-SLEEP",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "sleep",
+        "action_handler": "GLOBAL-SLEEP-F",
+        "synonyms": [
+          "SLEEP",
+          "NAP",
+          "SNOOZE"
+        ]
+      },
+      {
+        "id": "SPEECH",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "speech",
+        "action_handler": "SPEECH-F",
+        "synonyms": [
+          "SPEECH"
+        ]
+      },
+      {
+        "id": "GROUND",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "ground",
+        "action_handler": "GROUND-F",
+        "synonyms": [
+          "FLOOR",
+          "GROUND",
+          "MUD"
+        ]
+      },
+      {
+        "id": "WALLS",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "wall",
+        "action_handler": "WALLS-F",
+        "synonyms": [
+          "WALL",
+          "WALLS"
+        ]
+      },
+      {
+        "id": "CEILING",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "ceiling",
+        "action_handler": "CEILING-F",
+        "synonyms": [
+          "CEILIN",
+          "ROOF"
+        ]
+      },
+      {
+        "id": "WINDOW",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "description": "window",
+        "action_handler": "WINDOW-F",
+        "synonyms": [
+          "WINDOW"
+        ]
+      },
+      {
+        "id": "STAIRS",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "description": "stairs",
+        "action_handler": "STAIRS-F",
+        "synonyms": [
+          "STAIR",
+          "STAIRS",
+          "STAIRW",
+          "GANGWA"
+        ]
+      },
+      {
+        "id": "AIR",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "air",
+        "action_handler": null,
+        "synonyms": [
+          "AIR"
+        ]
+      },
+      {
+        "id": "SKY",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "sky",
+        "action_handler": "SKY-F",
+        "synonyms": [
+          "SKY"
+        ]
+      },
+      {
+        "id": "STAR",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "sun",
+        "action_handler": "STAR-F",
+        "synonyms": [
+          "STAR",
+          "SUN",
+          "SYSTEM",
+          "SOL"
+        ]
+      },
+      {
+        "id": "HANDS",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "your hand",
+        "action_handler": "HANDS-F",
+        "synonyms": [
+          "HANDS",
+          "HAND"
+        ]
+      },
+      {
+        "id": "TEETH",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "your teeth",
+        "action_handler": null,
+        "synonyms": [
+          "TEETH"
+        ]
+      },
+      {
+        "id": "HEAD",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "your head",
+        "action_handler": null,
+        "synonyms": [
+          "HEAD",
+          "FACE"
+        ]
+      },
+      {
+        "id": "EYES",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "your eyes",
+        "action_handler": "EYES-F",
+        "synonyms": [
+          "EYE",
+          "EYES"
+        ]
+      },
+      {
+        "id": "EARS",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "your ears",
+        "action_handler": null,
+        "synonyms": [
+          "EAR",
+          "EARS"
+        ]
+      },
+      {
+        "id": "PROTAGONIST",
+        "source_module": "globals",
+        "parent": null,
+        "description": "it",
+        "action_handler": "PROTAGONIST-F",
+        "synonyms": [
+          "PROTAG"
+        ]
+      },
+      {
+        "id": "ME",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "yourself",
+        "action_handler": "ME-F",
+        "synonyms": [
+          "I",
+          "ME",
+          "MYSELF",
+          "SELF"
+        ]
+      },
+      {
+        "id": "GLOBAL-ROOM",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "room",
+        "action_handler": "GLOBAL-ROOM-F",
+        "synonyms": [
+          "ROOM",
+          "CHAMBER",
+          "PLACE",
+          "HALL"
+        ]
+      },
+      {
+        "id": "OBJECT-OF-GAME",
+        "source_module": "globals",
+        "parent": "GLOBAL-OBJECTS",
+        "description": "object of the game",
+        "action_handler": "OBJECT-OF-GAME-F",
+        "synonyms": [
+          "OBJECT",
+          "GAME",
+          "GOAL"
+        ]
+      },
+      {
+        "id": "CONTROLS",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "description": "the controls",
+        "action_handler": "CONTROLS-F",
+        "synonyms": [
+          "CONTRO",
+          "PANEL",
+          "CONSOL"
+        ]
+      },
+      {
+        "id": "CONVERSATION",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "description": "conversation",
+        "action_handler": "CONVERSATION-F",
+        "synonyms": [
+          "CONVER"
+        ]
+      },
+      {
+        "id": "GUARDS",
+        "source_module": "globals",
+        "parent": "LOCAL-GLOBALS",
+        "description": "one of the guards",
+        "action_handler": "GUARDS-F",
+        "synonyms": [
+          "ONE",
+          "GUARD",
+          "GUARDS"
+        ]
+      },
+      {
+        "id": "FLOWERPOT",
+        "source_module": "heart",
+        "parent": "INSIDE-WHALE",
+        "description": "flowerpot",
+        "action_handler": "FLOWERPOT-F",
+        "synonyms": [
+          "FLOWER",
+          "POT",
+          "SOIL",
+          "DIRT"
+        ]
+      }
+    ],
+    "entity_count": 189,
+    "interpretation": "Each entity record preserves its source ZIL IN parent and ACTION handler. IN=LOCAL-GLOBALS or GLOBAL-OBJECTS is a scoping relationship, not an ordinary physical location. Container placement can change at runtime; this directory is the authored baseline, not the live state. The directory includes global scenery and parser-scope objects as well as interactive items; some entities are abstract/global rather than physical props.",
+    "catalog_fields": [
+      "id",
+      "source_module",
+      "parent (source ZIL IN relation)",
+      "action_handler"
+    ],
+    "optional_enrichment_fields": "Some high-value or newly added nodes also carry description and synonym arrays. A full parser vocabulary pass remains future work."
+  },
+  "state_model": {
+    "source_state_variables": [
+      {
+        "id": "HOUSE-DEMOLISHED",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "HEADACHE",
+        "source_module": "earth",
+        "source_initial_value": true
+      },
+      {
+        "id": "SLEEVE-TIED",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "BULLDOZER-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "DEAD-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "PROSSER-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "PROSSER-LYING",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "GONE-AROUND",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "FORD-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "FORD-SLEEPING",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "GUARDS-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "HEART-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "FLUFF-TO-GOWN",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "TOWEL-MUDDY",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "TOWEL-OFFERED",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "DRUNK-LEVEL",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "FORD-POINT",
+        "source_module": "earth",
+        "source_initial_value": 15
+      },
+      {
+        "id": "DOG-FED",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "PEANUTS-BOUGHT",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "SANDWICH-BOUGHT",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "VOGON-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "FORD-GONE",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "EARTH-DEMOLISHED",
+        "source_module": "earth",
+        "source_initial_value": false
+      },
+      {
+        "id": "UNEASY-COUNTER",
+        "source_module": "earth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "IDENTITY-FLAG",
+        "source_module": "earth",
+        "source_initial_value": null
+      },
+      {
+        "id": "LYING-DOWN",
+        "source_module": "globals",
+        "source_initial_value": false
+      },
+      {
+        "id": "HERE",
+        "source_module": "globals",
+        "source_initial_value": null
+      },
+      {
+        "id": "LIT",
+        "source_module": "globals",
+        "source_initial_value": null
+      },
+      {
+        "id": "MOVES",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "SCORE",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "VOGON-PROB",
+        "source_module": "globals",
+        "source_initial_value": 100
+      },
+      {
+        "id": "HEART-PROB",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "TRAAL-PROB",
+        "source_module": "globals",
+        "source_initial_value": 60
+      },
+      {
+        "id": "FLEET-PROB",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "WHALE-PROB",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "TRILLIAN-PROB",
+        "source_module": "globals",
+        "source_initial_value": 15
+      },
+      {
+        "id": "ZAPHOD-PROB",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "FORD-PROB",
+        "source_module": "globals",
+        "source_initial_value": 15
+      },
+      {
+        "id": "DREAMING",
+        "source_module": "globals",
+        "source_initial_value": false
+      },
+      {
+        "id": "DARK-COUNTER",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "DARK-FLAG",
+        "source_module": "globals",
+        "source_initial_value": false
+      },
+      {
+        "id": "CURRENT-EXIT",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "GROGGY",
+        "source_module": "globals",
+        "source_initial_value": false
+      },
+      {
+        "id": "LYING-COUNTER",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "GUTS-ROOM",
+        "source_module": "globals",
+        "source_initial_value": null
+      },
+      {
+        "id": "HOLDING-NO-TEA",
+        "source_module": "globals",
+        "source_initial_value": true
+      },
+      {
+        "id": "ENGINEER-COUNTER",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "THUMB-SHOWN",
+        "source_module": "globals",
+        "source_initial_value": 0
+      },
+      {
+        "id": "TEA-SHOWN",
+        "source_module": "heart",
+        "source_initial_value": null
+      },
+      {
+        "id": "SUBSTITUTE-DRUNK",
+        "source_module": "heart",
+        "source_initial_value": false
+      },
+      {
+        "id": "MARVIN-COUNTER",
+        "source_module": "heart",
+        "source_initial_value": 0
+      },
+      {
+        "id": "GUN-COUNTER",
+        "source_module": "heart",
+        "source_initial_value": 0
+      },
+      {
+        "id": "TEA-COUNTER",
+        "source_module": "heart",
+        "source_initial_value": 0
+      },
+      {
+        "id": "LANDED",
+        "source_module": "heart",
+        "source_initial_value": false
+      },
+      {
+        "id": "AWAITING-REPLY",
+        "source_module": "heart",
+        "source_initial_value": null
+      },
+      {
+        "id": "ARGUMENT-COUNTER",
+        "source_module": "heart",
+        "source_initial_value": 0
+      },
+      {
+        "id": "LOOK-COUNTER",
+        "source_module": "heart",
+        "source_initial_value": 0
+      },
+      {
+        "id": "DRIVE-TO-CONTROLS",
+        "source_module": "heart",
+        "source_initial_value": false
+      },
+      {
+        "id": "DRIVE-TO-PLOTTER",
+        "source_module": "heart",
+        "source_initial_value": false
+      },
+      {
+        "id": "BROWNIAN-SOURCE",
+        "source_module": "heart",
+        "source_initial_value": null
+      },
+      {
+        "id": "DARK-CONTROLLED",
+        "source_module": "heart",
+        "source_initial_value": false
+      },
+      {
+        "id": "NAME-TOLD",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "BEARINGS-LOST",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "BEAST-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "CARELESS-WORDS-FLAG",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "DOG-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "MAZE-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "BRAIN-DAMAGED",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "ITEM-DROPPED-AT-PARTY",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "FLUFF-REMOVED",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "CRASH-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "BOAT-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "DESTINATION",
+        "source_module": "unearth",
+        "source_initial_value": null
+      },
+      {
+        "id": "BOAT-DOCKED",
+        "source_module": "unearth",
+        "source_initial_value": false
+      },
+      {
+        "id": "AUTOPILOT-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "DAIS-COUNTER",
+        "source_module": "unearth",
+        "source_initial_value": 0
+      },
+      {
+        "id": "GROGGY-COUNTER",
+        "source_module": "vogon",
+        "source_initial_value": 0
+      },
+      {
+        "id": "GOWN-HUNG",
+        "source_module": "vogon",
+        "source_initial_value": false
+      },
+      {
+        "id": "PANEL-BLOCKER",
+        "source_module": "vogon",
+        "source_initial_value": null
+      },
+      {
+        "id": "ITEM-ON-SATCHEL",
+        "source_module": "vogon",
+        "source_initial_value": null
+      },
+      {
+        "id": "FISH-COUNTER",
+        "source_module": "vogon",
+        "source_initial_value": 5
+      },
+      {
+        "id": "GLASS-CASE-SCORE",
+        "source_module": "vogon",
+        "source_initial_value": false
+      },
+      {
+        "id": "CAPTAIN-COUNTER",
+        "source_module": "vogon",
+        "source_initial_value": 0
+      },
+      {
+        "id": "LINE-NUMBER",
+        "source_module": "vogon",
+        "source_initial_value": 0
+      },
+      {
+        "id": "POEM-ENJOYED",
+        "source_module": "vogon",
+        "source_initial_value": false
+      },
+      {
+        "id": "AIRLOCK-COUNTER",
+        "source_module": "vogon",
+        "source_initial_value": 0
+      }
+    ],
+    "additional_runtime_fields_required": [
+      "current_room",
+      "player_identity",
+      "inventory_tree",
+      "object_parent_overrides",
+      "object_flags_overrides",
+      "open_doors",
+      "light_state",
+      "moves",
+      "score",
+      "active_scene",
+      "dreaming",
+      "active_timers_and_due_turns",
+      "random_choices_already_made",
+      "pending_parser_question",
+      "last_referents_it_them",
+      "event_log"
+    ],
+    "important_rule": "The parsed source initial values are declarations, not a reliable save-game snapshot. In particular HERE and IDENTITY-FLAG are declared unset in these modules; the compiled game's startup/runtime initialization must establish actual live values. Use the original interpreter's first screen as runtime authority.",
+    "embedded_variable_count": 86,
+    "coverage_note": "This JSON embeds 86 key state flags/counters from the wider source variable inventory (221 GLOBAL declarations parsed). It is a selected operational subset, not a dump of every parser scratch variable, string constant, or table."
+  },
+  "temporal_topology": {
+    "timer_routines": [
+      {
+        "id": "I-HOUSEWRECK",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-THING",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-BULLDOZER",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-PROSSER",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-FORD",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-DOG",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-VOGONS",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-UNEASY",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-ARTHUR",
+        "source_module": "earth"
+      },
+      {
+        "id": "I-BRAIN-DEATH",
+        "source_module": "globals"
+      },
+      {
+        "id": "I-ENGINEER",
+        "source_module": "globals"
+      },
+      {
+        "id": "I-MARVIN",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-PLANT",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-TEA",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-LANDING",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-ZAPHOD",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-REPLY",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-ARGUMENT",
+        "source_module": "heart"
+      },
+      {
+        "id": "I-BEAST",
+        "source_module": "unearth"
+      },
+      {
+        "id": "I-CARELESS-WORDS",
+        "source_module": "unearth"
+      },
+      {
+        "id": "I-HOSTESS",
+        "source_module": "unearth"
+      },
+      {
+        "id": "I-SPEEDBOAT",
+        "source_module": "unearth"
+      },
+      {
+        "id": "I-WHALE",
+        "source_module": "unearth"
+      },
+      {
+        "id": "I-FOLLOW",
+        "source_module": "verbs"
+      },
+      {
+        "id": "I-GROGGY",
+        "source_module": "vogon"
+      },
+      {
+        "id": "I-ANNOUNCEMENT",
+        "source_module": "vogon"
+      },
+      {
+        "id": "I-GUARDS",
+        "source_module": "vogon"
+      },
+      {
+        "id": "I-CAPTAIN",
+        "source_module": "vogon"
+      }
+    ],
+    "timer_semantics": "The game uses a turn/event queue. A command may schedule or disable future interrupt routines; these may move actors, change object placements, produce prompts, trigger hazards, or kill/finish the player. Track queue entries as (routine, due_move, enabled, scheduling_context). Do not replace this with generic narrative time.",
+    "global_probability_variables": [
+      "VOGON-PROB",
+      "HEART-PROB",
+      "TRAAL-PROB",
+      "FLEET-PROB",
+      "WHALE-PROB",
+      "TRILLIAN-PROB",
+      "ZAPHOD-PROB",
+      "FORD-PROB"
+    ]
+  },
+  "narrative_episodes": [
+    {
+      "id": "EARTH_ARTHUR",
+      "module": "earth",
+      "scene_locations": [
+        "BEDROOM",
+        "FRONT-PORCH",
+        "FRONT-OF-HOUSE",
+        "BACK-OF-HOUSE",
+        "COUNTRY-LANE",
+        "PUB"
+      ],
+      "identity": "Arthur Dent",
+      "notes": "Opening home demolition / Pub sequence; timed bulldozer, Prosser, Ford and Vogon-fleet events. Earth sequence can include an identity transition to Ford and later returns to Arthur."
+    },
+    {
+      "id": "VOGON_CAPTURE",
+      "module": "vogon",
+      "scene_locations": [
+        "HOLD",
+        "CAPTAINS-QUARTERS",
+        "AIRLOCK"
+      ],
+      "identity": "typically Arthur with Ford present",
+      "notes": "Timed grogginess, announcements, guards, Babel Fish dispenser, poetry-appreciation scene, and airlock sequence."
+    },
+    {
+      "id": "HEART_OF_GOLD",
+      "module": "heart",
+      "scene_locations": [
+        "PANTRY",
+        "GALLEY",
+        "BRIDGE",
+        "FORE-CORRIDOR",
+        "AFT-CORRIDOR",
+        "ENTRY-BAY",
+        "ENGINE-ROOM",
+        "HATCHWAY",
+        "ACCESS-SPACE",
+        "RAMP"
+      ],
+      "identity": "Arthur or other story identities as state dictates",
+      "notes": "Ship exploration, screening-door tea/no-tea puzzle, Marvin repair task, plant/fluff chain, Nutrimat, Improbability Drive and other stateful ship mechanisms."
+    },
+    {
+      "id": "BEAST_AND_BRAIN",
+      "module": "unearth",
+      "scene_locations": [
+        "LAIR",
+        "OUTER-LAIR",
+        "INNER-LAIR",
+        "WAR-CHAMBER",
+        "MAZE",
+        "INSIDE-WHALE"
+      ],
+      "identity": "episode-dependent",
+      "notes": "Beast, memorial, towel/visibility, brain-maze and microscopic-war content. Several exits/transitions are callback-driven, not ordinary room links."
+    },
+    {
+      "id": "TRILLIAN_PARTY",
+      "module": "unearth",
+      "scene_locations": [
+        "LIVING-ROOM",
+        "DINING-ROOM",
+        "KITCHEN"
+      ],
+      "identity": "Trillian",
+      "notes": "Entering the living room changes IDENTITY-FLAG to Trillian and changes inventory/actor placements as part of a dream-like scene."
+    },
+    {
+      "id": "ZAPHOD_SPEEDBOAT",
+      "module": "unearth",
+      "scene_locations": [
+        "SPEEDBOAT",
+        "DAIS"
+      ],
+      "identity": "Zaphod",
+      "notes": "Entering the speedboat sets identity to Zaphod, alters inventory/container placements, sets a destination, and schedules a timed steering event."
+    }
+  ],
+  "source_derived_rule_notes": [
+    {
+      "topic": "Hangover/tablet",
+      "summary": "The TABLET begins inside the GOWN. Taking/eating it clears HEADACHE and increases SCORE by 10. The hangover affects movement and other interactions.",
+      "module": "earth",
+      "handlers": [
+        "TABLET-F",
+        "BEDROOM-EXIT-F"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Gown and exit",
+      "summary": "The GOWN is wearable; sleeves may be tied. The outside exit from the porch invokes CLOTHES-EXIT-F and checks whether the gown is worn.",
+      "module": "earth",
+      "handlers": [
+        "GOWN-F",
+        "SLEEVES-F",
+        "CLOTHES-EXIT-F"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Bulldozer timer",
+      "summary": "I-BULLDOZER increments a counter and eventually triggers a lethal house-demolition outcome when the player remains exposed to the event. Lying down or house-demolished state disables/suppresses the event.",
+      "module": "earth",
+      "handlers": [
+        "I-BULLDOZER",
+        "BRICK-DEATH"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Vogon arrival and Earth sequence",
+      "summary": "I-VOGONS is a multi-turn sequence. It changes the scene, moves the fleet and Thumb signaling device, and can lead to dematerialization or Earth destruction depending on current identity and state.",
+      "module": "earth",
+      "handlers": [
+        "I-VOGONS",
+        "GO-TO-LANE",
+        "LEAVE-EARTH"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Vogon Hold setup",
+      "summary": "On the first end-of-turn in HOLD, peanuts become takeable, Ford is moved into the room, mineral water moves to Ford, GROGGY becomes true, and several timed events are scheduled (including Ford, announcements, guards). SCORE increases by 8.",
+      "module": "vogon",
+      "handlers": [
+        "HOLD-F",
+        "I-GROGGY",
+        "I-FORD",
+        "I-ANNOUNCEMENT",
+        "I-GUARDS"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Marvin and hatch",
+      "summary": "Marvin's interaction can start a timed repair task. He asks the player to meet him in ACCESS-SPACE after a delay and provide a randomly chosen tool from TOOL-LIST. Correct delivery opens the hatch, changes counters/flags, and awards score.",
+      "module": "heart",
+      "handlers": [
+        "MARVIN-F",
+        "I-MARVIN"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Marvin's Pantry",
+      "summary": "Entering the pantry can cause a lethal depression check if SCORE is below 300; first safe entry awards 25 points.",
+      "module": "heart",
+      "handlers": [
+        "PANTRY-F"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Screening Door",
+      "summary": "The SCREENING-DOOR-F routine treats the door as an actor. To satisfy it, the player must have TEA and the HOLDING-NO-TEA condition true, show one of TEA/NO-TEA, then show the other in a separate command; the second distinct presentation causes an automatic KNOCK attempt. Opening then depends on the held-tea/no-tea conditions still being true.",
+      "module": "heart",
+      "handlers": [
+        "SCREENING-DOOR-F",
+        "TEA-F",
+        "NO-TEA-F"
+      ],
+      "confidence": "source_static",
+      "sequence": [
+        "Hold TEA; verify HOLDING-NO-TEA is true.",
+        "SHOW TEA or SHOW NO-TEA.",
+        "SHOW the other one in a distinct command.",
+        "The handler performs KNOCK; the KNOCK/OPEN branch checks simultaneous tea/no-tea conditions."
+      ]
+    },
+    {
+      "topic": "Plant growth and fluff",
+      "summary": "Four separate kinds of fluff are buried in FLOWERPOT to schedule plant growth. Watering the unbloomed plant with mineral water, substitute, or tea makes it shrivel rather than grow.",
+      "module": "heart",
+      "handlers": [
+        "FLOWERPOT-F",
+        "PLANT-F",
+        "I-PLANT"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Engine Room reveal",
+      "summary": "The Engine Room description changes after repeated looks; on the third look the main drive becomes available globally, the spare drive and two tools are placed in the room, and score increases.",
+      "module": "heart",
+      "handlers": [
+        "ENGINE-ROOM-F"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Identity/episode changes",
+      "summary": "The source explicitly changes IDENTITY-FLAG on entry to scenes: ENTRY-BAY sets Arthur, LIVING-ROOM sets Trillian, and SPEEDBOAT sets Zaphod. These are state transitions, not merely descriptions.",
+      "module": "heart/unearth",
+      "handlers": [
+        "ENTRY-BAY-F",
+        "LIVING-ROOM-F",
+        "SPEEDBOAT-F"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Speedboat timed steering",
+      "summary": "Entering SPEEDBOAT activates a timed event, sets Zaphod identity, moves the player into the pilot seat, sets destination CHANNEL and starts I-SPEEDBOAT. Steering toward CLIFF or SPIRE changes crash-counter behavior; the autopilot and turn counter affect the outcome.",
+      "module": "unearth",
+      "handlers": [
+        "SPEEDBOAT-F",
+        "I-SPEEDBOAT",
+        "BOAT-OBJECT-F"
+      ],
+      "confidence": "source_static"
+    },
+    {
+      "topic": "Airlock deadline",
+      "summary": "AIRLOCK-F advances AIRLOCK-COUNTER at end of turns. The source describes a sequence culminating in ejection into space and a rescue transition to DARK; Guide possession affects an additional text event.",
+      "module": "vogon",
+      "handlers": [
+        "AIRLOCK-F"
+      ],
+      "confidence": "source_static"
+    }
+  ],
+  "dm_protocol": {
+    "prime_directive": "Operate the mapped game world; do not merely narrate a plausible Hitchhiker story. The ZIL-derived map constrains decisions, and the original interpreter is the external referee when available.",
+    "per_player_command": [
+      "1. Parse player intent; preserve the player's exact command in the event log.",
+      "2. Resolve verb, direct object, indirect object, pronouns/referents, and parser ambiguity using the game's vocabulary and scope.",
+      "3. Check current player identity, room, visibility, light, object location/containment, flags, and action-handler preconditions.",
+      "4. Apply only supported effects. Update object parents, flags, counters, score, identity, room, and queued events atomically.",
+      "5. Advance the game's turn/event queue exactly when the source verb/action would advance it. Process due interrupts in their source order when known; mark uncertain ordering as unknown rather than inventing it.",
+      "6. Generate the response from the resulting state and the source's narrative function, without claiming state changes that were not applied.",
+      "7. Record before/after state deltas, evidence source, and confidence in event_log."
+    ],
+    "rules_of_engagement": [
+      "Never convert a PER exit into a free TO exit.",
+      "Never treat LOCAL-GLOBALS or GLOBAL-OBJECTS as physical rooms.",
+      "Never forget timers after they are scheduled; timer events may occur even if the player chooses unrelated actions.",
+      "Never merge Arthur, Ford, Trillian, and Zaphod into one persistent protagonist identity. Track IDENTITY-FLAG.",
+      "Never silently invent an object, puzzle solution, score award, movement, timer, or death condition. Mark uncertain rules and request interpreter comparison.",
+      "When the player gives an answer to a game-generated question, consume it as the pending prompt expects; do not treat it as an unrelated fresh command.",
+      "Distinguish source-derived behavior from verified runtime behavior."
+    ],
+    "runtime_state_template": {
+      "game_release": "s4.z3 / identify exact story serial from interpreter before play",
+      "current_room": null,
+      "player_identity": null,
+      "score": 0,
+      "moves": 0,
+      "inventory_root": [],
+      "object_parent_overrides": {},
+      "object_flag_overrides": {},
+      "global_state_overrides": {},
+      "open_doors": [],
+      "light_state": null,
+      "active_scene": null,
+      "dreaming": null,
+      "pending_prompt": null,
+      "parser_referents": {},
+      "timer_queue": [],
+      "random_outcomes": {},
+      "event_log": []
+    },
+    "interpreter_comparison_protocol": "For each test command, capture the original interpreter's output and status line, compare with predicted after-state, then amend the map or runtime ledger. A disagreement is evidence of an incomplete/mismatched map or a DM execution error; do not patch it with an unsupported guess."
+  },
+  "known_gaps_and_next_validation": [
+    "The archived source snapshot has not been proven to correspond exactly to compiled COMPILED/s4.z3.",
+    "The exact startup room, initial identity, initial object placement overrides, and initial timer state must be read from a fresh interpreter session.",
+    "Full grammar and parser edge cases are not yet encoded; consult parser.zil and syntax.zil when a command is ambiguous.",
+    "The complete 505-routine bodies are not embedded in this JSON. The source module URLs and referenced action/timer handler names are the evidence trail.",
+    "The source's turn scheduling, interrupt priority, and exact queue semantics need to be checked against misc.zil before claiming full turn-engine equivalence.",
+    "Some source-defined rooms have callback-controlled or dream-sequence transitions not represented by static exits alone.",
+    "The map is a knowledge base/schema for a DM, not a Z-machine emulator and not a compiled replacement game.",
+    "Some object declarations are parser-scope scenery or global referents, not local props. The catalog now includes all 189 source object declarations identified by line-level source inventory, including scenery objects omitted by the first structural pass."
+  ]
+}
