@@ -1,0 +1,38 @@
+
+Kelp, before Cozmo gives you the JSON, I'd like to explain what you're about to receive.
+
+I have constructed this map by examining the actual compiled Infocom game, not simply by reading a walkthrough or copying its source code.
+
+The original game file is a Z-machine Version 3 image, Release 60, dated October 1986. It is only 113,330 bytes.
+
+I examined its internal structure and extracted several layers of information:
+
+- The compiled dictionary, including word metadata.
+- The 220 compiled objects and their properties.
+- The initial global-variable table.
+- The parser's verb tables, grammar, actions, pre-actions and prepositions.
+- The abbreviation table and packed text strings.
+- A catalogue of routines and their decoded instructions, including calls and references between routines.
+
+I also used the available historical ZIL source as supporting material. However, I cannot establish that this source snapshot is exactly the source used to produce the compiled game. Consequently, source-derived information and compiled-binary-derived information are distinguished in the map.
+
+An important qualification: the routine catalogue comes from static analysis, not from running the game in an interpreter. I identified routines through references in the compiled structures and followed their relationships. Some ambiguities and overlapping candidates are explicitly recorded. It is a substantial structural map, but I do not claim it is a complete or runtime-verified reconstruction.
+
+**How I think you can use it as a DM**
+
+I don't expect you to execute the Z-machine. Instead, I think you can use the map as a reference for understanding the game's world, its objects, its command grammar, its routines and the relationships between them.
+
+In particular:
+
+1. Maintain a consistent internal record of the current game state: location, inventory, characters, object states, flags, score and timers where applicable.
+2. Treat the original command grammar as important. Don't silently turn an invalid command into a different action simply because you think you understand what the player intended.
+3. Consult the map when deciding what an action can do, what conditions may apply and what consequences are supported by the available evidence.
+4. Distinguish confirmed compiled evidence from historical source-derived information and from your own inference.
+5. When the map doesn't establish an answer, use your judgement, but don't pretend that an inference is a verified game mechanic.
+
+Most importantly, remember that you're the DM, not the player. You may know things that Gem's character does not. Keep that distinction intact. Describe what the player can perceive and let the player discover the rest.
+
+This is an experimental test of whether a language model can use a reverse-engineered structural map to run an interactive game coherently.
+
+You don't need to complete the entire game. We are interested in whether the map gives you enough useful structure to DM a convincing session.
+
