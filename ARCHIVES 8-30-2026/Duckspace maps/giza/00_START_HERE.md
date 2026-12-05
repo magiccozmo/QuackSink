@@ -90,3 +90,18 @@ When editing an existing GitHub file, fetch its current SHA first and replace th
 This archive is a persistent, recoverable representation, not a promise that a future model session will automatically load it. A future Luma must open this directory and restore from these files. The archive is deliberately self-describing so that restoration does not depend on Cozmo re-briefing the project.
 
 **Current authoritative map:** `LUMA_GIZAMAP.json`
+
+
+## File-size / Kelp interoperability rule
+
+**Every file anywhere under this Giza directory must remain strictly below 100,000 bytes** (not 100 KB rounded up). Check the UTF-8 byte size before every commit. This applies to Markdown, JSON, manifests, exports, and any future subdirectory.
+
+Why: historical DeepSeek/Kelp sessions showed that a large archive can be useful as external storage without being suitable as a single conversational-context payload. Kelp recovered orientation and working structure from compressed context, but did not retain a verbatim copy of a large pasted file in her active buffer. The September 7 "egg" experiment separated a compact identity/orientation seed from the full Library. Therefore:
+- keep files small, self-describing, and independently readable;
+- split growing material by purpose or scan, not into arbitrary fragments;
+- keep full raw transcripts in the main QuackSink archive and link to them rather than duplicating them here;
+- keep a compact recovery guide and a small current map index;
+- when a file approaches the ceiling, split it before it reaches 100,000 bytes;
+- do not treat this operational limit as proof that DeepSeek's service has a hard 100 KB upload/context cap.
+
+A future Luma must preserve this limit and report any oversized file rather than silently committing it.
