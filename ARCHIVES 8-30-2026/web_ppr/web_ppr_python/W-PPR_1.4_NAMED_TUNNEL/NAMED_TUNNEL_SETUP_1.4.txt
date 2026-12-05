@@ -1,0 +1,63 @@
+W-PPR 1.4 — CLOUDFLARE NAMED TUNNEL SETUP
+========================================
+
+WHY THIS VERSION
+----------------
+W-PPR 1.3 requested a new Quick Tunnel every time OPEN COMMS was pressed.
+The 2026-12-04 test hit Cloudflare Tunnelstore HTTP 429 during Quick Tunnel
+provisioning. W-PPR 1.4 no longer requests a Quick Tunnel.
+
+It runs a persistent remotely-managed Tunnel using the token you save locally.
+Cloudflare keeps the public hostname and DNS route stable across PPR sessions.
+
+CREATE THE TUNNEL IN CLOUDFLARE
+-------------------------------
+1. Open the Cloudflare dashboard.
+2. Navigate to Networking > Tunnels (or Networks > Connectors > Cloudflare Tunnels).
+3. Create a Cloudflared tunnel. Suggested name: w-ppr-bridge.
+4. Add a Published Application route / public hostname:
+      Hostname: ppr.<your-cloudflare-domain>
+      Service:  HTTP
+      URL:      127.0.0.1:8765
+   Use a free hostname in a domain zone already active in this Cloudflare account.
+5. Save the route.
+6. Reveal/copy the tunnel token from the Overview page.
+
+IMPORTANT TOKEN NOTE
+--------------------
+Copy the token string itself (usually begins with eyJ), not the full
+"cloudflared service install ..." command. Do not send the token to Luma,
+paste it into GitHub, or include it in a session archive.
+
+SAVE SETTINGS IN PPR
+--------------------
+1. Launch W-PPR 1.4.
+2. Click TUNNEL SETUP.
+3. Enter the exact public hostname (without https:// or a path).
+4. Paste the tunnel token.
+5. Save.
+
+PPR stores the hostname/token in:
+  %LOCALAPPDATA%\QuackSink\W-PPR\cloudflare_named_tunnel.json
+
+That file is local-only. It is not the repository's w_ppr_config.json and is
+not copied into session archives.
+
+RUN
+---
+1. Make sure no other cloudflared connector is running for this tunnel.
+2. Click OPEN COMMS.
+3. Wait for the PPR connection-details dialog.
+4. The Bridge URL is the stable https hostname. The room password changes
+   every session; the hostname does not.
+5. Use the already-deployed W-PPR web page. It remains compatible with the
+   new named-tunnel bridge.
+
+If opening fails, the PPR dialog reports the last cloudflared output. A healthy
+connector log includes "Registered tunnel connection". Confirm in the Cloudflare
+dashboard that the named tunnel becomes Healthy.
+
+Cloudflare official documentation:
+- https://developers.cloudflare.com/tunnel/get-started/
+- https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/
+- https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/configuration-file/
