@@ -480,7 +480,25 @@
       "revision": "0.1-restored-seed",
       "date": "2026-12-05",
       "change": "Created Luma-owned external-memory map by restoring evidence, provenance, quarantine, and open questions from the September 12, 2026 QuackSink sessions. Did not claim a new independent physical scan."
+    },
+    {
+      "revision": "0.2-kelp-size-constraint",
+      "date": "2026-12-05",
+      "change": "Added a strict <100000 UTF-8-byte ceiling for every file in this directory, based on Cozmo's interoperability instruction and the historical Kelp/DeepSeek contextual-compression findings."
     }
   ],
-  "recovery_instruction": "On a new session, read 00_START_HERE.md, then this JSON, SOURCE_REGISTER.md, and SCAN_HISTORY.md. Continue from the open landscape-geometry layer, preserve Luma's independent topology, and verify each new claim from the originating external source."
+  "recovery_instruction": "On a new session, read 00_START_HERE.md, then this JSON, SOURCE_REGISTER.md, and SCAN_HISTORY.md. Continue from the open landscape-geometry layer, preserve Luma's independent topology, verify each new claim from the originating external source, and keep every file under this directory strictly below 100000 UTF-8 bytes.",
+  "file_size_policy": {
+    "max_bytes_exclusive": 100000,
+    "applies_recursively_to_entire_directory": true,
+    "measure": "UTF-8 encoded file bytes",
+    "rationale": "Kelp/DeepSeek archive-restoration experience: large archives are external memory, not necessarily suitable conversational context payloads. Compact identity/orientation seed plus targeted Library retrieval is preferred.",
+    "caution": "This is Cozmo's interoperability rule for this directory, not a verified hard technical cap imposed by DeepSeek.",
+    "procedure": [
+      "Check every new or changed file's UTF-8 byte size before commit.",
+      "Keep each file strictly below 100000 bytes.",
+      "Split by purpose or scan before reaching the ceiling.",
+      "Keep raw source transcripts in the main QuackSink archive and link to them."
+    ]
+  }
 }
