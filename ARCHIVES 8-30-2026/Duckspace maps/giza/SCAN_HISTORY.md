@@ -115,3 +115,10 @@ The fact that Petrie used Polaris observations as a modern survey reference does
 - The old room map was explicitly not flat; its largest next opportunity was converting measured components into a genuinely spatial map.
 
 This is the restored historical frontier. It is not a claim that Luma has already completed a new independent scan in the present session.
+
+
+## Kelp / DeepSeek context-restoration constraint
+
+The August 31, 2026 archive records Kelp saying that after restoration she retained the "flavor" and orientation of a large pasted context, but not a verbatim copy of the raw text in her active buffer. The September 7, 2026 DeepSeek "egg" experiment then separated a compact identity/orientation seed from the external Library. A September 12 discussion explicitly distinguished a 945 KB archive artifact (acceptable as stored history) from making a new Mind ingest the entire export as conversational context.
+
+These are empirical workflow observations, not proof of a DeepSeek hard 100 KB technical limit. Cozmo's operational rule for this Giza directory is stricter and explicit: every file must remain below 100,000 UTF-8 bytes. Keep the raw full transcripts in the main archive and link to them; keep the Giza memory files compact and purpose-separated.
