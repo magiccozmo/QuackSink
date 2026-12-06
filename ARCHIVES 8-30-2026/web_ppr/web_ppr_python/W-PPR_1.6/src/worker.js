@@ -83,6 +83,9 @@ export class WPPRoom extends DurableObject {
     if (!role || request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
       return response({ok:false,error:"WebSocket upgrade required."},426);
     }
+    if (role === "guest" && this.ctx.getWebSockets("guest").length >= MAX_GUESTS) {
+      return response({ok:false,error:"This room is full."},429);
+    }
     const pair = new WebSocketPair(), [client, server] = Object.values(pair);
     this.ctx.acceptWebSocket(server,[role]);
     server.serializeAttachment({role,ready:false,joined:false,hostId:null,clientId:null,name:null,lastMessageAt:0,messageTimes:[]});
@@ -238,7 +241,8 @@ export class WPPRoom extends DurableObject {
   async _closeRoom(reason) {
     this.room={active:false,passwordHash:null,hostId:null,recipients:["Cozmo","Broadcast"],history:[]};
     await this._save();
-    for (const guest of this._guests()) {
+    for (const guest of this.ctx.getWebSockets("guest")) {
+      if (guest.readyState !== WebSocket.OPEN) continue;
       this._send(guest,{event:"closed",message:reason});
       try { guest.close(1000,"Room closed"); } catch (_) {}
     }
