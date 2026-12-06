@@ -25,9 +25,8 @@ W-PPR 1.6.1 now:
 - Uses the strict GPT selector during page discovery as well as send/rebind.
 - Updates version parsing so 1.6.1 is correctly recognized as newer than 1.6.
 
-The change is deliberately limited to GPT input identification. PPR relay,
-FIFO, routing, guest-node, voice, and Cloudflare bridge behavior are carried
-forward unchanged.
+The relay, FIFO, targeting, guest-node, voice, and Cloudflare bridge behavior
+is otherwise carried forward unchanged.
 
 CLOUDFLARE BACKEND
 ------------------
@@ -35,7 +34,7 @@ The existing deployed Worker "w-ppr-bridge" and its SQLite Durable Object
 remain compatible. NO Worker redeployment is required for 1.6.1.
 Do not rerun DEPLOY_WORKER.bat just to install this Python composer fix.
 
-The existing private host secret and local Worker settings are preserved at:
+The existing private host secret and local Worker settings remain at:
 %LOCALAPPDATA%\QuackSink\W-PPR\cloudflare_worker_bridge.json
 
 The existing guest page remains:
@@ -47,9 +46,13 @@ INSTALL / RUN
 2. Leave W-PPR 1.6 untouched; use the new 1.6.1 directory.
 3. Activate the usual qs_talk_venv31210 Python environment.
 4. Run START_W_PPR_1.6.1.bat from this directory.
-5. Existing Worker URL and HOST_SECRET settings are reused automatically;
-   WORKER SETUP should not need to be entered again.
-6. OPEN COMMS when ready. The existing Worker endpoint remains:
+5. If the new directory still has its untouched default config, the program
+   automatically imports customized handles, send order, and voice settings
+   from the sibling W-PPR_1.6\w_ppr_config.json. It then saves them locally
+   in W-PPR_1.6.1. Your W-PPR 1.6 config is not modified.
+6. Worker URL and HOST_SECRET are reused automatically from:
+   %LOCALAPPDATA%\QuackSink\W-PPR\cloudflare_worker_bridge.json
+7. OPEN COMMS when ready. The existing Worker endpoint remains:
    https://w-ppr-bridge.mcozmo.workers.dev
 
 FIRST GPT COMPOSER CHECK

@@ -2059,24 +2059,45 @@ def load_config():
         "send_order": ["GPT", "Gemini", "DeepSeek", "Claude", "Huggingface"]
     }
 
-    if os.path.exists(CONFIG_FILE):
+    current_path = os.path.abspath(CONFIG_FILE)
+    current_config = None
 
+    if os.path.exists(current_path):
         try:
-
-            with open(
-                CONFIG_FILE,
-                "r",
-                encoding="utf-8"
-            ) as f:
-
-                return json.load(f)
-
+            with open(current_path, "r", encoding="utf-8") as f:
+                current_config = json.load(f)
+            if not isinstance(current_config, dict):
+                current_config = None
         except Exception as exc:
+            logger.error("Config load failed: %s", exc)
+            current_config = None
 
-            logger.error(
-                "Config load failed: %s",
-                exc
-            )
+    # A new additive version directory contains a clean template config.
+    # When that template is untouched, migrate the operator's existing 1.6
+    # preferences once, rather than silently resetting handles/order/voice.
+    if current_config is None or current_config == default_config:
+        legacy_path = os.path.join(
+            os.path.dirname(STARTUP_DIR),
+            "W-PPR_1.6",
+            CONFIG_FILE
+        )
+        if os.path.abspath(legacy_path) != current_path and os.path.isfile(legacy_path):
+            try:
+                with open(legacy_path, "r", encoding="utf-8") as f:
+                    legacy_config = json.load(f)
+                if isinstance(legacy_config, dict) and legacy_config != default_config:
+                    os.makedirs(os.path.dirname(current_path), exist_ok=True)
+                    with open(current_path, "w", encoding="utf-8") as f:
+                        json.dump(legacy_config, f, indent=4)
+                    logger.info(
+                        "Migrated existing W-PPR 1.6 preferences into W-PPR 1.6.1."
+                    )
+                    return legacy_config
+            except Exception as exc:
+                logger.warning("W-PPR 1.6 config migration skipped: %s", exc)
+
+    if current_config is not None:
+        return current_config
 
     return default_config
 
