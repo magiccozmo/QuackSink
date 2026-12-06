@@ -6054,6 +6054,17 @@ class QSController:
                         )
                     node.input_selector = input_sel
                     node.output_selector = output_sel
+                    if node.name == "GPT":
+                        composer = await self._bind_gpt_composer(
+                            page, node, log_diagnostics=True
+                        )
+                        if composer is None:
+                            self.ui.log(
+                                "[ANALYZE] GPT composer preflight did not find a safe "
+                                "ChatGPT-specific input. Sending will remain blocked until "
+                                "a valid composer is found.",
+                                is_system=True,
+                            )
                     if dom_result.get("user"):
                         node.user_selector = dom_result["user"]
                     if node.name not in self.send_order:
