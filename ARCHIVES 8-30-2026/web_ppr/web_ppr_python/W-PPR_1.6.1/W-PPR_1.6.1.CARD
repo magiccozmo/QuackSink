@@ -1,0 +1,8 @@
+W-PPR 1.6.1 — CHATGPT COMPOSER SAFETY RELEASE
+Base: complete W-PPR 1.6 Python source and Cloudflare bridge.
+Fix: GPT sends require positive ChatGPT composer identity.
+Generic textarea/contenteditable/role=textbox candidates are diagnostic-only.
+No generic fallback; composer lookup fails closed when identity is ambiguous.
+Diagnostics record DOM attributes, never textbox contents.
+Cloudflare Worker 1.6 backend remains compatible; no redeploy required.
+W-PPR 1.6 source directory remains unchanged.
