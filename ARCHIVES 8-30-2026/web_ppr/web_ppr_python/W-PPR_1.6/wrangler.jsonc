@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "w-ppr-bridge",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [{"name":"WPPR_ROOM","class_name":"WPPRoom"}]
+  },
+  "exports": {
+    "WPPRoom": {"type":"durable-object","storage":"sqlite"}
+  }
+}
