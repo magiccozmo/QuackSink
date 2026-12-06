@@ -27,6 +27,14 @@ TWO CLOUDFLARE WORKERS
 The guest webpage is unchanged. Guests receive the existing page URL, the
 Bridge URL displayed by W-PPR, and the room password displayed by W-PPR.
 
+PREREQUISITES
+-------------
+- Cloudflare account with Workers & Pages access.
+- Node.js 22.12.0 or newer and npm.
+- This package pins Wrangler 4.171.0 for repeatable deployment.
+- Cloudflare currently lists Windows 11 as its supported Windows environment
+  for Wrangler. The deployment helper checks the Node.js version before work.
+
 DEPLOY THE BACKEND
 ------------------
 1. Extract this ZIP to a new folder, separate from W-PPR 1.5.1.
