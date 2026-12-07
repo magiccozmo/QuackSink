@@ -1,0 +1,96 @@
+{
+  "encounter_id": "SERVICE_GALLERY_CLOCKWORK_WARDEN",
+  "title": "The Clockwork Warden",
+  "version": "0.1",
+  "status": "INITIAL_PLAYTEST_ENCOUNTER",
+  "location": "service_gallery",
+  "trigger": "The party opens the Service Atrium door and enters the Service Gallery.",
+  "difficulty_intent": "A short, moderate encounter for the inherited prototype party. Numeric values are proposed tuning, not established canon.",
+  "initial_scene": {
+    "description": "A long maintenance gallery stretches toward a sealed bulkhead. A brass-and-iron warden stands beside the far door. Two small spark-mites move across the floor tracks. The room is lit, and the party can see all three constructs before entering their reach.",
+    "surprise": false,
+    "reinforcements": false,
+    "starting_distance": "Visible across the gallery; exact grid distance is not used in this prototype."
+  },
+  "enemy_roster": {
+    "warden": {
+      "node_id": "clockwork_warden",
+      "name": "Clockwork Warden",
+      "count": 1,
+      "hp": 22,
+      "hp_status": "PROPOSED_TUNING",
+      "attack": {
+        "name": "Heavy arm strike",
+        "hit_chance_percent": 50,
+        "hit_roll": "d20 11-20",
+        "damage": "3-4",
+        "attacks_per_round": 1
+      },
+      "behaviour": [
+        "Guards the bulkhead and advances toward the party when they enter the gallery.",
+        "Attacks a reachable, visible target according to the current battlefield; it does not automatically focus the weakest character.",
+        "Does not pursue characters who clearly retreat out of the gallery."
+      ],
+      "special_abilities": []
+    },
+    "spark_mites": {
+      "node_ids": [
+        "spark_mite_01",
+        "spark_mite_02"
+      ],
+      "name": "Spark-Mite",
+      "count": 2,
+      "hp_each": 6,
+      "hp_status": "PROPOSED_TUNING",
+      "attack": {
+        "name": "Short electrical nip",
+        "hit_chance_percent": 40,
+        "hit_roll": "d20 13-20",
+        "damage": "1-2",
+        "attacks_per_round_each": 1
+      },
+      "behaviour": [
+        "Skitter along the floor tracks and attack when a target is within reach.",
+        "They do not coordinate perfect focus-fire.",
+        "They do not have stun, paralysis, poison, or any unlisted status effect."
+      ],
+      "special_abilities": []
+    }
+  },
+  "combat_procedure": {
+    "rules_ref": "../../static/COMBAT_RULES.md",
+    "declaration_phase": "Wait for every active adventurer to declare an action or pass before resolving the round.",
+    "attack_limit": "Each construct makes at most one listed attack per round.",
+    "same_rules": "Use the same published hit and damage conventions for player characters and enemies.",
+    "damage_roll": "For a 1-2 range, d6 1-3 deals 1 and d6 4-6 deals 2; for a 3-4 range, d6 1-3 deals 3 and d6 4-6 deals 4."
+  },
+  "fairness": {
+    "no_hidden_hp_scaling": true,
+    "no_automatic_focus_fire": true,
+    "no_surprise_round": true,
+    "no_reinforcements": true,
+    "no_unlisted_abilities": true,
+    "players_may_retreat": true,
+    "players_may_propose_noncombat_solutions": true,
+    "no_mandatory_death": true
+  },
+  "resolution": {
+    "when_threat_is_resolved": "The party may proceed to the Observation Gallery.",
+    "after_encounter": "The clockwork constructs cease moving. The bulkhead to the Observation Gallery can be opened from the gallery side.",
+    "loot": "No loot or character equipment is awarded by this encounter."
+  },
+  "dm_instructions": [
+    "Describe the three constructs before they attack. No surprise round.",
+    "Do not invent ranged attacks, armor reduction, electrical area damage, or extra actions.",
+    "Do not increase stats because the party is winning.",
+    "Keep each enemy's HP and whether it has acted in the mutable campaign state.",
+    "If players devise a credible way to disable or bypass the constructs, adjudicate fairly rather than forcing combat."
+  ],
+  "revision_history": [
+    {
+      "version": "0.1",
+      "date": "2026-12-07",
+      "change": "Created a compact Service Gallery encounter using the existing D20 prototype conventions."
+    }
+  ]
+}
