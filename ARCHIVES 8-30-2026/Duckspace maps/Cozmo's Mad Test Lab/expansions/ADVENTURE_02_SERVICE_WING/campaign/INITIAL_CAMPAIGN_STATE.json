@@ -1,0 +1,107 @@
+{
+  "campaign_id": "MTL_ADVENTURE_02_SERVICE_WING",
+  "map_id": "COZMOS_MAD_TEST_LAB_ADVENTURE_02_SERVICE_WING",
+  "campaign_version": "0.1",
+  "created": "2026-12-07",
+  "state": "INITIAL_CLEAN_CHAPTER_STATE",
+  "session_state": "READY_FOR_ROSTER_CONFIRMATION",
+  "continuity": {
+    "parent_adventure": "ADVENTURE_01_GOBLIN_FORK",
+    "parent_adventure_status": "MUST_BE_FORMALLY_CONCLUDED_BEFORE_THIS_CHAPTER",
+    "parent_camp_remains_empty": true,
+    "transition_method": "Cozmo briefs the party at Caleb's Adventure Inn and transports them to the Service Wing entrance.",
+    "carry_forward_live_campaign_only_when_explicitly_authorized": true
+  },
+  "current_location": "calebs_adventure_inn",
+  "party": {
+    "roster_confirmed": false,
+    "active_member_count": null,
+    "members": [],
+    "setup_rule": "Confirm each active player, character, role, and role allocation before play. The parent map defines Thief, Fighter, and Mage. Do not silently invent a fourth role or duplicate a role if Jason is an additional active adventurer."
+  },
+  "world_state": {
+    "service_wing_entry": {
+      "accessible": false,
+      "visited": false
+    },
+    "service_atrium": {
+      "accessible": false,
+      "visited": false
+    },
+    "power_routing_console": {
+      "state": "UNTOUCHED",
+      "attempt_count": 0,
+      "successful_sequence": []
+    },
+    "service_gallery": {
+      "accessible": false,
+      "visited": false
+    },
+    "clockwork_warden_group": {
+      "active": false,
+      "defeated": false,
+      "enemies": [
+        {
+          "node_id": "clockwork_warden",
+          "current_hp": 22,
+          "maximum_hp": 22,
+          "alive": true,
+          "acted_this_round": false
+        },
+        {
+          "node_id": "spark_mite_01",
+          "current_hp": 6,
+          "maximum_hp": 6,
+          "alive": true,
+          "acted_this_round": false
+        },
+        {
+          "node_id": "spark_mite_02",
+          "current_hp": 6,
+          "maximum_hp": 6,
+          "alive": true,
+          "acted_this_round": false
+        }
+      ]
+    },
+    "observation_gallery": {
+      "accessible": false,
+      "visited": false
+    },
+    "core_access_door": {
+      "state": "SEALED",
+      "accessible": false,
+      "traversal_allowed": false
+    },
+    "mcguffin": {
+      "recovered": false,
+      "location": "TBD"
+    }
+  },
+  "campaign_flags": {
+    "service_wing_entered": false,
+    "power_routing_console_solved": false,
+    "service_gallery_entered": false,
+    "clockwork_warden_group_resolved": false,
+    "observation_gallery_reached": false,
+    "core_access_seen": false,
+    "adventure_02_completed": false
+  },
+  "event_log": [],
+  "continuity_notes": [
+    "This is a new chapter template, not a replacement for Adventure One's initial or completed campaign records.",
+    "The original frozen gate, goblin fork, and empty goblin camp remain unchanged.",
+    "Start with all characters fully recovered only if this is a fresh chapter start from Caleb's Adventure Inn. Otherwise restore the explicitly carried-forward campaign record.",
+    "The party roster must be confirmed before assigning characters or resolving combat.",
+    "The power-routing console is safe to experiment with; wrong sequences reset without damage or item loss.",
+    "The Warden Group has no reinforcements or unlisted abilities.",
+    "No contents or traversal beyond Core Access have been authored.",
+    "The McGuffin's location remains unknown."
+  ],
+  "unresolved_run_setup": [
+    "Actual player roster and active party size.",
+    "Character identities and role assignments.",
+    "Whether this run starts fresh or explicitly carries forward the previous party.",
+    "Final balance tuning for the clockwork encounter."
+  ]
+}
