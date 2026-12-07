@@ -1,7 +1,7 @@
 # Mad Test Lab — Combat Rules (Prototype 0.1)
 
 **Purpose:** Fast, readable, player-directed combat with consistent underlying mechanics.
-**System status:** Lightweight D20 prototype. Pathfinder 2e has not been selected as the game's rules engine. These rules are self-contained provisional mechanics for the first playtest.
+**System status:** Lightweight D20 prototype for combat only. Pathfinder 2e has not been selected as the game's rules engine. These rules are self-contained provisional combat mechanics for the first playtest. Non-combat activity is deterministic and uses no dice or skill checks; see `LAB_DESIGN_RULES.md`.
 **Tuning status:** The class hit chances below were supplied by Cozmo. Initial HP, damage, spell costs/effects, and goblin numbers are Luma's proposed first-pass tuning values and should be adjusted from playtest evidence.
 
 ## 1. Core play philosophy
