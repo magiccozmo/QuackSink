@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171324">
+<meta name="description" content="A browser guest portal for the W-PPR multi-mind relay room.">
+<title>W-PPR — Web Comms v1.4</title>
+<style>
+:root{color-scheme:dark;--bg:#111018;--panel:#1a1725;--line:#3b3153;--ink:#f4efff;--muted:#b6aacd;--purple:#8b5cf6;--teal:#22d3bb;--bad:#ff7c92;--good:#70e6ae}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 10% 0%,rgba(139,92,246,.18),transparent 40%),radial-gradient(ellipse at 90% 100%,rgba(34,211,187,.1),transparent 42%),var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:1100px;margin:0 auto;padding:28px 20px 40px}header{display:flex;align-items:center;gap:16px;margin-bottom:22px}.duck{width:54px;height:54px;display:grid;place-items:center;flex:none;border:1px solid #65518c;border-radius:16px;background:linear-gradient(145deg,#33264b,#1b3441);font-size:29px}
+h1{margin:0;font-size:clamp(25px,4vw,36px);letter-spacing:.02em}.subtitle{margin:3px 0 0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:stretch}.panel{background:linear-gradient(180deg,rgba(34,29,48,.97),rgba(25,22,36,.97));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 45px rgba(0,0,0,.2)}
+h2{margin:0 0 15px;font-size:16px;letter-spacing:.08em;color:#d8c9f5}label{display:block;margin:13px 0 6px;font-size:12px;font-weight:700;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+input,select,textarea{width:100%;color:var(--ink);background:#100e18;border:1px solid #51436c;border-radius:10px;padding:11px 12px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,211,187,.12)}
+button{border:0;border-radius:10px;padding:11px 15px;cursor:pointer;color:#0d1320;background:var(--teal);font:inherit;font-weight:800;transition:filter .12s,transform .12s}button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{width:100%;margin-top:18px}.secondary{background:#403454;color:var(--ink)}.status{margin-top:14px;border:1px solid #4b405f;background:#14111e;border-radius:10px;padding:10px 12px;color:var(--muted);font-size:13px;min-height:42px}.status.good{color:var(--good);border-color:#31634e}.status.bad{color:var(--bad);border-color:#77404b}.small{color:var(--muted);font-size:12px;margin:10px 0 0}
+.chat-panel{display:flex;min-height:650px;flex-direction:column}.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.chat-head h2{margin:0}.count{color:var(--muted);font-size:12px;white-space:nowrap}
+#messages{flex:1;min-height:430px;max-height:62vh;overflow:auto;padding:13px;border-radius:12px;border:1px solid #3a304d;background:#100e18}
+.message{padding:10px 11px;margin:0 0 9px;border:1px solid #30283f;border-radius:10px;background:#191624;overflow-wrap:anywhere}.message.ppr{border-left:3px solid var(--teal)}.message.guest{border-left:3px solid var(--purple)}
+.node-roster{margin:0 0 12px;border:1px solid #51436c;border-radius:11px;background:#14111e;padding:10px 12px}.roster-title{font-size:11px;font-weight:800;letter-spacing:.08em;color:#bda8e8;margin-bottom:7px}.node-list{display:flex;flex-wrap:wrap;gap:7px}.node-chip{border:1px solid #4b405f;border-radius:8px;padding:5px 8px;background:#201b2c;color:#eee5ff;font-size:12px}.node-chip strong{color:#9de9db}.node-chip span{color:#b6aacd}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;color:var(--muted);font-size:11px}.meta strong{color:#e7ddfa;font-size:12px}.target{margin-left:auto;color:#a8e8dc}.body{white-space:pre-wrap}
+.composer{display:grid;grid-template-columns:minmax(0,1fr) 125px;gap:10px;margin-top:12px}textarea{resize:vertical;min-height:54px;max-height:180px}.foot{color:#9388a8;font-size:11px;text-align:center;margin-top:20px}
+@media(max-width:800px){.shell{padding:18px 12px 28px}.layout{grid-template-columns:1fr}.chat-panel{min-height:560px}#messages{max-height:none}}
+@media(max-width:460px){header{align-items:flex-start}.composer{grid-template-columns:1fr}.composer button{min-height:46px}}
+
+.version-tag{margin-left:auto;padding:6px 10px;border:1px solid #65518c;border-radius:9px;background:#211a30;color:#d8c9f5;font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.session-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.connection-state{padding:5px 9px;border:1px solid #4b405f;border-radius:8px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.06em}
+.connection-state.connected{color:var(--good);border-color:#31634e}
+.connection-state.warning{color:#ffd18b;border-color:#80613b}
+#layout.connected{grid-template-columns:minmax(0,1fr)}
+.join-panel.is-hidden{display:none}
+.node-roster{display:none;margin:12px 0 0;border:1px solid #51436c;border-radius:11px;background:#14111e;padding:10px 12px;min-width:0}
+#layout.connected .node-roster{display:block}
+.node-roster legend{padding:0 7px;color:#bda8e8;font-size:11px;font-weight:800;letter-spacing:.08em}
+.node-list{display:flex;flex-wrap:wrap;gap:8px;max-height:125px;overflow:auto}
+.node-choice{display:flex;align-items:center;gap:8px;max-width:100%;border:1px solid #4b405f;border-radius:9px;padding:7px 9px;background:#201b2c;color:#eee5ff;font-size:12px;cursor:pointer}
+.node-choice:hover{border-color:#8b5cf6}
+.node-choice input{width:16px;height:16px;flex:none;margin:0;padding:0;accent-color:var(--teal)}
+.node-choice .node-name{font-weight:800;color:#e7ddfa}
+.node-choice .node-handles{color:#b6aacd;overflow-wrap:anywhere}
+.node-list .small{margin:0;padding:4px}
+.composer{grid-template-columns:minmax(0,1fr) 132px 92px}
+.composer button{min-height:54px}
+#sendAll{background:var(--teal)}
+#sendPm{background:var(--purple);color:#fff}
+@media(max-width:600px){.session-tools{gap:6px}.composer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.composer textarea{grid-column:1/-1}.composer button{min-height:46px}.version-tag{font-size:10px;padding:5px 7px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="duck" aria-hidden="true">🦆</div><div><h1>W-PPR <span style="color:#b69aff">WEB COMMS</span></h1><p class="subtitle">A guest doorway into Cozmo’s live multi-mind room.</p></div><span class="version-tag">WEB v1.4</span></header>
+<div class="layout" id="layout">
+<section class="panel join-panel" id="joinPanel" aria-label="Join room">
+<h2>JOIN THE ROOM</h2>
+<label for="bridge">Bridge URL</label><input id="bridge" type="url" inputmode="url" placeholder="https://your-quick-tunnel.trycloudflare.com" autocomplete="url">
+<label for="name">Display name</label><input id="name" maxlength="32" placeholder="Choose a name" autocomplete="nickname">
+<label for="password">Room password</label><input id="password" type="password" maxlength="100" placeholder="Provided by the host" autocomplete="off">
+<button id="join" class="primary">JOIN W-PPR</button>
+<div id="status" class="status" role="status" aria-live="polite">Enter the bridge URL, a display name, and the temporary password.</div>
+<p class="small">No account, app install, or PPR software is required. The host must have OPEN COMMS running.</p>
+<p class="small">Your display name is a room label, not a verified identity. Choose a name the host can recognize.</p>
+</section>
+<section class="panel chat-panel" aria-label="Shared chat">
+<div class="chat-head"><h2>SHARED COMMS</h2><div class="session-tools"><span id="connectionState" class="connection-state">NOT CONNECTED</span><div id="participants" class="count">0 guests connected</div><button id="leave" class="secondary" disabled hidden>LEAVE ROOM</button></div></div>
+
+<div id="messages" aria-live="polite"><div class="small">Room messages will appear here after you join.</div></div>
+<fieldset id="nodeRoster" class="node-roster"><legend>PM RECIPIENTS</legend><div id="nodeList" class="node-list"><span class="small">Waiting for the PPR node directory…</span></div><p id="pmHint" class="small">Select one or more online nodes to enable private messaging.</p></fieldset>
+<div class="composer"><textarea id="message" maxlength="4000" placeholder="Write a message…" disabled></textarea><button id="sendAll" disabled>SEND ALL</button><button id="sendPm" disabled>PM</button></div>
+<p class="small">SEND ALL publishes to the room. Select one or more online nodes above and press PM to send a private message.</p>
+</section>
+</div>
+<div class="foot">W-PPR WEB v1.4 · Duckspace · U B U / We Be We</div>
+</main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),bridge=$("bridge"),name=$("name"),password=$("password"),join=$("join"),leave=$("leave"),joinPanel=$("joinPanel"),layout=$("layout"),connectionState=$("connectionState"),status=$("status"),messages=$("messages"),participants=$("participants"),nodeList=$("nodeList"),pmHint=$("pmHint"),input=$("message"),sendAll=$("sendAll"),sendPm=$("sendPm");
+let socket=null,joined=false,participantList=[],nodeRoster=[];
+const selectedRecipients=new Set();
+const params=new URLSearchParams(location.search);if(params.get("bridge"))bridge.value=params.get("bridge");if(params.get("name"))name.value=params.get("name");
+function setStatus(text,kind){status.textContent=text;status.className="status"+(kind?" "+kind:"");if(connectionState){connectionState.textContent=joined?(kind==="bad"?"CONNECTED · WARNING":"CONNECTED"):(/connect/i.test(text)&&!/closed|could not|please/i.test(text)?"CONNECTING":kind==="bad"?"DISCONNECTED":"NOT CONNECTED");connectionState.className="connection-state"+(joined?(kind==="bad"?" warning":" connected"):"")}}
+function setJoined(value){joined=value;join.disabled=value;leave.disabled=!value;leave.hidden=!value;input.disabled=!value;sendAll.disabled=!value;bridge.disabled=value;name.disabled=value;password.disabled=value;joinPanel.classList.toggle("is-hidden",value);layout.classList.toggle("connected",value);updatePmButton()}
+function updatePmButton(){sendPm.disabled=!joined||selectedRecipients.size===0;const count=selectedRecipients.size;pmHint.textContent=count?count+" recipient"+(count===1?"":"s")+" selected. Press PM to send privately.":"Select one or more online nodes to enable private messaging."}
+function renderNodeList(){nodeList.replaceChildren();if(!nodeRoster.length){const empty=document.createElement("span");empty.className="small";empty.textContent="No PPR nodes are currently listed. Waiting for the node directory…";nodeList.append(empty);updatePmButton();return}nodeRoster.forEach(node=>{const label=document.createElement("label");label.className="node-choice";const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.value=node.target;checkbox.checked=selectedRecipients.has(node.target.toLowerCase());checkbox.addEventListener("change",()=>{const key=node.target.toLowerCase();if(checkbox.checked)selectedRecipients.add(key);else selectedRecipients.delete(key);updatePmButton()});const nameSpan=document.createElement("span");nameSpan.className="node-name";nameSpan.textContent=node.nodeName;const handlesSpan=document.createElement("span");handlesSpan.className="node-handles";handlesSpan.textContent="· "+node.handles.join(", ");label.append(checkbox,nameSpan,handlesSpan);nodeList.append(label)});updatePmButton()}
+function updateNodeRoster(text){const match=String(text||"").match(/Node ID's Changed:\s*([\s\S]*)$/i);if(!match)return;const parsed=[],seen=new Set();const raw=match[1].trim();raw.split(";").map(entry=>entry.trim()).filter(Boolean).forEach(entry=>{const separator=entry.indexOf("-");if(separator<=0)return;const nodeName=entry.slice(0,separator).trim();const handles=entry.slice(separator+1).split(",").map(handle=>handle.trim()).filter(Boolean);if(!nodeName||!handles.length)return;const target=handles[0];const key=target.toLowerCase();if(seen.has(key))return;seen.add(key);parsed.push({nodeName,handles,target})});const active=new Set(parsed.map(node=>node.target.toLowerCase()));for(const selected of Array.from(selectedRecipients))if(!active.has(selected))selectedRecipients.delete(selected);nodeRoster=parsed;renderNodeList()}
+function addMessage(event){const near=messages.scrollHeight-messages.scrollTop-messages.clientHeight<100,item=document.createElement("article");updateNodeRoster(event.text||"");item.className="message "+(event.origin==="guest"?"guest":"ppr");const meta=document.createElement("div");meta.className="meta";const who=document.createElement("strong");who.textContent=event.sender||"Room";const when=document.createElement("span");when.textContent=event.timestamp?new Date(event.timestamp).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";const target=document.createElement("span");target.className="target";target.textContent=event.target&&event.target!=="Broadcast"?"→ "+event.target:"ROOM";meta.append(who,when,target);const body=document.createElement("div");body.className="body";body.textContent=event.text||"";item.append(meta,body);messages.append(item);if(near)messages.scrollTop=messages.scrollHeight}
+function disconnect(quiet){const current=socket;socket=null;setJoined(false);participantList=[];participants.textContent="0 guests connected";if(current)try{current.close(1000,"guest left")}catch(_){}if(!quiet)setStatus("You left the room.")}
+function connect(){
+const endpointText=bridge.value.trim(),displayName=name.value.trim(),roomPassword=password.value.trim();if(!endpointText||!displayName||!roomPassword){setStatus("Please provide the bridge URL, display name, and room password.","bad");return}
+let endpoint;try{endpoint=new URL(endpointText);if(endpoint.protocol!=="https:"&&endpoint.protocol!=="http:")throw Error("protocol")}catch(_){setStatus("Enter a valid http:// or https:// bridge URL.","bad");return}
+endpoint.protocol=endpoint.protocol==="https:"?"wss:":"ws:";endpoint.pathname="/ws";endpoint.search="";endpoint.hash="";setStatus("Connecting to the host’s bridge…");join.disabled=true;
+try{socket=new WebSocket(endpoint.toString())}catch(_){join.disabled=false;setStatus("The browser could not create a WebSocket connection.","bad");return}
+socket.addEventListener("open",()=>{socket.send(JSON.stringify({type:"join",name:displayName,password:roomPassword}));setStatus("Connected to the bridge. Checking the room password…")});
+socket.addEventListener("message",raw=>{
+let event;try{event=JSON.parse(raw.data)}catch(_){return}
+if(event.event==="joined"){setJoined(true);participantList=event.participants||[];participants.textContent=participantList.length+" guests connected";messages.replaceChildren();nodeRoster=[];selectedRecipients.clear();renderNodeList();(event.history||[]).forEach(addMessage);try{socket.send(JSON.stringify({type:"message",text:"!>>ppr:nodelist<<!"}))}catch(_){}setStatus("You are in. Choose SEND ALL or select PM recipients below.","good");input.focus()}
+else if(event.event==="message")addMessage(event);
+else if(event.event==="presence"){if(Array.isArray(event.participants)){participantList=event.participants;participants.textContent=participantList.length+" guests connected"}else if(event.action==="joined"){if(event.participant)participantList.push(event.participant);participants.textContent=participantList.length+" guests connected";setStatus((event.participant?event.participant.name:"A guest")+" joined the room.","good")}else if(event.action==="left"){if(event.participant)participantList=participantList.filter(p=>p.id!==event.participant.id);participants.textContent=participantList.length+" guests connected";setStatus((event.participant?event.participant.name:"A guest")+" left the room.")}}
+
+else if(event.event==="error")setStatus(event.message||"The bridge reported an error.","bad");
+else if(event.event==="closed"){setStatus(event.message||"The host closed the room.","bad");disconnect(true)}
+});
+socket.addEventListener("error",()=>setStatus("Could not reach the bridge. Check the URL and that the host still has OPEN COMMS enabled.","bad"));
+socket.addEventListener("close",()=>{const wasJoined=joined;setJoined(false);socket=null;participantList=[];participants.textContent="0 guests connected";join.disabled=false;if(wasJoined)setStatus("The connection ended. The host may have closed Web Comms.","bad");else if(!status.classList.contains("bad"))setStatus("Connection closed.")})
+}
+function sendMessage(mode){if(!joined||!socket||socket.readyState!==WebSocket.OPEN)return;const text=input.value.trim();if(!text)return;if(text.includes("!>>")||text.includes("<<!")){setStatus("That message contains reserved routing markers. Remove them and retry.","bad");return}let payload=text,displayTarget="Broadcast";if(mode==="pm"){const targets=nodeRoster.filter(node=>selectedRecipients.has(node.target.toLowerCase()));if(!targets.length){setStatus("Select at least one online node before sending a PM.","bad");updatePmButton();return}const handles=targets.map(node=>node.target);payload="!>>"+handles.join(",")+": "+text+"<<!";displayTarget="PM → "+targets.map(node=>node.nodeName).join(", ")}try{socket.send(JSON.stringify({type:"message",text:payload}));addMessage({sender:name.value.trim(),target:displayTarget,text,origin:"guest",timestamp:new Date().toISOString()});input.value="";input.focus();setStatus(mode==="pm"?"Private message sent.":"Message sent to the room.","good")}catch(_){setStatus("The message could not be sent. Check the room connection.","bad")}}
+join.addEventListener("click",connect);leave.addEventListener("click",()=>disconnect(false));sendAll.addEventListener("click",()=>sendMessage("all"));sendPm.addEventListener("click",()=>sendMessage("pm"));input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();sendMessage("all")}});
+window.addEventListener("beforeunload",()=>{if(socket)try{socket.close(1000,"page closed")}catch(_){}});
+})();
+</script>
+</body></html>
