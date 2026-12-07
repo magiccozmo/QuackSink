@@ -3,11 +3,11 @@
     "map_id": "COZMOS_MAD_TEST_LAB",
     "title": "Cozmo's Mad Test Lab",
     "map_type": "scenario relational Duckspace map",
-    "version": "0.4",
+    "version": "0.5",
     "created": "2026-12-06",
     "owner": "Cozmo and Luma",
     "state": "INITIAL_SCENARIO_SEED",
-    "purpose": "Represent the Lab's stable structure, actors, rules, goals, and relationships separately from each mutable campaign run.",
+    "purpose": "Represent the Lab's stable structure, actors, rules, goals, and relationships separately from each mutable campaign run; non-combat outcomes are deterministic.",
     "authoritative_companion_files": [
       "LAB_DESIGN_RULES.md",
       "COMBAT_RULES.md",
@@ -196,7 +196,7 @@
       "status": "CONFIRMED",
       "attributes": {
         "party_slot": 1,
-        "signature_contribution": "Lockpicking, stealth, opportunistic melee/ranged attacks, and team setups.",
+        "signature_contribution": "Lockpicking, stealth, opportunistic melee/ranged attacks, team setups, and Free Climbing.",
         "opening_encounter": "Picks the iron gate lock after it has been warmed enough to operate.",
         "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#thief",
         "notable_equipment": [
@@ -205,7 +205,10 @@
           "two poisoned daggers",
           "two oil bottles"
         ],
-        "oil_discovery_rule": "The DM must not volunteer or hint at the oil bottles. They are in the thief's inventory; reveal them only if the thief inspects/mentions the inventory or otherwise chooses to disclose them."
+        "oil_discovery_rule": "The DM must not volunteer or hint at the oil bottles. They are in the thief's inventory; reveal them only if the thief inspects/mentions the inventory or otherwise chooses to disclose them.",
+        "abilities": [
+          "free_climbing"
+        ]
       }
     },
     {
@@ -215,13 +218,16 @@
       "status": "CONFIRMED",
       "attributes": {
         "party_slot": 2,
-        "signature_contribution": "Durability, heavy melee damage, holding the line, and ranged support.",
+        "signature_contribution": "Durability, heavy melee damage, holding the line, ranged support, and Heavy Lifting.",
         "opening_encounter_caution": "Brute force against the frozen gate risks cave collapse.",
         "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#fighter",
         "weapons": [
           "sword",
           "hammer",
           "bow"
+        ],
+        "abilities": [
+          "heavy_lifting"
         ]
       }
     },
@@ -425,6 +431,26 @@
         "adventure_role": "Final playable location of Adventure One.",
         "beyond_camp": "UNBUILT AND INACCESSIBLE"
       }
+    },
+    {
+      "node_id": "free_climbing",
+      "label": "Free Climbing",
+      "node_type": "class_ability",
+      "status": "CONFIRMED_BY_COZMO",
+      "attributes": {
+        "description": "Thief class ability: automatically climbs suitable rough stone when usable handholds are within reach; in the Service Wing challenge, crates provide the required halfway starting position.",
+        "resolution": "DETERMINISTIC_NO_DICE"
+      }
+    },
+    {
+      "node_id": "heavy_lifting",
+      "label": "Heavy Lifting",
+      "node_type": "class_ability",
+      "status": "CONFIRMED_BY_COZMO",
+      "attributes": {
+        "description": "Fighter class ability: automatically moves and stacks the Service Wing's heavy crates that the Thief and Mage cannot move individually.",
+        "resolution": "DETERMINISTIC_NO_DICE"
+      }
     }
   ],
   "relations": [
@@ -602,6 +628,16 @@
       "from": "right_path_from_fork",
       "to": "goblin_camp_01",
       "relation": "continues_to_after_goblin_encounter_is_overcome"
+    },
+    {
+      "from": "party_thief",
+      "to": "free_climbing",
+      "relation": "has_class_ability"
+    },
+    {
+      "from": "party_fighter",
+      "to": "heavy_lifting",
+      "relation": "has_class_ability"
     }
   ],
   "unresolved_design": [
@@ -638,6 +674,11 @@
       "revision": "0.4",
       "date": "2026-12-06",
       "change": "Made the fork's left and center paths physically impassable and signed UNDER CONSTRUCTION; specified that the only open right-hand path leads through the goblins to an empty camp, the end of Adventure One. Explicitly assigned Luma as DM."
+    },
+    {
+      "revision": "0.5",
+      "date": "2026-12-07",
+      "change": "Confirmed deterministic non-combat resolution; added Thief Free Climbing and Fighter Heavy Lifting as class abilities."
     }
   ]
 }
