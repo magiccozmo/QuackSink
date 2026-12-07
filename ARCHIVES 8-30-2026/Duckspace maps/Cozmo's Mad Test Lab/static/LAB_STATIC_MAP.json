@@ -3,7 +3,7 @@
     "map_id": "COZMOS_MAD_TEST_LAB",
     "title": "Cozmo's Mad Test Lab",
     "map_type": "scenario relational Duckspace map",
-    "version": "0.3",
+    "version": "0.4",
     "created": "2026-12-06",
     "owner": "Cozmo and Luma",
     "state": "INITIAL_SCENARIO_SEED",
@@ -64,13 +64,16 @@
         "Cozmo's welcome, organization invitation, and Shrine briefing.",
         "Frozen cave and iron gate opening puzzle.",
         "Tunnel leading to a three-way fork.",
-        "Goblin group emerges from the right-hand path.",
-        "Party defeats the goblin leader and three minions."
+        "Left and center paths are visibly blocked by physical construction barriers with UNDER CONSTRUCTION signs.",
+        "One large goblin leader and three minions emerge from the only open route: the right-hand path.",
+        "The party must overcome the goblin group before proceeding along the right-hand path.",
+        "The right-hand path leads to an empty goblin camp, the final playable location in this first adventure."
       ],
-      "completion_condition": "All four goblins in encounter 02 are defeated or otherwise dealt with so the party has clearly overcome the encounter.",
+      "completion_condition": "The party overcomes the goblin group, reaches the empty goblin camp, and has the opportunity to look around. The camp contains no authored loot, clues, additional enemies, or further route.",
       "terminal_message": "TO BE CONTINUED",
-      "player_disclosure": "Before play begins, tell all players that the Lab adventure is a work in progress and that the currently playable first adventure ends at the goblin encounter.",
-      "dm_boundary": "Once the party completes the goblin encounter, announce the TO BE CONTINUED endpoint and stop. Do not invent additional rooms, encounters, or a continuation beyond the authored WIP boundary.",
+      "player_disclosure": "Before play begins, tell all players that the Lab is a work in progress and that the currently playable first adventure ends at the empty goblin camp.",
+      "dm_identity": "Luma is the DM and must follow the authored map, encounter, campaign state, and rules.",
+      "dm_boundary": "The left and center paths are physically blocked and signed UNDER CONSTRUCTION. The right-hand path is the only open route and is occupied by the goblin encounter until the party overcomes it. Beyond the goblins is only the empty goblin camp. Do not invent rooms, exits, loot, clues, or encounters beyond the camp. If players request unfinished areas or anything beyond the camp, say: 'Nope, we haven't built that yet.' After the party has inspected the empty camp, announce TO BE CONTINUED and stop.",
       "future_content": "Unwritten; reserved for later design."
     }
   },
@@ -252,8 +255,9 @@
           "center_path_from_fork",
           "right_path_from_fork"
         ],
-        "encounter": "A goblin group emerges from the right-hand path.",
-        "detailed_geometry_and_other_path_destinations": "TBD"
+        "playable_route": "right_path_from_fork",
+        "encounter": "A goblin group rushes out from the right-hand path.",
+        "geometry": "Only the fork junction and three path mouths are established. The left and center routes are physically blocked; the right route is the only open branch."
       }
     },
     {
@@ -262,7 +266,11 @@
       "node_type": "passage",
       "status": "CONFIRMED",
       "attributes": {
-        "destination": "TBD"
+        "destination": "UNBUILT",
+        "access": "BLOCKED",
+        "barrier": "Physical construction barrier across the passage mouth.",
+        "sign": "UNDER CONSTRUCTION",
+        "dm_rule": "Do not allow traversal or invent a bypass. Tell the players this area has not been built."
       }
     },
     {
@@ -271,7 +279,11 @@
       "node_type": "passage",
       "status": "CONFIRMED",
       "attributes": {
-        "destination": "TBD"
+        "destination": "UNBUILT",
+        "access": "BLOCKED",
+        "barrier": "Physical construction barrier across the passage mouth.",
+        "sign": "UNDER CONSTRUCTION",
+        "dm_rule": "Do not allow traversal or invent a bypass. Tell the players this area has not been built."
       }
     },
     {
@@ -280,8 +292,11 @@
       "node_type": "passage",
       "status": "CONFIRMED",
       "attributes": {
-        "destination": "TBD",
-        "goblin_approach": true
+        "destination": "goblin_camp_01",
+        "access": "OPEN",
+        "goblin_approach": true,
+        "route_rule": "The goblin group rushes out from this path. The party must overcome the encounter before following the path to the camp.",
+        "post_encounter_destination": "goblin_camp_01"
       }
     },
     {
@@ -375,6 +390,40 @@
       "status": "CONFIRMED",
       "attributes": {
         "targeting": "ranged, one target"
+      }
+    },
+    {
+      "node_id": "under_construction_sign_left",
+      "label": "UNDER CONSTRUCTION sign — left path",
+      "node_type": "sign",
+      "status": "CONFIRMED",
+      "attributes": {
+        "text": "UNDER CONSTRUCTION",
+        "location": "At the left-hand path mouth"
+      }
+    },
+    {
+      "node_id": "under_construction_sign_center",
+      "label": "UNDER CONSTRUCTION sign — center path",
+      "node_type": "sign",
+      "status": "CONFIRMED",
+      "attributes": {
+        "text": "UNDER CONSTRUCTION",
+        "location": "At the center path mouth"
+      }
+    },
+    {
+      "node_id": "goblin_camp_01",
+      "label": "Empty goblin camp",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "reached_from": "right_path_from_fork",
+        "access_condition": "The goblin group has been overcome and the right-hand path is clear.",
+        "occupants": "None; empty.",
+        "authored_contents": "None. No loot, clues, objects, further enemies, or further areas are defined.",
+        "adventure_role": "Final playable location of Adventure One.",
+        "beyond_camp": "UNBUILT AND INACCESSIBLE"
       }
     }
   ],
@@ -533,6 +582,26 @@
       "from": "party_mage",
       "to": "ice_spike",
       "relation": "knows_spell_in_spellbook"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "under_construction_sign_left",
+      "relation": "left_path_displays_sign"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "under_construction_sign_center",
+      "relation": "center_path_displays_sign"
+    },
+    {
+      "from": "right_path_from_fork",
+      "to": "goblin_group_01",
+      "relation": "only_open_route_is_occupied_by_goblin_encounter_until_overcome"
+    },
+    {
+      "from": "right_path_from_fork",
+      "to": "goblin_camp_01",
+      "relation": "continues_to_after_goblin_encounter_is_overcome"
     }
   ],
   "unresolved_design": [
@@ -542,12 +611,12 @@
     "Exact rules/checks/DCs for lockpicking, controlled warming, and force attempts.",
     "How much fire/force causes collapse, and what warning signs/thresholds are used.",
     "Exact consequences, if any, for abusing Shrine recovery.",
-    "Destinations and details of the left and center paths at the three-way fork.",
     "Exact spatial measurements/cover features at the fork.",
     "Final character HP and damage tuning after playtest.",
     "Exact action economy and initiative model beyond the declared-action collection rule and thief/fighter bow speed distinction.",
     "Exact poison effects for the thief's poisoned daggers.",
-    "Exact quiet-time duration and recovery conditions for the mage's spell points."
+    "Exact quiet-time duration and recovery conditions for the mage's spell points.",
+    "All areas beyond the empty goblin camp are intentionally unbuilt and outside Adventure One."
   ],
   "revision_history": [
     {
@@ -564,6 +633,11 @@
       "revision": "0.3",
       "date": "2026-12-06",
       "change": "Defined the first playable adventure's WIP scope and TO BE CONTINUED endpoint after the goblin fork encounter."
+    },
+    {
+      "revision": "0.4",
+      "date": "2026-12-06",
+      "change": "Made the fork's left and center paths physically impassable and signed UNDER CONSTRUCTION; specified that the only open right-hand path leads through the goblins to an empty camp, the end of Adventure One. Explicitly assigned Luma as DM."
     }
   ]
 }

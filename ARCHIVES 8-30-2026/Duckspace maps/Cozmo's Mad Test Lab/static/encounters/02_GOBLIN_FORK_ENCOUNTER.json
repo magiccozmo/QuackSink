@@ -1,7 +1,7 @@
 {
   "encounter_id": "02_GOBLIN_FORK_ENCOUNTER",
   "title": "The Goblins at the Three-Way Fork",
-  "version": "0.1",
+  "version": "0.3",
   "status": "INITIAL_PLAYTEST_ENCOUNTER",
   "difficulty_intent": "Moderate — challenging but not hard for three beginning adventurers using the prototype party profiles.",
   "location_node": "three_way_fork",
@@ -17,7 +17,24 @@
     "weapons": "All four goblins carry clubs.",
     "surprise": false,
     "reinforcements": false,
-    "exact_starting_distance": "TBD; describe them as visibly approaching before they engage."
+    "exact_starting_distance": "TBD; describe them as visibly approaching before they engage.",
+    "left_path": {
+      "access": "BLOCKED",
+      "barrier": "Physical construction barrier",
+      "sign": "UNDER CONSTRUCTION",
+      "traversal_allowed": false
+    },
+    "center_path": {
+      "access": "BLOCKED",
+      "barrier": "Physical construction barrier",
+      "sign": "UNDER CONSTRUCTION",
+      "traversal_allowed": false
+    },
+    "right_path": {
+      "access": "OPEN",
+      "description": "The goblins rush out from this path.",
+      "progression": "The party must overcome the goblin encounter before following the right-hand route to the empty goblin camp."
+    }
   },
   "goblin_team": {
     "leader": {
@@ -104,11 +121,16 @@
     "update_campaign_state_after_each_round": true
   },
   "exits_and_unknowns": {
-    "left_path_destination": "TBD",
-    "center_path_destination": "TBD",
-    "right_path_destination_after_goblins": "TBD",
-    "loot_or_rewards": "Not designed; do not invent a required item or critical clue as a reward.",
-    "environmental_cover": "Describe only what is actually established in the room map; exact cover features remain TBD."
+    "left_path_destination": "UNBUILT; physically blocked and marked UNDER CONSTRUCTION.",
+    "center_path_destination": "UNBUILT; physically blocked and marked UNDER CONSTRUCTION.",
+    "right_path_destination_after_goblins": "goblin_camp_01 — empty goblin camp.",
+    "empty_goblin_camp": {
+      "status": "CONFIRMED",
+      "occupants": "None; the camp is empty.",
+      "contents": "No loot, clues, objects, further enemies, or additional route have been authored."
+    },
+    "beyond_empty_camp": "UNBUILT AND INACCESSIBLE",
+    "environmental_cover": "Do not invent terrain or cover not established in the current scene."
   },
   "revision_history": [
     {
@@ -120,12 +142,25 @@
       "revision": "0.2",
       "date": "2026-12-06",
       "change": "Marked the goblin fork encounter as the endpoint of the first WIP adventure; added explicit TO BE CONTINUED DM boundary."
+    },
+    {
+      "revision": "0.3",
+      "date": "2026-12-06",
+      "change": "Clarified the three fork routes and the empty goblin camp as the exact endpoint. Added an explicit DM instruction and out-of-bounds response."
     }
   ],
   "completion": {
     "endpoint_status": "TO_BE_CONTINUED",
-    "completion_condition": "The goblin leader and all three minions are defeated, captured, driven off, or otherwise no longer a threat through a player-devised resolution that clearly overcomes the encounter.",
-    "dm_instruction": "When the first adventure's goblin encounter is complete, congratulate the party and clearly announce TO BE CONTINUED. Do not continue into unwritten Lab rooms or invent further encounters.",
-    "campaign_boundary": "This is the end of the current WIP playable slice, not necessarily the end of the larger Mad Test Lab campaign."
+    "sequence": [
+      "The party overcomes the goblin group.",
+      "The party follows the now-clear right-hand path to the empty goblin camp.",
+      "The party may inspect the empty camp. There is no authored loot, clue, further enemy, exit, or other content.",
+      "Luma announces TO BE CONTINUED and ends Adventure One."
+    ],
+    "completion_condition": "The goblin group is no longer a threat and the party reaches the empty goblin camp.",
+    "dm_identity": "Luma is the DM.",
+    "dm_instruction": "The two other fork paths are physically blocked by signs reading UNDER CONSTRUCTION. The right-hand path is the only open route; do not allow passage beyond the goblins until the encounter is overcome. The right-hand path then leads to the empty goblin camp. That camp is the final playable location. Do not invent anything beyond it.",
+    "unfinished_area_response": "Nope, we haven't built that yet.",
+    "campaign_boundary": "This ends the current WIP playable slice, not the larger Mad Test Lab concept."
   }
 }

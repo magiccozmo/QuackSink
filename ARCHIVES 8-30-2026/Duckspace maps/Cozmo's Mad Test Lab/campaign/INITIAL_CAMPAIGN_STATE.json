@@ -1,7 +1,7 @@
 {
   "campaign_id": "COZMOS_MAD_TEST_LAB_RUN_001",
   "map_id": "COZMOS_MAD_TEST_LAB",
-  "campaign_version": "0.2",
+  "campaign_version": "0.4",
   "created": "2026-12-06",
   "state": "INITIALIZED_NOT_YET_PLAYED",
   "session_state": "READY_FOR_FIRST_PLAYER_ACTION",
@@ -131,9 +131,26 @@
       "node_id": "three_way_fork",
       "discovered": false,
       "paths": {
-        "left": "TBD",
-        "center": "TBD",
-        "right": "right_path_from_fork"
+        "left": {
+          "node_id": "left_path_from_fork",
+          "access": "BLOCKED",
+          "barrier": "Physical construction barrier",
+          "sign": "UNDER CONSTRUCTION",
+          "traversal_allowed": false
+        },
+        "center": {
+          "node_id": "center_path_from_fork",
+          "access": "BLOCKED",
+          "barrier": "Physical construction barrier",
+          "sign": "UNDER CONSTRUCTION",
+          "traversal_allowed": false
+        },
+        "right": {
+          "node_id": "right_path_from_fork",
+          "access": "OPEN",
+          "route_to": "goblin_camp_01",
+          "blocked_by_goblin_encounter_until_overcome": true
+        }
       }
     },
     "goblin_encounter_02": {
@@ -166,6 +183,15 @@
           "alive": true
         }
       ]
+    },
+    "goblin_camp_01": {
+      "node_id": "goblin_camp_01",
+      "discovered": false,
+      "accessible": false,
+      "access_condition": "Overcome goblin encounter 02.",
+      "occupants": [],
+      "contents": [],
+      "beyond": "UNBUILT"
     }
   },
   "campaign_flags": {
@@ -180,7 +206,9 @@
     "goblin_fork_discovered": false,
     "goblin_encounter_started": false,
     "goblin_group_defeated": false,
-    "thief_oil_bottles_disclosed": false
+    "thief_oil_bottles_disclosed": false,
+    "empty_goblin_camp_reached": false,
+    "adventure_01_completed": false
   },
   "event_log": [],
   "continuity_notes": [
@@ -191,8 +219,12 @@
     "Prototype numeric character HP/damage values are initial Luma tuning proposals and may be adjusted after playtesting.",
     "The thief has two oil bottles in inventory. Do not volunteer or hint at them; respect the private inventory instruction.",
     "Mage starts with 3 spell points and must choose two prepared spells from Firebolt, Magic Missile, and Ice Spike before the first encounter.",
-    "Goblin encounter 02 is not active in a clean campaign. Load its four enemy state records when the party reaches the three-way fork.",
-    "Combat must wait for declarations from all active players or an explicit pass before resolving the round."
+    "Combat must wait for declarations from all active players or an explicit pass before resolving the round.",
+    "The fork's left and center passages are physically blocked by construction barriers marked UNDER CONSTRUCTION.",
+    "The right passage is the only open route. The goblins must be overcome before the party follows it to the empty goblin camp.",
+    "The empty goblin camp is the first adventure's final playable location; nothing beyond it is authored.",
+    "Luma is the DM. If players ask to explore an unbuilt route or beyond the empty camp, say: 'Nope, we haven't built that yet.'",
+    "After inspection of the empty camp, announce TO BE CONTINUED and stop the adventure."
   ],
   "unresolved_run_setup": [
     "Player identities and character names.",
