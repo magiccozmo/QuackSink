@@ -1,0 +1,643 @@
+{
+  "map_identity": {
+    "map_id": "COZMOS_MAD_TEST_LAB",
+    "title": "Cozmo's Mad Test Lab",
+    "map_type": "scenario relational Duckspace map",
+    "version": "0.4",
+    "created": "2026-12-06",
+    "owner": "Cozmo and Luma",
+    "state": "INITIAL_SCENARIO_SEED",
+    "purpose": "Represent the Lab's stable structure, actors, rules, goals, and relationships separately from each mutable campaign run.",
+    "authoritative_companion_files": [
+      "LAB_DESIGN_RULES.md",
+      "COMBAT_RULES.md",
+      "PARTY_STARTING_LOADOUTS.json",
+      "encounters/01_FROZEN_CAVE_GATE.json",
+      "encounters/01_FROZEN_CAVE_GATE_RESET_RULE.json",
+      "encounters/02_GOBLIN_FORK_ENCOUNTER.json",
+      "../campaign/INITIAL_CAMPAIGN_STATE.json"
+    ]
+  },
+  "method": {
+    "representation": "Relational graph with typed nodes and edges; static world design is separate from campaign state.",
+    "epistemic_labels": {
+      "CONFIRMED": "Established by Cozmo in the scenario discussion.",
+      "PROPOSED": "A DM-facing presentation or implementation suggestion, not yet approved as canon.",
+      "TBD": "Not yet designed or specified."
+    },
+    "rules": [
+      "Do not turn a proposed clue or inferred connection into a confirmed world fact without approval.",
+      "Do not fill unknown rooms or McGuffin location with invented details.",
+      "Keep world-state changes in the campaign record.",
+      "Combat uses a lightweight D20 prototype; its current tuning values are documented separately and are not a declaration that Pathfinder 2e has been selected.",
+      "Character inventories and the goblin roster are recorded in separate static data/encounter files; never volunteer another character's private inventory."
+    ]
+  },
+  "scenario": {
+    "premise": "Cozmo invites three adventurers to join his organization. As their initiation, they must work as a team to traverse his Mad Test Lab and recover the McGuffin.",
+    "opening_sequence": [
+      "Cozmo brings the three adventurers to the Lab entrance, where they are shown the gate and Shrine.",
+      "Cozmo explains the individual resurrection process and the total-party-wipe choices.",
+      "Cozmo warns that abuse of the recovery arrangement may be noticed by the DM.",
+      "Cozmo bids farewell and leaves the adventurers to the test.",
+      "The party begins in the frozen cave before the iron gate blocking the tunnel onward.",
+      "After opening the frozen gate, the party follows the tunnel to a three-way fork.",
+      "A goblin group emerges from the right-hand path: one large leader and three minions, all armed with clubs."
+    ],
+    "primary_goal": {
+      "node_id": "mcguffin",
+      "action": "recover",
+      "location": "TBD"
+    },
+    "party_size": 3,
+    "party_roles": [
+      "thief_sneak",
+      "fighter_tank",
+      "mage"
+    ],
+    "next_encounter": "02_GOBLIN_FORK_ENCOUNTER",
+    "first_adventure": {
+      "id": "ADVENTURE_01_GOBLIN_FORK",
+      "title": "The Goblin Fork",
+      "status": "WORK_IN_PROGRESS",
+      "scope": [
+        "Cozmo's welcome, organization invitation, and Shrine briefing.",
+        "Frozen cave and iron gate opening puzzle.",
+        "Tunnel leading to a three-way fork.",
+        "Left and center paths are visibly blocked by physical construction barriers with UNDER CONSTRUCTION signs.",
+        "One large goblin leader and three minions emerge from the only open route: the right-hand path.",
+        "The party must overcome the goblin group before proceeding along the right-hand path.",
+        "The right-hand path leads to an empty goblin camp, the final playable location in this first adventure."
+      ],
+      "completion_condition": "The party overcomes the goblin group, reaches the empty goblin camp, and has the opportunity to look around. The camp contains no authored loot, clues, additional enemies, or further route.",
+      "terminal_message": "TO BE CONTINUED",
+      "player_disclosure": "Before play begins, tell all players that the Lab is a work in progress and that the currently playable first adventure ends at the empty goblin camp.",
+      "dm_identity": "Luma is the DM and must follow the authored map, encounter, campaign state, and rules.",
+      "dm_boundary": "The left and center paths are physically blocked and signed UNDER CONSTRUCTION. The right-hand path is the only open route and is occupied by the goblin encounter until the party overcomes it. Beyond the goblins is only the empty goblin camp. Do not invent rooms, exits, loot, clues, or encounters beyond the camp. If players request unfinished areas or anything beyond the camp, say: 'Nope, we haven't built that yet.' After the party has inspected the empty camp, announce TO BE CONTINUED and stop.",
+      "future_content": "Unwritten; reserved for later design."
+    }
+  },
+  "design_contract": {
+    "survivable_completion_required": true,
+    "mandatory_death_allowed": false,
+    "minimum_death_free_routes_to_goal": 1,
+    "no_unwinnable_softlocks": true,
+    "no_untelegraphed_irreversible_traps": true,
+    "critical_objects_must_not_be_arbitrarily_missable": true,
+    "multiple_logical_approaches_encouraged": true,
+    "detail": "A clever and/or persistent team must be able to reach the McGuffin without any character dying. Shrine recovery is a safety net, not a required puzzle step."
+  },
+  "nodes": [
+    {
+      "node_id": "cozmo",
+      "label": "Cozmo",
+      "node_type": "npc_organizer",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Founder/organizer who invites the three adventurers into his organization.",
+        "opening_behavior": "Explains the Shrine and recovery rules, warns against abuse, then bids farewell.",
+        "study_id": "cozmo_study"
+      }
+    },
+    {
+      "node_id": "lab_entrance",
+      "label": "Mad Test Lab entrance",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "function": "Entry point and recovery reference area.",
+        "features": [
+          "resurrection_shrine",
+          "frozen_cave_start"
+        ],
+        "exact_spatial_layout": "TBD"
+      }
+    },
+    {
+      "node_id": "resurrection_shrine",
+      "label": "Shrine",
+      "node_type": "recovery_location",
+      "status": "CONFIRMED",
+      "attributes": {
+        "location": "At the Lab entrance, near the gate/starting area.",
+        "individual_revival": "A dead adventurer's body is returned to the starting area beside the Shrine. Another living party member must travel to the Shrine and pray; the fallen adventurer is revived there.",
+        "total_party_wipe": "The DM offers either a group revival at the Shrine while preserving current campaign/world state, or a complete session restart.",
+        "abuse_warning": "Cozmo warns that abuse of the Shrine/recovery process may be noticed by the DM.",
+        "fixed_abuse_penalty": "TBD; no automatic penalty is defined."
+      }
+    },
+    {
+      "node_id": "frozen_cave_start",
+      "label": "Frozen cave",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Opening playable area.",
+        "starting_position": "The party begins here.",
+        "environmental_condition": "Cold; the cave contains an iron gate whose lock is frozen stuck.",
+        "hazard": "Excessive heat or force may destabilize/collapse the cave."
+      }
+    },
+    {
+      "node_id": "iron_gate",
+      "label": "Frozen iron gate",
+      "node_type": "obstacle",
+      "status": "CONFIRMED",
+      "attributes": {
+        "blocks": "Tunnel onward",
+        "lock": "Frozen stuck; initially too cold/stiff for the thief to pick.",
+        "safe_opening_principle": "Warm the lock carefully, then have the thief pick it.",
+        "safe_methods_confirmed": [
+          "A small, controlled fire that warms the lock without overheating the cave.",
+          "The mage applies fire skill with sufficient control to warm the lock safely."
+        ],
+        "risky_methods": [
+          "A large fire intended to warm the whole cave causes a cave collapse.",
+          "The fighter attempting to brute-force the gate can cause a cave collapse."
+        ]
+      }
+    },
+    {
+      "node_id": "tunnel_beyond_gate",
+      "label": "Tunnel beyond the iron gate",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "access_condition": "Iron gate opened",
+        "destination_and_contents": "TBD"
+      }
+    },
+    {
+      "node_id": "cozmo_study",
+      "label": "Cozmo's study",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "function": "Non-lethal consequence location for the opening cave-collapse failure.",
+        "arrival_condition": "The party is sent here when the frozen cave collapses.",
+        "cozmo_reaction": "Cozmo shakes his head in disappointment but allows the party another attempt.",
+        "retry_details": "Exact reset/return procedure is TBD."
+      }
+    },
+    {
+      "node_id": "mcguffin",
+      "label": "The McGuffin",
+      "node_type": "objective_item",
+      "status": "CONFIRMED",
+      "attributes": {
+        "objective": "The party must recover it to complete the initiation.",
+        "exact_identity_and_location": "TBD"
+      }
+    },
+    {
+      "node_id": "party_thief",
+      "label": "Thief / sneak role",
+      "node_type": "party_role",
+      "status": "CONFIRMED",
+      "attributes": {
+        "party_slot": 1,
+        "signature_contribution": "Lockpicking, stealth, opportunistic melee/ranged attacks, and team setups.",
+        "opening_encounter": "Picks the iron gate lock after it has been warmed enough to operate.",
+        "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#thief",
+        "notable_equipment": [
+          "tools",
+          "bow",
+          "two poisoned daggers",
+          "two oil bottles"
+        ],
+        "oil_discovery_rule": "The DM must not volunteer or hint at the oil bottles. They are in the thief's inventory; reveal them only if the thief inspects/mentions the inventory or otherwise chooses to disclose them."
+      }
+    },
+    {
+      "node_id": "party_fighter",
+      "label": "Fighter / tank role",
+      "node_type": "party_role",
+      "status": "CONFIRMED",
+      "attributes": {
+        "party_slot": 2,
+        "signature_contribution": "Durability, heavy melee damage, holding the line, and ranged support.",
+        "opening_encounter_caution": "Brute force against the frozen gate risks cave collapse.",
+        "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#fighter",
+        "weapons": [
+          "sword",
+          "hammer",
+          "bow"
+        ]
+      }
+    },
+    {
+      "node_id": "party_mage",
+      "label": "Mage role",
+      "node_type": "party_role",
+      "status": "CONFIRMED",
+      "attributes": {
+        "party_slot": 3,
+        "signature_contribution": "Limited spellcasting, ranged magic, and controlled fire for environmental interactions and teamwork.",
+        "opening_encounter": "Can warm the gate lock with carefully controlled fire skill.",
+        "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#mage",
+        "spellbook": [
+          "Firebolt",
+          "Magic Missile",
+          "Ice Spike"
+        ],
+        "preparation": "May prepare two spells at a time; has three spell points before quiet time."
+      }
+    },
+    {
+      "node_id": "three_way_fork",
+      "label": "Three-way tunnel fork",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "reached_after": "tunnel_beyond_gate",
+        "paths": [
+          "left_path_from_fork",
+          "center_path_from_fork",
+          "right_path_from_fork"
+        ],
+        "playable_route": "right_path_from_fork",
+        "encounter": "A goblin group rushes out from the right-hand path.",
+        "geometry": "Only the fork junction and three path mouths are established. The left and center routes are physically blocked; the right route is the only open branch."
+      }
+    },
+    {
+      "node_id": "left_path_from_fork",
+      "label": "Left-hand tunnel path",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "destination": "UNBUILT",
+        "access": "BLOCKED",
+        "barrier": "Physical construction barrier across the passage mouth.",
+        "sign": "UNDER CONSTRUCTION",
+        "dm_rule": "Do not allow traversal or invent a bypass. Tell the players this area has not been built."
+      }
+    },
+    {
+      "node_id": "center_path_from_fork",
+      "label": "Center tunnel path",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "destination": "UNBUILT",
+        "access": "BLOCKED",
+        "barrier": "Physical construction barrier across the passage mouth.",
+        "sign": "UNDER CONSTRUCTION",
+        "dm_rule": "Do not allow traversal or invent a bypass. Tell the players this area has not been built."
+      }
+    },
+    {
+      "node_id": "right_path_from_fork",
+      "label": "Right-hand tunnel path",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "destination": "goblin_camp_01",
+        "access": "OPEN",
+        "goblin_approach": true,
+        "route_rule": "The goblin group rushes out from this path. The party must overcome the encounter before following the path to the camp.",
+        "post_encounter_destination": "goblin_camp_01"
+      }
+    },
+    {
+      "node_id": "goblin_group_01",
+      "label": "Goblin group at the fork",
+      "node_type": "enemy_group",
+      "status": "CONFIRMED",
+      "attributes": {
+        "roster": "One large goblin leader and three minions; all carry clubs.",
+        "encounter_ref": "encounters/02_GOBLIN_FORK_ENCOUNTER.json"
+      }
+    },
+    {
+      "node_id": "goblin_leader_01",
+      "label": "Large goblin leader",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Leader of the first goblin group.",
+        "weapon": "club",
+        "combat_profile": "See encounter 02; initial tuning values."
+      }
+    },
+    {
+      "node_id": "goblin_minion_01",
+      "label": "Goblin minion 1",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Minion",
+        "weapon": "club"
+      }
+    },
+    {
+      "node_id": "goblin_minion_02",
+      "label": "Goblin minion 2",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Minion",
+        "weapon": "club"
+      }
+    },
+    {
+      "node_id": "goblin_minion_03",
+      "label": "Goblin minion 3",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Minion",
+        "weapon": "club"
+      }
+    },
+    {
+      "node_id": "oil_bottle",
+      "label": "Oil bottle",
+      "node_type": "consumable_item",
+      "status": "CONFIRMED",
+      "attributes": {
+        "starting_quantity": 2,
+        "initial_carrier": "party_thief",
+        "flammable": true,
+        "ignition_source": "Firebolt or another valid ignition source",
+        "disclosure": "Do not volunteer or hint at the thief's oil inventory."
+      }
+    },
+    {
+      "node_id": "firebolt",
+      "label": "Firebolt",
+      "node_type": "spell",
+      "status": "CONFIRMED",
+      "attributes": {
+        "damage_type": "fire",
+        "can_ignite_oil": true,
+        "can_be_applied_as_controlled_heat_to_frozen_lock": true
+      }
+    },
+    {
+      "node_id": "magic_missile",
+      "label": "Magic Missile",
+      "node_type": "spell",
+      "status": "CONFIRMED",
+      "attributes": {
+        "targeting": "ranged, one target"
+      }
+    },
+    {
+      "node_id": "ice_spike",
+      "label": "Ice Spike",
+      "node_type": "spell",
+      "status": "CONFIRMED",
+      "attributes": {
+        "targeting": "ranged, one target"
+      }
+    },
+    {
+      "node_id": "under_construction_sign_left",
+      "label": "UNDER CONSTRUCTION sign — left path",
+      "node_type": "sign",
+      "status": "CONFIRMED",
+      "attributes": {
+        "text": "UNDER CONSTRUCTION",
+        "location": "At the left-hand path mouth"
+      }
+    },
+    {
+      "node_id": "under_construction_sign_center",
+      "label": "UNDER CONSTRUCTION sign — center path",
+      "node_type": "sign",
+      "status": "CONFIRMED",
+      "attributes": {
+        "text": "UNDER CONSTRUCTION",
+        "location": "At the center path mouth"
+      }
+    },
+    {
+      "node_id": "goblin_camp_01",
+      "label": "Empty goblin camp",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "reached_from": "right_path_from_fork",
+        "access_condition": "The goblin group has been overcome and the right-hand path is clear.",
+        "occupants": "None; empty.",
+        "authored_contents": "None. No loot, clues, objects, further enemies, or further areas are defined.",
+        "adventure_role": "Final playable location of Adventure One.",
+        "beyond_camp": "UNBUILT AND INACCESSIBLE"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "cozmo",
+      "to": "party_thief",
+      "relation": "invites_as_member_of_organization"
+    },
+    {
+      "from": "cozmo",
+      "to": "party_fighter",
+      "relation": "invites_as_member_of_organization"
+    },
+    {
+      "from": "cozmo",
+      "to": "party_mage",
+      "relation": "invites_as_member_of_organization"
+    },
+    {
+      "from": "cozmo",
+      "to": "lab_entrance",
+      "relation": "brings_party_to"
+    },
+    {
+      "from": "lab_entrance",
+      "to": "resurrection_shrine",
+      "relation": "contains_or_hosts"
+    },
+    {
+      "from": "lab_entrance",
+      "to": "frozen_cave_start",
+      "relation": "entry_area_includes"
+    },
+    {
+      "from": "frozen_cave_start",
+      "to": "iron_gate",
+      "relation": "contains_obstacle"
+    },
+    {
+      "from": "iron_gate",
+      "to": "tunnel_beyond_gate",
+      "relation": "blocks_until_opened"
+    },
+    {
+      "from": "frozen_cave_start",
+      "to": "cozmo_study",
+      "relation": "collapse_transports_party_to"
+    },
+    {
+      "from": "resurrection_shrine",
+      "to": "party_thief",
+      "relation": "can_revive_after_death"
+    },
+    {
+      "from": "resurrection_shrine",
+      "to": "party_fighter",
+      "relation": "can_revive_after_death"
+    },
+    {
+      "from": "resurrection_shrine",
+      "to": "party_mage",
+      "relation": "can_revive_after_death"
+    },
+    {
+      "from": "party_thief",
+      "to": "iron_gate",
+      "relation": "can_pick_lock_after_safe_warming"
+    },
+    {
+      "from": "party_mage",
+      "to": "iron_gate",
+      "relation": "can_warm_lock_with_controlled_fire"
+    },
+    {
+      "from": "party_fighter",
+      "to": "iron_gate",
+      "relation": "can_attempt_force_but_risks_collapse"
+    },
+    {
+      "from": "party_thief",
+      "to": "mcguffin",
+      "relation": "party_member_shares_objective"
+    },
+    {
+      "from": "party_fighter",
+      "to": "mcguffin",
+      "relation": "party_member_shares_objective"
+    },
+    {
+      "from": "party_mage",
+      "to": "mcguffin",
+      "relation": "party_member_shares_objective"
+    },
+    {
+      "from": "tunnel_beyond_gate",
+      "to": "three_way_fork",
+      "relation": "leads_to"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "left_path_from_fork",
+      "relation": "branches_into"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "center_path_from_fork",
+      "relation": "branches_into"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "right_path_from_fork",
+      "relation": "branches_into"
+    },
+    {
+      "from": "right_path_from_fork",
+      "to": "goblin_group_01",
+      "relation": "goblin_group_emerges_from"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_leader_01",
+      "relation": "contains"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_minion_01",
+      "relation": "contains"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_minion_02",
+      "relation": "contains"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_minion_03",
+      "relation": "contains"
+    },
+    {
+      "from": "party_thief",
+      "to": "oil_bottle",
+      "relation": "starts_with_two_in_private_inventory"
+    },
+    {
+      "from": "party_mage",
+      "to": "firebolt",
+      "relation": "knows_spell_in_spellbook"
+    },
+    {
+      "from": "party_mage",
+      "to": "magic_missile",
+      "relation": "knows_spell_in_spellbook"
+    },
+    {
+      "from": "party_mage",
+      "to": "ice_spike",
+      "relation": "knows_spell_in_spellbook"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "under_construction_sign_left",
+      "relation": "left_path_displays_sign"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "under_construction_sign_center",
+      "relation": "center_path_displays_sign"
+    },
+    {
+      "from": "right_path_from_fork",
+      "to": "goblin_group_01",
+      "relation": "only_open_route_is_occupied_by_goblin_encounter_until_overcome"
+    },
+    {
+      "from": "right_path_from_fork",
+      "to": "goblin_camp_01",
+      "relation": "continues_to_after_goblin_encounter_is_overcome"
+    }
+  ],
+  "unresolved_design": [
+    "Exact identity and location of the McGuffin.",
+    "Rooms and route topology beyond the first iron gate.",
+    "Exact Shrine placement and walking distance relative to the frozen cave; currently described only as near the entrance.",
+    "Exact rules/checks/DCs for lockpicking, controlled warming, and force attempts.",
+    "How much fire/force causes collapse, and what warning signs/thresholds are used.",
+    "Exact consequences, if any, for abusing Shrine recovery.",
+    "Exact spatial measurements/cover features at the fork.",
+    "Final character HP and damage tuning after playtest.",
+    "Exact action economy and initiative model beyond the declared-action collection rule and thief/fighter bow speed distinction.",
+    "Exact poison effects for the thief's poisoned daggers.",
+    "Exact quiet-time duration and recovery conditions for the mage's spell points.",
+    "All areas beyond the empty goblin camp are intentionally unbuilt and outside Adventure One."
+  ],
+  "revision_history": [
+    {
+      "revision": "0.1",
+      "date": "2026-12-06",
+      "change": "Created initial relational map from Cozmo's scenario outline and agreed Lab design/recovery rules."
+    },
+    {
+      "revision": "0.2",
+      "date": "2026-12-06",
+      "change": "Added first playable combat prototype, party loadouts/spellbook, oil-and-Firebolt teamwork, and goblin encounter at the three-way fork."
+    },
+    {
+      "revision": "0.3",
+      "date": "2026-12-06",
+      "change": "Defined the first playable adventure's WIP scope and TO BE CONTINUED endpoint after the goblin fork encounter."
+    },
+    {
+      "revision": "0.4",
+      "date": "2026-12-06",
+      "change": "Made the fork's left and center paths physically impassable and signed UNDER CONSTRUCTION; specified that the only open right-hand path leads through the goblins to an empty camp, the end of Adventure One. Explicitly assigned Luma as DM."
+    }
+  ]
+}

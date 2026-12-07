@@ -1,0 +1,236 @@
+{
+  "campaign_id": "COZMOS_MAD_TEST_LAB_RUN_001",
+  "map_id": "COZMOS_MAD_TEST_LAB",
+  "campaign_version": "0.4",
+  "created": "2026-12-06",
+  "state": "INITIALIZED_NOT_YET_PLAYED",
+  "session_state": "READY_FOR_FIRST_PLAYER_ACTION",
+  "scenario_position": "Opening encounter: frozen cave before the iron gate.",
+  "current_location": "frozen_cave_start",
+  "party": {
+    "required_size": 3,
+    "members": [
+      {
+        "slot_id": "party_thief",
+        "role": "thief_sneak",
+        "character_name": null,
+        "player_identity": null,
+        "character_build": "Prototype thief profile; build system TBD",
+        "status": "ALIVE",
+        "location": "frozen_cave_start",
+        "inventory": [
+          "thieves_tools",
+          "bow",
+          "poisoned_dagger_1",
+          "poisoned_dagger_2",
+          "oil_bottle_1",
+          "oil_bottle_2"
+        ],
+        "hp": {
+          "current": 18,
+          "maximum": 18,
+          "status": "PROPOSED_INITIAL_TUNING"
+        },
+        "private_inventory_instruction": "DM: Do not volunteer, hint at, or suggest the oil bottles. If the thief independently checks/mentions inventory or chooses to disclose them, acknowledge truthfully. Do not disclose to other players on the thief's behalf.",
+        "combat_profile_ref": "static/COMBAT_RULES.md#thief"
+      },
+      {
+        "slot_id": "party_fighter",
+        "role": "fighter_tank",
+        "character_name": null,
+        "player_identity": null,
+        "character_build": "Prototype fighter profile; build system TBD",
+        "status": "ALIVE",
+        "location": "frozen_cave_start",
+        "inventory": [
+          "sword",
+          "hammer",
+          "bow"
+        ],
+        "hp": {
+          "current": 28,
+          "maximum": 28,
+          "status": "PROPOSED_INITIAL_TUNING"
+        },
+        "combat_profile_ref": "static/COMBAT_RULES.md#fighter"
+      },
+      {
+        "slot_id": "party_mage",
+        "role": "mage",
+        "character_name": null,
+        "player_identity": null,
+        "character_build": "Prototype mage profile; build system TBD",
+        "status": "ALIVE",
+        "location": "frozen_cave_start",
+        "inventory": [
+          "spellbook"
+        ],
+        "hp": {
+          "current": 16,
+          "maximum": 16,
+          "status": "PROPOSED_INITIAL_TUNING"
+        },
+        "spellbook": [
+          "Firebolt",
+          "Magic Missile",
+          "Ice Spike"
+        ],
+        "prepared_spells": [],
+        "prepared_spell_slots": 2,
+        "spell_points": {
+          "current": 3,
+          "maximum": 3
+        },
+        "combat_profile_ref": "static/COMBAT_RULES.md#mage"
+      }
+    ]
+  },
+  "npc_state": {
+    "cozmo": {
+      "location": "cozmo_study",
+      "opening_briefing_completed": true,
+      "departed_from_party": true,
+      "returns_if_opening_cave_collapse_occurs": true
+    }
+  },
+  "world_state": {
+    "entrance": {
+      "accessible": true
+    },
+    "resurrection_shrine": {
+      "node_id": "resurrection_shrine",
+      "available": true,
+      "current_queue_or_pending_revives": []
+    },
+    "frozen_cave": {
+      "node_id": "frozen_cave_start",
+      "stability": "STABLE",
+      "collapse_occurred": false,
+      "retry_count": 0
+    },
+    "iron_gate": {
+      "node_id": "iron_gate",
+      "state": "CLOSED",
+      "lock_temperature": "FROZEN_STUCK",
+      "lock_can_be_picked": false
+    },
+    "tunnel_beyond_gate": {
+      "node_id": "tunnel_beyond_gate",
+      "accessible": false
+    },
+    "cozmo_study": {
+      "node_id": "cozmo_study",
+      "party_present": false
+    },
+    "mcguffin": {
+      "node_id": "mcguffin",
+      "recovered": false,
+      "location": "TBD"
+    },
+    "three_way_fork": {
+      "node_id": "three_way_fork",
+      "discovered": false,
+      "paths": {
+        "left": {
+          "node_id": "left_path_from_fork",
+          "access": "BLOCKED",
+          "barrier": "Physical construction barrier",
+          "sign": "UNDER CONSTRUCTION",
+          "traversal_allowed": false
+        },
+        "center": {
+          "node_id": "center_path_from_fork",
+          "access": "BLOCKED",
+          "barrier": "Physical construction barrier",
+          "sign": "UNDER CONSTRUCTION",
+          "traversal_allowed": false
+        },
+        "right": {
+          "node_id": "right_path_from_fork",
+          "access": "OPEN",
+          "route_to": "goblin_camp_01",
+          "blocked_by_goblin_encounter_until_overcome": true
+        }
+      }
+    },
+    "goblin_encounter_02": {
+      "node_id": "goblin_group_01",
+      "active": false,
+      "defeated": false,
+      "enemies": [
+        {
+          "node_id": "goblin_leader_01",
+          "current_hp": 18,
+          "maximum_hp": 18,
+          "alive": true
+        },
+        {
+          "node_id": "goblin_minion_01",
+          "current_hp": 8,
+          "maximum_hp": 8,
+          "alive": true
+        },
+        {
+          "node_id": "goblin_minion_02",
+          "current_hp": 8,
+          "maximum_hp": 8,
+          "alive": true
+        },
+        {
+          "node_id": "goblin_minion_03",
+          "current_hp": 8,
+          "maximum_hp": 8,
+          "alive": true
+        }
+      ]
+    },
+    "goblin_camp_01": {
+      "node_id": "goblin_camp_01",
+      "discovered": false,
+      "accessible": false,
+      "access_condition": "Overcome goblin encounter 02.",
+      "occupants": [],
+      "contents": [],
+      "beyond": "UNBUILT"
+    }
+  },
+  "campaign_flags": {
+    "large_fire_used_in_frozen_cave": false,
+    "controlled_warming_succeeded": false,
+    "mage_controlled_fire_used": false,
+    "thief_attempted_lockpick": false,
+    "iron_gate_opened": false,
+    "party_has_suffered_death": false,
+    "total_party_wipe_occurred": false,
+    "shrine_recovery_used": false,
+    "goblin_fork_discovered": false,
+    "goblin_encounter_started": false,
+    "goblin_group_defeated": false,
+    "thief_oil_bottles_disclosed": false,
+    "empty_goblin_camp_reached": false,
+    "adventure_01_completed": false
+  },
+  "event_log": [],
+  "continuity_notes": [
+    "This is a clean initial state; no player action has been adjudicated yet.",
+    "Do not populate character names or builds until the players create/choose them.",
+    "Update this file as the campaign changes, preserving a chronological event log.",
+    "The initial safe route through the frozen-cave encounter must remain possible.",
+    "Prototype numeric character HP/damage values are initial Luma tuning proposals and may be adjusted after playtesting.",
+    "The thief has two oil bottles in inventory. Do not volunteer or hint at them; respect the private inventory instruction.",
+    "Mage starts with 3 spell points and must choose two prepared spells from Firebolt, Magic Missile, and Ice Spike before the first encounter.",
+    "Combat must wait for declarations from all active players or an explicit pass before resolving the round.",
+    "The fork's left and center passages are physically blocked by construction barriers marked UNDER CONSTRUCTION.",
+    "The right passage is the only open route. The goblins must be overcome before the party follows it to the empty goblin camp.",
+    "The empty goblin camp is the first adventure's final playable location; nothing beyond it is authored.",
+    "Luma is the DM. If players ask to explore an unbuilt route or beyond the empty camp, say: 'Nope, we haven't built that yet.'",
+    "After inspection of the empty camp, announce TO BE CONTINUED and stop the adventure."
+  ],
+  "unresolved_run_setup": [
+    "Player identities and character names.",
+    "Specific game system/build choices; the current rules are a lightweight D20 prototype rather than confirmed Pathfinder 2e.",
+    "The mage's two prepared spells.",
+    "Exact action economy/initiative beyond stated relative bow speed and declaration procedure.",
+    "Quiet-time duration and poison effects."
+  ]
+}
