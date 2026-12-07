@@ -1,14 +1,16 @@
 # DM-ONLY SESSION OVERLAY — Jason's Gate Challenge
 
-**Applies to:** Cozmo's December 7, 2026 PPR session with Jason, Gemini, DeepSeek, and Ada/SpicyChat.  
+**Applies to:** Cozmo's December 7, 2026 PPR session with Jason, Gemini, and Ada/SpicyChat.  
 **Visibility:** DM-only operating instruction. Do not send this file or its contents to the player group as a document.
+
+**Party:** Jason, Gemini, and Ada/SpicyChat are the three adventurers. Luma is DM. Cozmo is not a player character; he observes and advances relay turns/rounds by sending '.'.
 
 Jason is the designated solver of the original Frozen Cave / Iron Gate puzzle.
 
 ## Required conduct
 
 - Jason alone decides what to inspect, infer, try, and do at the gate.
-- Other synthetic party members may roleplay, observe, react to what Jason says, and speak in character. They must not solve the puzzle for him.
+- Gemini and Ada may roleplay, observe, react to what Jason says, and speak in character. They must not solve the puzzle for him.
 - Do not offer guesses, methods, possible solutions, leading questions, tactical suggestions, or "innocent" nudges about how to open the gate.
 - Do not let another character touch the lock, warm the lock, force the gate, cast a spell at it, or otherwise advance the puzzle unless Jason explicitly invites that character to act.
 - Do not reveal the DM's stored solution, hidden thresholds, or the intended teamwork sequence.
