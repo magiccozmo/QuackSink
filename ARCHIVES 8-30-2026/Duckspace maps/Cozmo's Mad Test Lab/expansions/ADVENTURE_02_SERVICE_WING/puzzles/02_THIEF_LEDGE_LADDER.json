@@ -1,0 +1,144 @@
+{
+  "puzzle_id": "SERVICE_WING_THIEF_LEDGE_LADDER",
+  "title": "The Crates, the Wall, and the Hidden Ladder",
+  "version": "0.1",
+  "status": "AUTHORED",
+  "location": "vertical_access_chamber",
+  "purpose": [
+    "Give the Thief a meaningful class-specific traversal contribution.",
+    "Require the Fighter's strength to create the Thief's starting position.",
+    "Let the Thief discover a route that reunites the entire party."
+  ],
+  "initial_description_for_dm": "Describe a tall rough-stone wall with a narrow ledge barely visible high above. Two large, empty wooden crates sit near a metal UNDER CONSTRUCTION sign. Do not mention a ladder; it cannot be seen from below. Do not call attention to the Thief's Free Climbing ability.",
+  "visible_facts": [
+    "The wall is tall and made of rough stone.",
+    "A narrow ledge is barely visible near the top.",
+    "Two large, heavy, empty crates sit unstacked beside an UNDER CONSTRUCTION sign.",
+    "The ladder on the ledge is concealed from view from the chamber floor."
+  ],
+  "fixed_geometry": {
+    "wall_height": "The ledge is beyond a normal person's unaided reach.",
+    "lower_wall": "The lower half is worn relatively smooth and has no reachable handholds from floor level.",
+    "upper_wall": "Suitable rough-stone handholds begin around halfway up.",
+    "crate_platform": "Stacking both crates creates a stable platform approximately halfway up the wall.",
+    "upper_ledge": "The ledge can be reached by a Thief using Free Climbing from the stacked crates.",
+    "ladder": "A folded ladder is secured on the ledge behind the wall's upper lip. Once lowered, it reaches the chamber floor."
+  },
+  "abilities": {
+    "fighter": {
+      "ability": "Heavy Lifting",
+      "effect": "Can move each heavy crate and stack the two crates into a stable halfway platform.",
+      "resolution": "AUTOMATIC_NO_DICE"
+    },
+    "thief": {
+      "ability": "Free Climbing",
+      "effect": "Can climb the upper rough-stone section from the stacked crates to the ledge.",
+      "resolution": "AUTOMATIC_NO_DICE",
+      "briefing": "Present as an ordinary character-sheet ability before play; do not emphasize it when this room is described."
+    },
+    "mage": {
+      "effect": "Cannot move either heavy crate individually and has no Free Climbing ability in this prototype.",
+      "resolution": "DETERMINISTIC_LIMITATION"
+    }
+  },
+  "state_transitions": [
+    {
+      "action": "Thief or Mage attempts to move or stack a crate alone",
+      "result": "The crate is too heavy for that character to lift or shift into position.",
+      "state_change": {}
+    },
+    {
+      "action": "Fighter moves and stacks both crates",
+      "result": "The Fighter moves the crates one at a time and stacks them into a stable halfway platform against the wall.",
+      "state_change": {
+        "crates": "STACKED",
+        "halfway_platform_available": true
+      }
+    },
+    {
+      "action": "A character attempts to climb the wall from floor level",
+      "result": "The lower section has no reachable handholds; the character cannot begin the climb from the floor.",
+      "state_change": {}
+    },
+    {
+      "action": "Thief climbs from the stacked crate platform",
+      "requirements": [
+        "crates == STACKED",
+        "actor == THIEF"
+      ],
+      "result": "Free Climbing works automatically. The Thief reaches the upper ledge without a die roll.",
+      "state_change": {
+        "thief_reached_upper_ledge": true,
+        "upper_ledge_discovered": true
+      }
+    },
+    {
+      "action": "Thief looks around from the upper ledge",
+      "requirements": [
+        "thief_reached_upper_ledge == true"
+      ],
+      "result": "The Thief discovers a folded ladder secured in a retaining bracket, concealed from view below.",
+      "state_change": {
+        "hidden_ladder_discovered": true
+      }
+    },
+    {
+      "action": "Thief lowers the folded ladder",
+      "requirements": [
+        "hidden_ladder_discovered == true"
+      ],
+      "result": "The ladder unfolds and reaches the chamber floor.",
+      "state_change": {
+        "ladder": "LOWERED",
+        "ladder_lowered": true,
+        "upper_service_walkway_accessible": true
+      }
+    },
+    {
+      "action": "Fighter and Mage climb the lowered ladder",
+      "requirements": [
+        "ladder_lowered == true"
+      ],
+      "result": "The rest of the party climbs safely. All three adventurers are reunited at the upper service walkway.",
+      "state_change": {
+        "party_reached_upper_service_walkway": true
+      }
+    }
+  ],
+  "dm_responses": {
+    "thief_or_mage_lifting_crate": "The crate is too heavy for you to move by yourself.",
+    "fighter_lifting_crate": "You have the strength to move it. You can lift and position the crate.",
+    "attempt_from_floor": "The lower section is too smooth and the first usable handholds are out of reach from here.",
+    "thief_from_crate_platform": "From the top of the crates, the rough stone has reachable handholds. Your Free Climbing ability is sufficient; you can make the climb.",
+    "other_role_attempt_from_crates": "The handholds are beyond your established climbing ability. You cannot climb this section unaided.",
+    "ladder_discovery": "From the ledge, you spot a folded metal ladder held in a bracket behind the wall's upper lip. It was hidden from the floor below.",
+    "ladder_lowered": "The ladder swings down and locks into place, reaching the chamber floor. The others can climb up now."
+  },
+  "fairness_and_alternatives": {
+    "dice_rolls": false,
+    "skill_checks": false,
+    "damage_on_failure": 0,
+    "items_consumed": false,
+    "permanent_failure_state": false,
+    "alternative_methods": "If players propose a physically credible alternate method using equipment or actions they actually possess, assess it by deterministic physical logic. Do not roll. Do not invent extra equipment in the room.",
+    "no_softlock": true
+  },
+  "dm_instructions": [
+    "Do not hint that the crates are intended as a platform or that a ladder is hidden above.",
+    "Describe only the wall, barely visible ledge, crates, and UNDER CONSTRUCTION sign when the party enters.",
+    "Do not remind or prompt the Thief about Free Climbing after the room is described.",
+    "The Thief cannot start the climb from floor level; the crate platform is required to bring the upper handholds within reach.",
+    "The Thief's climb from the stacked crates is automatic. No check, die roll, or hidden percentage.",
+    "The Fighter can stack the two heavy crates. The Thief and Mage cannot move either crate individually.",
+    "The ladder is discovered only from the upper ledge and is lowered by the Thief.",
+    "Once lowered, all party members can use the ladder. The puzzle's purpose is to reunite the party, not keep the others behind.",
+    "Combat remains randomized under the parent combat rules; this puzzle is deterministic."
+  ],
+  "revision_history": [
+    {
+      "version": "0.1",
+      "date": "2026-12-07",
+      "change": "Created the cooperative crate-platform, Thief Free Climbing, concealed ladder, and party-reunion puzzle."
+    }
+  ]
+}
