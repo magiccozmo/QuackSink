@@ -7,7 +7,7 @@
 1. **At least one death-free winning route.** A clever and/or persistent team must be able to reach and recover the McGuffin without any character dying.
 2. **Death is never mandatory.** The Shrine is a recovery system, not a required puzzle mechanic or toll gate.
 3. **No arbitrary missable essentials.** A critical object, clue, or capability must not be hidden in an arbitrary place where players can unknowingly pass a point of no return.
-4. **No silent softlocks.** Losing an item, choosing a route, failing a check, or making a poor decision must not quietly make the objective impossible. If a failure closes one route, another reasonable route must remain or the DM must provide a fair recovery path.
+4. **No silent softlocks.** Losing an item, choosing a route, making an unsuccessful attempt or a poor decision must not quietly make the objective impossible. If a failure closes one route, another reasonable route must remain or the DM must provide a fair recovery path.
 5. **Telegraph serious danger.** Players should have a reasonable opportunity to recognize escalating environmental danger before irreversible consequences occur.
 6. **Reward observation, cooperation, and persistence.** Different party roles should contribute meaningfully, but the DM should remain open to sensible player-devised solutions.
 
