@@ -11727,7 +11727,7 @@ class QSController:
                 )
                 return
 
-            summary = {{
+            summary = {
                 "url": result.get("url"),
                 "title": result.get("title"),
                 "configured_output_selector": result.get("configuredOutputSelector"),
@@ -11735,9 +11735,9 @@ class QSController:
                 "candidate_recorded": result.get("candidateRecorded"),
                 "truncated": bool(result.get("truncated")),
                 "body_text_chars": result.get("bodyTextChars"),
-                "selector_counts": result.get("selectorCounts") or {{}},
+                "selector_counts": result.get("selectorCounts") or {},
                 "body_text_tail": result.get("bodyTextTail") or "",
-            }}
+            }
             self.ui.log(
                 f"[GROK-DOM-DIAG] {phase} SUMMARY: "
                 f"{json.dumps(summary, ensure_ascii=False, separators=(',', ':'))}",
