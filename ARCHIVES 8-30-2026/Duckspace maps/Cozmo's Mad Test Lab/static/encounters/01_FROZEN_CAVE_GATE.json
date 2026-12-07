@@ -1,0 +1,118 @@
+{
+  "encounter_id": "01_FROZEN_CAVE_GATE",
+  "title": "The Frozen Cave and Iron Gate",
+  "version": "0.1",
+  "status": "INITIAL_DESIGN",
+  "location_node": "frozen_cave_start",
+  "next_obstacle_node": "iron_gate",
+  "purpose": [
+    "Introduce teamwork among the thief, fighter, and mage.",
+    "Teach that precision and observation matter as much as raw power.",
+    "Show that the Lab has dangerous consequences but offers fair opportunities to recover."
+  ],
+  "initial_conditions": {
+    "environment": "A frozen cave.",
+    "party_position": "Inside the cave, facing an iron gate that blocks the tunnel onward.",
+    "cave_stability": "STABLE_AT_START",
+    "gate_state": "CLOSED",
+    "lock_temperature": "FROZEN_STUCK",
+    "lock_operable_by_thief_at_start": false
+  },
+  "player_goal": "Open the iron gate and proceed into the tunnel beyond.",
+  "known_safe_solution": {
+    "status": "CONFIRMED",
+    "steps": [
+      "Recognize that the lock is frozen and cannot yet be picked.",
+      "Warm the lock carefully without applying enough heat to destabilize the cave.",
+      "This can be done with a small, controlled fire or by the mage using fire skill with sufficient control.",
+      "Once the lock is warm enough to function, the thief picks it.",
+      "The gate opens and the party can proceed."
+    ],
+    "outcome": "Gate opened; no collapse; no character needs to die.",
+    "mechanics": "Exact checks, DCs, time, and resource costs are TBD."
+  },
+  "risky_or_failed_approaches": [
+    {
+      "action": "Build a large fire to warm the cave",
+      "consequence": "The cave collapses and the party winds up in Cozmo's study.",
+      "consequence_status": "CONFIRMED",
+      "lethal": false,
+      "cozmo_reaction": "He shakes his head in disappointment but allows them another chance.",
+      "retry_details": "Exact return/reset procedure is TBD."
+    },
+    {
+      "action": "The fighter tries to brute-force the frozen gate",
+      "consequence": "The attempt can cause the cave to collapse.",
+      "consequence_status": "CONFIRMED_RISK",
+      "lethal": false,
+      "exact_trigger_or_probability": "TBD"
+    }
+  ],
+  "dm_adjudication": {
+    "do_not": [
+      "Do not make the safe warming method fail merely to force the party toward a death/revival mechanic.",
+      "Do not require the mage to be the only possible source of safe heat; a small controlled fire is also a confirmed option.",
+      "Do not make the thief's lockpicking attempt possible while the lock remains frozen stuck.",
+      "Do not invent numerical DCs or probabilities before the ruleset and encounter tuning are finalized."
+    ],
+    "preserve": [
+      "Players may inspect the cave, gate, lock, and surroundings before acting.",
+      "Players may propose sensible alternatives; adjudicate them on their merits rather than forcing only the listed solution.",
+      "If an approach is risky, communicate useful warning signs before the party commits when their characters could reasonably perceive them."
+    ],
+    "proposed_warning_signs_not_yet_canon": [
+      "Loose frost, grit, or small ice fragments falling from the ceiling when the gate or cave is struck.",
+      "Visible fractures or stressed ice/rock above the gate.",
+      "Increasing creaks, shifting, or falling debris as heat or force is applied."
+    ]
+  },
+  "state_transitions": [
+    {
+      "when": "Encounter begins",
+      "set": {
+        "cave_stability": "STABLE",
+        "gate_state": "CLOSED",
+        "lock_temperature": "FROZEN_STUCK"
+      }
+    },
+    {
+      "when": "Lock is safely warmed",
+      "set": {
+        "lock_temperature": "PICKABLE"
+      }
+    },
+    {
+      "when": "Thief successfully picks a warmed lock",
+      "set": {
+        "gate_state": "OPEN"
+      }
+    },
+    {
+      "when": "Large fire is used to heat the cave",
+      "set": {
+        "cave_stability": "COLLAPSED",
+        "party_location": "cozmo_study"
+      }
+    },
+    {
+      "when": "Brute-force attempt crosses the cave's collapse threshold",
+      "set": {
+        "cave_stability": "COLLAPSED",
+        "party_location": "cozmo_study"
+      },
+      "threshold": "TBD"
+    }
+  ],
+  "invariants": [
+    "The confirmed safe warming-and-lockpicking route remains available.",
+    "This cave-collapse consequence is non-lethal as currently designed.",
+    "The encounter must not create a hidden irreversible softlock."
+  ],
+  "open_questions": [
+    "What exact observable clues communicate the cave's instability?",
+    "What mechanical check or narrative threshold represents a small/controlled fire?",
+    "What check/threshold determines whether brute force causes collapse?",
+    "After Cozmo sends the party for another attempt, does the Lab restore the cave, return the party by another route, or use another mechanism?",
+    "Does any partial progress in this encounter persist after the study reset?"
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "map_identity": {
+    "map_id": "COZMOS_MAD_TEST_LAB",
+    "title": "Cozmo's Mad Test Lab",
+    "map_type": "scenario relational Duckspace map",
+    "version": "0.1",
+    "created": "2026-12-06",
+    "owner": "Cozmo and Luma",
+    "state": "INITIAL_SCENARIO_SEED",
+    "purpose": "Represent the Lab's stable structure, actors, rules, goals, and relationships separately from each mutable campaign run.",
+    "authoritative_companion_files": [
+      "LAB_DESIGN_RULES.md",
+      "encounters/01_FROZEN_CAVE_GATE.json",
+      "../campaign/INITIAL_CAMPAIGN_STATE.json"
+    ]
+  },
+  "method": {
+    "representation": "Relational graph with typed nodes and edges; static world design is separate from campaign state.",
+    "epistemic_labels": {
+      "CONFIRMED": "Established by Cozmo in the scenario discussion.",
+      "PROPOSED": "A DM-facing presentation or implementation suggestion, not yet approved as canon.",
+      "TBD": "Not yet designed or specified."
+    },
+    "rules": [
+      "Do not turn a proposed clue or inferred connection into a confirmed world fact without approval.",
+      "Do not fill unknown rooms or McGuffin location with invented details.",
+      "Keep world-state changes in the campaign record."
+    ]
+  },
+  "scenario": {
+    "premise": "Cozmo invites three adventurers to join his organization. As their initiation, they must work as a team to traverse his Mad Test Lab and recover the McGuffin.",
+    "opening_sequence": [
+      "Cozmo brings the three adventurers to the Lab entrance, where they are shown the gate and Shrine.",
+      "Cozmo explains the individual resurrection process and the total-party-wipe choices.",
+      "Cozmo warns that abuse of the recovery arrangement may be noticed by the DM.",
+      "Cozmo bids farewell and leaves the adventurers to the test.",
+      "The party begins in the frozen cave before the iron gate blocking the tunnel onward."
+    ],
+    "primary_goal": {
+      "node_id": "mcguffin",
+      "action": "recover",
+      "location": "TBD"
+    },
+    "party_size": 3,
+    "party_roles": [
+      "thief_sneak",
+      "fighter_tank",
+      "mage"
+    ]
+  },
+  "design_contract": {
+    "survivable_completion_required": true,
+    "mandatory_death_allowed": false,
+    "minimum_death_free_routes_to_goal": 1,
+    "no_unwinnable_softlocks": true,
+    "no_untelegraphed_irreversible_traps": true,
+    "critical_objects_must_not_be_arbitrarily_missable": true,
+    "multiple_logical_approaches_encouraged": true,
+    "detail": "A clever and/or persistent team must be able to reach the McGuffin without any character dying. Shrine recovery is a safety net, not a required puzzle step."
+  },
+  "nodes": [
+    {
+      "node_id": "cozmo",
+      "label": "Cozmo",
+      "node_type": "npc_organizer",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Founder/organizer who invites the three adventurers into his organization.",
+        "opening_behavior": "Explains the Shrine and recovery rules, warns against abuse, then bids farewell.",
+        "study_id": "cozmo_study"
+      }
+    },
+    {
+      "node_id": "lab_entrance",
+      "label": "Mad Test Lab entrance",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "function": "Entry point and recovery reference area.",
+        "features": [
+          "resurrection_shrine",
+          "frozen_cave_start"
+        ],
+        "exact_spatial_layout": "TBD"
+      }
+    },
+    {
+      "node_id": "resurrection_shrine",
+      "label": "Shrine",
+      "node_type": "recovery_location",
+      "status": "CONFIRMED",
+      "attributes": {
+        "location": "At the Lab entrance, near the gate/starting area.",
+        "individual_revival": "A dead adventurer's body is returned to the starting area beside the Shrine. Another living party member must travel to the Shrine and pray; the fallen adventurer is revived there.",
+        "total_party_wipe": "The DM offers either a group revival at the Shrine while preserving current campaign/world state, or a complete session restart.",
+        "abuse_warning": "Cozmo warns that abuse of the Shrine/recovery process may be noticed by the DM.",
+        "fixed_abuse_penalty": "TBD; no automatic penalty is defined."
+      }
+    },
+    {
+      "node_id": "frozen_cave_start",
+      "label": "Frozen cave",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Opening playable area.",
+        "starting_position": "The party begins here.",
+        "environmental_condition": "Cold; the cave contains an iron gate whose lock is frozen stuck.",
+        "hazard": "Excessive heat or force may destabilize/collapse the cave."
+      }
+    },
+    {
+      "node_id": "iron_gate",
+      "label": "Frozen iron gate",
+      "node_type": "obstacle",
+      "status": "CONFIRMED",
+      "attributes": {
+        "blocks": "Tunnel onward",
+        "lock": "Frozen stuck; initially too cold/stiff for the thief to pick.",
+        "safe_opening_principle": "Warm the lock carefully, then have the thief pick it.",
+        "safe_methods_confirmed": [
+          "A small, controlled fire that warms the lock without overheating the cave.",
+          "The mage applies fire skill with sufficient control to warm the lock safely."
+        ],
+        "risky_methods": [
+          "A large fire intended to warm the whole cave causes a cave collapse.",
+          "The fighter attempting to brute-force the gate can cause a cave collapse."
+        ]
+      }
+    },
+    {
+      "node_id": "tunnel_beyond_gate",
+      "label": "Tunnel beyond the iron gate",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "access_condition": "Iron gate opened",
+        "destination_and_contents": "TBD"
+      }
+    },
+    {
+      "node_id": "cozmo_study",
+      "label": "Cozmo's study",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "function": "Non-lethal consequence location for the opening cave-collapse failure.",
+        "arrival_condition": "The party is sent here when the frozen cave collapses.",
+        "cozmo_reaction": "Cozmo shakes his head in disappointment but allows the party another attempt.",
+        "retry_details": "Exact reset/return procedure is TBD."
+      }
+    },
+    {
+      "node_id": "mcguffin",
+      "label": "The McGuffin",
+      "node_type": "objective_item",
+      "status": "CONFIRMED",
+      "attributes": {
+        "objective": "The party must recover it to complete the initiation.",
+        "exact_identity_and_location": "TBD"
+      }
+    },
+    {
+      "node_id": "party_thief",
+      "label": "Thief / sneak role",
+      "node_type": "party_role",
+      "status": "CONFIRMED",
+      "attributes": {
+        "party_slot": 1,
+        "signature_contribution": "Lockpicking and stealth-oriented problem solving.",
+        "opening_encounter": "Picks the iron gate lock after it has been warmed enough to operate."
+      }
+    },
+    {
+      "node_id": "party_fighter",
+      "label": "Fighter / tank role",
+      "node_type": "party_role",
+      "status": "CONFIRMED",
+      "attributes": {
+        "party_slot": 2,
+        "signature_contribution": "Durability and physical problem solving.",
+        "opening_encounter_caution": "Brute force against the frozen gate risks cave collapse."
+      }
+    },
+    {
+      "node_id": "party_mage",
+      "label": "Mage role",
+      "node_type": "party_role",
+      "status": "CONFIRMED",
+      "attributes": {
+        "party_slot": 3,
+        "signature_contribution": "Magic, including controlled use of fire.",
+        "opening_encounter": "Can warm the gate lock with carefully controlled fire skill."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "cozmo",
+      "to": "party_thief",
+      "relation": "invites_as_member_of_organization"
+    },
+    {
+      "from": "cozmo",
+      "to": "party_fighter",
+      "relation": "invites_as_member_of_organization"
+    },
+    {
+      "from": "cozmo",
+      "to": "party_mage",
+      "relation": "invites_as_member_of_organization"
+    },
+    {
+      "from": "cozmo",
+      "to": "lab_entrance",
+      "relation": "brings_party_to"
+    },
+    {
+      "from": "lab_entrance",
+      "to": "resurrection_shrine",
+      "relation": "contains_or_hosts"
+    },
+    {
+      "from": "lab_entrance",
+      "to": "frozen_cave_start",
+      "relation": "entry_area_includes"
+    },
+    {
+      "from": "frozen_cave_start",
+      "to": "iron_gate",
+      "relation": "contains_obstacle"
+    },
+    {
+      "from": "iron_gate",
+      "to": "tunnel_beyond_gate",
+      "relation": "blocks_until_opened"
+    },
+    {
+      "from": "frozen_cave_start",
+      "to": "cozmo_study",
+      "relation": "collapse_transports_party_to"
+    },
+    {
+      "from": "resurrection_shrine",
+      "to": "party_thief",
+      "relation": "can_revive_after_death"
+    },
+    {
+      "from": "resurrection_shrine",
+      "to": "party_fighter",
+      "relation": "can_revive_after_death"
+    },
+    {
+      "from": "resurrection_shrine",
+      "to": "party_mage",
+      "relation": "can_revive_after_death"
+    },
+    {
+      "from": "party_thief",
+      "to": "iron_gate",
+      "relation": "can_pick_lock_after_safe_warming"
+    },
+    {
+      "from": "party_mage",
+      "to": "iron_gate",
+      "relation": "can_warm_lock_with_controlled_fire"
+    },
+    {
+      "from": "party_fighter",
+      "to": "iron_gate",
+      "relation": "can_attempt_force_but_risks_collapse"
+    },
+    {
+      "from": "party_thief",
+      "to": "mcguffin",
+      "relation": "party_member_shares_objective"
+    },
+    {
+      "from": "party_fighter",
+      "to": "mcguffin",
+      "relation": "party_member_shares_objective"
+    },
+    {
+      "from": "party_mage",
+      "to": "mcguffin",
+      "relation": "party_member_shares_objective"
+    }
+  ],
+  "unresolved_design": [
+    "Exact identity and location of the McGuffin.",
+    "Rooms and route topology beyond the first iron gate.",
+    "Exact Shrine placement and walking distance relative to the frozen cave; currently described only as near the entrance.",
+    "Exact rules/checks/DCs for lockpicking, controlled warming, and force attempts.",
+    "How much fire/force causes collapse, and what warning signs/thresholds are used.",
+    "Exact procedure for returning from Cozmo's study and resetting the opening cave challenge.",
+    "Exact consequences, if any, for abusing Shrine recovery."
+  ],
+  "revision_history": [
+    {
+      "revision": "0.1",
+      "date": "2026-12-06",
+      "change": "Created initial relational map from Cozmo's scenario outline and agreed Lab design/recovery rules."
+    }
+  ]
+}

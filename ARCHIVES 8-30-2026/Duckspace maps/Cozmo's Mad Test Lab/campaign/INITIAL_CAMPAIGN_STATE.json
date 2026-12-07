@@ -1,0 +1,110 @@
+{
+  "campaign_id": "COZMOS_MAD_TEST_LAB_RUN_001",
+  "map_id": "COZMOS_MAD_TEST_LAB",
+  "campaign_version": "0.1",
+  "created": "2026-12-06",
+  "state": "INITIALIZED_NOT_YET_PLAYED",
+  "session_state": "READY_FOR_FIRST_PLAYER_ACTION",
+  "scenario_position": "Opening encounter: frozen cave before the iron gate.",
+  "current_location": "frozen_cave_start",
+  "party": {
+    "required_size": 3,
+    "members": [
+      {
+        "slot_id": "party_thief",
+        "role": "thief_sneak",
+        "character_name": null,
+        "player_identity": null,
+        "character_build": "TBD",
+        "status": "ALIVE",
+        "location": "frozen_cave_start",
+        "inventory": []
+      },
+      {
+        "slot_id": "party_fighter",
+        "role": "fighter_tank",
+        "character_name": null,
+        "player_identity": null,
+        "character_build": "TBD",
+        "status": "ALIVE",
+        "location": "frozen_cave_start",
+        "inventory": []
+      },
+      {
+        "slot_id": "party_mage",
+        "role": "mage",
+        "character_name": null,
+        "player_identity": null,
+        "character_build": "TBD",
+        "status": "ALIVE",
+        "location": "frozen_cave_start",
+        "inventory": []
+      }
+    ]
+  },
+  "npc_state": {
+    "cozmo": {
+      "location": "cozmo_study",
+      "opening_briefing_completed": true,
+      "departed_from_party": true,
+      "returns_if_opening_cave_collapse_occurs": true
+    }
+  },
+  "world_state": {
+    "entrance": {
+      "accessible": true
+    },
+    "resurrection_shrine": {
+      "node_id": "resurrection_shrine",
+      "available": true,
+      "current_queue_or_pending_revives": []
+    },
+    "frozen_cave": {
+      "node_id": "frozen_cave_start",
+      "stability": "STABLE",
+      "collapse_occurred": false,
+      "retry_count": 0
+    },
+    "iron_gate": {
+      "node_id": "iron_gate",
+      "state": "CLOSED",
+      "lock_temperature": "FROZEN_STUCK",
+      "lock_can_be_picked": false
+    },
+    "tunnel_beyond_gate": {
+      "node_id": "tunnel_beyond_gate",
+      "accessible": false
+    },
+    "cozmo_study": {
+      "node_id": "cozmo_study",
+      "party_present": false
+    },
+    "mcguffin": {
+      "node_id": "mcguffin",
+      "recovered": false,
+      "location": "TBD"
+    }
+  },
+  "campaign_flags": {
+    "large_fire_used_in_frozen_cave": false,
+    "controlled_warming_succeeded": false,
+    "mage_controlled_fire_used": false,
+    "thief_attempted_lockpick": false,
+    "iron_gate_opened": false,
+    "party_has_suffered_death": false,
+    "total_party_wipe_occurred": false,
+    "shrine_recovery_used": false
+  },
+  "event_log": [],
+  "continuity_notes": [
+    "This is a clean initial state; no player action has been adjudicated yet.",
+    "Do not populate character names or builds until the players create/choose them.",
+    "Update this file as the campaign changes, preserving a chronological event log.",
+    "The initial safe route through the frozen-cave encounter must remain possible."
+  ],
+  "unresolved_run_setup": [
+    "Player identities and character names.",
+    "Specific game system/build choices and mechanical DCs.",
+    "Exact reset behavior after the cave-collapse visit to Cozmo's study."
+  ]
+}
