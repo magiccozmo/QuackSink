@@ -1,0 +1,41 @@
+{
+  "rule_id": "FROZEN_CAVE_GATE_LOCAL_RESET",
+  "applies_to": "01_FROZEN_CAVE_GATE",
+  "version": "1.0",
+  "status": "CONFIRMED_BY_COZMO",
+  "authority": "This file resolves the retry/reset question left open in 01_FROZEN_CAVE_GATE.json v0.1. It is authoritative for what happens after the opening cave-collapse outcome.",
+  "trigger": "The party causes the frozen cave to collapse and is transported to Cozmo's study.",
+  "resolution": {
+    "party_location_after_cozmo_response": "frozen_cave_start",
+    "cave_condition": "RESTORED",
+    "encounter_state": "RESET_TO_BEGINNING",
+    "iron_gate": {
+      "state": "CLOSED",
+      "lock_temperature": "FROZEN_STUCK",
+      "lock_can_be_picked": false
+    },
+    "fires": {
+      "state": "NONE_REMAINING",
+      "detail": "All fires the party previously made in the cave are gone."
+    },
+    "retry": "The party starts the frozen-cave encounter over from its beginning and may attempt a different approach."
+  },
+  "scope": {
+    "reset_type": "LOCAL_ENCOUNTER_RESET",
+    "not_a_campaign_restart": true,
+    "not_shrine_resurrection": true,
+    "detail": "This resets the frozen-cave opening encounter only. It is not a character-death event, does not invoke the Shrine, and is not the total-party-wipe choice to restart the entire session. Other campaign/world state is not automatically rewound by this local reset."
+  },
+  "adjudication_invariants": [
+    "The cave is restored before the party makes its next attempt.",
+    "All fires previously made by the party in the cave are gone.",
+    "The party begins the encounter again at its starting point.",
+    "The safe lock-warming and lockpicking solution remains available.",
+    "Do not let the reset retain a large fire that would immediately repeat the collapse without a new player action."
+  ],
+  "provenance": {
+    "decision_maker": "Cozmo",
+    "recorded_date": "2026-12-06",
+    "source": "Cozmo clarification: 'they start over .. cave is restored.. but all fires they made are gone.'"
+  }
+}
