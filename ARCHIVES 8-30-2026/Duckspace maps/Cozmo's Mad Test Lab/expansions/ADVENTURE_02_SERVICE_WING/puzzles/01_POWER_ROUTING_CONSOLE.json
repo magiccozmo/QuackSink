@@ -1,0 +1,97 @@
+{
+  "puzzle_id": "SERVICE_WING_POWER_ROUTING_CONSOLE",
+  "title": "The Three-Control Power Routing Console",
+  "version": "0.1",
+  "status": "AUTHORED",
+  "location": "service_atrium",
+  "purpose": [
+    "Give the party a cooperative, observable mechanism puzzle.",
+    "Reward reading the environment and testing a hypothesis.",
+    "Provide a safe first attempt at operating Lab machinery."
+  ],
+  "visible_components": [
+    {
+      "id": "vent_control",
+      "label": "VENT",
+      "description": "A brass lever with a simple airflow symbol."
+    },
+    {
+      "id": "coolant_control",
+      "label": "COOLANT",
+      "description": "A blue-handled lever with a snowflake symbol."
+    },
+    {
+      "id": "drive_control",
+      "label": "DRIVE",
+      "description": "A red-handled lever with a gear symbol."
+    },
+    {
+      "id": "inscription",
+      "label": "MAINTENANCE INSTRUCTION",
+      "description": "A metal plate directly above the controls."
+    }
+  ],
+  "visible_inscription": "Let the room breathe. Cool the coil. Then wake the drive.",
+  "solution": {
+    "ordered_controls": [
+      "VENT",
+      "COOLANT",
+      "DRIVE"
+    ],
+    "status": "FIXED_AUTHORED_SOLUTION"
+  },
+  "resolution": {
+    "correct_sequence": {
+      "outcome": "The vent shutters open with a low mechanical sigh. The coolant line glows pale blue. When the drive lever is moved last, the service door unlocks and slides aside.",
+      "set": {
+        "console_state": "POWER_ROUTED",
+        "service_gallery_accessible": true
+      }
+    },
+    "incorrect_sequence": {
+      "outcome": "The console gives a short warning tone. Its lights return to neutral and the three levers reset. Nothing is damaged.",
+      "set": {
+        "console_state": "RESET_READY",
+        "service_gallery_accessible": false
+      },
+      "damage": 0,
+      "consumes_items": false,
+      "permanent_consequence": false
+    }
+  },
+  "dm_guidance": {
+    "do_not": [
+      "Do not hide the inscription or make the puzzle depend on an arbitrary inventory item.",
+      "Do not penalize experimentation with damage or resource loss.",
+      "Do not change the required order after the players form a reasonable interpretation.",
+      "Do not turn a wrong sequence into a softlock."
+    ],
+    "progressive_hints_on_request": [
+      "First hint: the inscription describes an order, not merely three unrelated tasks.",
+      "Second hint: the first sentence refers to air movement; the second refers to cooling; the final sentence refers to the mechanism that drives the door."
+    ],
+    "alternate_approaches": [
+      "Players may inspect the panel, trace visible lines, test the levers, or describe a sensible mechanical bypass.",
+      "If a player proposes a credible bypass, adjudicate it fairly. Do not require the intended sequence if the alternate method genuinely solves the mechanism."
+    ],
+    "role_contributions": [
+      "Thief: can inspect seams, catches, and mechanical linkages.",
+      "Fighter: can inspect the physical lever assembly and supports.",
+      "Mage: can inspect the power/coolant lines and safely observe the energy flow."
+    ]
+  },
+  "state_variables": {
+    "console_state": [
+      "UNTOUCHED",
+      "RESET_READY",
+      "POWER_ROUTED"
+    ],
+    "attempt_count": 0,
+    "successful_sequence": []
+  },
+  "provenance": {
+    "authored_by": "Luma",
+    "date": "2026-12-07",
+    "status_note": "New expansion content proposed for playtest; Cozmo may revise or reject it."
+  }
+}
