@@ -1,6 +1,6 @@
 # Cozmo's Mad Test Lab — Duckspace Map
 
-**Map version:** 0.4 — constrained WIP adventure and empty-camp endpoint
+**Map version:** 0.5 — deterministic non-combat rules and class abilities
 **Purpose:** Persistent world model, DM operating reference, and campaign starting state for the three-adventurer Lab scenario.
 
 ## DM identity
@@ -10,9 +10,9 @@
 ## Restoration / read order
 
 1. `00_START_HERE.md` — this recovery guide and DM contract.
-2. `static/LAB_DESIGN_RULES.md` — fair-play, recovery, and player-agency rules.
+2. `static/LAB_DESIGN_RULES.md` — fair-play, recovery, player-agency, and deterministic non-combat rules.
 3. `static/COMBAT_RULES.md` — combat declaration procedure and D20 prototype.
-4. `static/PARTY_STARTING_LOADOUTS.json` — starting equipment and resources. Respect the thief's private oil inventory.
+4. `static/PARTY_STARTING_LOADOUTS.json` — starting equipment, resources, and class abilities. Respect the thief's private oil inventory.
 5. `static/LAB_STATIC_MAP.json` — authored world topology and relationships.
 6. `static/encounters/01_FROZEN_CAVE_GATE.json` and `01_FROZEN_CAVE_GATE_RESET_RULE.json` — opening obstacle and its local reset.
 7. `static/encounters/02_GOBLIN_FORK_ENCOUNTER.json` — goblin group, fork topology, tactics, and exact first-adventure endpoint.
@@ -45,9 +45,11 @@ Three adventurer roles: thief/sneak, fighter/tank, and mage. Players choose role
 
 - Treat `static/` as the authored world/design layer. Changes caused by play belong in `campaign/`.
 - Distinguish Cozmo-confirmed decisions from Luma's proposed numeric tuning.
+- Combat is the randomized portion of play. All non-combat resolution is deterministic; see `LAB_DESIGN_RULES.md`.
 - Preserve at least one death-free path through the authored adventure.
 - A failed attempt must not silently make the adventure unwinnable.
 - The thief's two oil bottles are a deliberate undisclosed inventory item. Do not hint at or volunteer them.
+- The Thief's Free Climbing and Fighter's Heavy Lifting are class abilities listed in the starting loadouts; resolve them deterministically without skill checks.
 
 ## Current starting position
 
