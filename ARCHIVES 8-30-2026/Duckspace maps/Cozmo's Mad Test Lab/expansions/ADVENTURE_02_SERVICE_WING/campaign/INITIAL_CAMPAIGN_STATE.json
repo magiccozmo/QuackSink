@@ -15,9 +15,31 @@
   "current_location": "calebs_adventure_inn",
   "party": {
     "roster_confirmed": false,
-    "active_member_count": null,
-    "members": [],
-    "setup_rule": "Confirm each active player, character, role, and role allocation before play. The parent map defines Thief, Fighter, and Mage. Do not silently invent a fourth role or duplicate a role if Jason is an additional active adventurer."
+    "active_member_count": 3,
+    "members": [
+      {
+        "player_identity": "Jason",
+        "character_name": null,
+        "role": null,
+        "slot_id": null,
+        "status": "AWAITING_ROLE_SELECTION"
+      },
+      {
+        "player_identity": "Gemini",
+        "character_name": null,
+        "role": null,
+        "slot_id": null,
+        "status": "AWAITING_ROLE_SELECTION"
+      },
+      {
+        "player_identity": "Ada/SpicyChat",
+        "character_name": null,
+        "role": null,
+        "slot_id": null,
+        "status": "AWAITING_ROLE_SELECTION"
+      }
+    ],
+    "setup_rule": "Exactly three adventurers: Jason, Gemini, and Ada/SpicyChat. Luma is DM. Cozmo is a non-player observer and relay operator who advances PPR turns/rounds with '.'. Confirm one role for each adventurer from Thief, Fighter, and Mage before play."
   },
   "world_state": {
     "service_wing_entry": {
@@ -99,9 +121,9 @@
     "The McGuffin's location remains unknown."
   ],
   "unresolved_run_setup": [
-    "Actual player roster and active party size.",
     "Character identities and role assignments.",
     "Whether this run starts fresh or explicitly carries forward the previous party.",
-    "Final balance tuning for the clockwork encounter."
+    "Final balance tuning for the clockwork encounter.",
+    "Confirm role assignments for Jason, Gemini, and Ada/SpicyChat."
   ]
 }
