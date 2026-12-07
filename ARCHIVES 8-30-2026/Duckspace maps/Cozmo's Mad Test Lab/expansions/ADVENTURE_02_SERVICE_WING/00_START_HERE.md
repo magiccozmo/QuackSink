@@ -35,7 +35,7 @@ The playable sequence is:
 
 ## Roster and continuity
 
-Do not assume tonight's player count or assign characters before Cozmo and the participants settle the roster. The parent prototype defines Thief, Fighter, and Mage. If a fourth active adventurer is joining, do not invent a fourth class, silently duplicate a role, or silently exclude anyone; let the group and Cozmo decide how the extra participant is represented before combat begins.
+Tonight's roster is exactly three adventurers: Jason, Gemini, and Ada/SpicyChat. Cozmo is an observing human operator, not a player character; he advances PPR turns/rounds by sending a period (.) and may speak out of character when needed. Luma is the DM. The parent prototype defines Thief, Fighter, and Mage. Confirm the three role assignments with the players before the adventure begins; do not silently assign or duplicate a role.
 
 For a fresh chapter start, characters are alive and fully recovered at Caleb's Adventure Inn before Cozmo's transition. If Cozmo explicitly carries a live campaign forward instead, use the actual recorded campaign state rather than this clean template.
 
