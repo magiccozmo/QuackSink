@@ -11677,7 +11677,7 @@ class QSController:
                                 if (role) return role;
                             }}
                             return 'unknown';
-                        }};
+                        }})();
 
                         const rect = el.getBoundingClientRect();
                         return {{
