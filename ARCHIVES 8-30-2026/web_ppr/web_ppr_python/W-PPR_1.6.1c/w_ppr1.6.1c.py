@@ -6535,7 +6535,7 @@ class QSController:
                         }
                     };
                     const norm = (value) =>
-                        String(value || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+                        String(value || '').replace(/\s+/g, ' ').trim().toLowerCase();
 
                     const composers = Array.from(document.querySelectorAll(
                         'textarea, [contenteditable="true"], [role="textbox"]'
@@ -6613,10 +6613,10 @@ class QSController:
                             }
                         } catch (_) {}
 
-                        const label = values.join(' ').replace(/\\s+/g, ' ').trim().slice(0, 700);
+                        const label = values.join(' ').replace(/\s+/g, ' ').trim().slice(0, 700);
                         const lower = norm(label);
                         const voiceOnly =
-                            /read(?:ing)?\\s*aloud|playback|voice|audio|microphone|dictation/.test(lower);
+                            /read(?:ing)?\s*aloud|playback|voice|audio|microphone|dictation/.test(lower);
                         const stopLike = !voiceOnly && (
                             /(^|[^a-z])(stop|cancel|abort|halt)([^a-z]|$)/.test(lower) ||
                             /stop[-_ ]?(generation|generating|response|button)/.test(lower) ||
