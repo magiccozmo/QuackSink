@@ -1,7 +1,7 @@
 {
   "campaign_id": "COZMOS_MAD_TEST_LAB_RUN_001",
   "map_id": "COZMOS_MAD_TEST_LAB",
-  "campaign_version": "0.1",
+  "campaign_version": "0.2",
   "created": "2026-12-06",
   "state": "INITIALIZED_NOT_YET_PLAYED",
   "session_state": "READY_FOR_FIRST_PLAYER_ACTION",
@@ -15,30 +15,73 @@
         "role": "thief_sneak",
         "character_name": null,
         "player_identity": null,
-        "character_build": "TBD",
+        "character_build": "Prototype thief profile; build system TBD",
         "status": "ALIVE",
         "location": "frozen_cave_start",
-        "inventory": []
+        "inventory": [
+          "thieves_tools",
+          "bow",
+          "poisoned_dagger_1",
+          "poisoned_dagger_2",
+          "oil_bottle_1",
+          "oil_bottle_2"
+        ],
+        "hp": {
+          "current": 18,
+          "maximum": 18,
+          "status": "PROPOSED_INITIAL_TUNING"
+        },
+        "private_inventory_instruction": "DM: Do not volunteer, hint at, or suggest the oil bottles. If the thief independently checks/mentions inventory or chooses to disclose them, acknowledge truthfully. Do not disclose to other players on the thief's behalf.",
+        "combat_profile_ref": "static/COMBAT_RULES.md#thief"
       },
       {
         "slot_id": "party_fighter",
         "role": "fighter_tank",
         "character_name": null,
         "player_identity": null,
-        "character_build": "TBD",
+        "character_build": "Prototype fighter profile; build system TBD",
         "status": "ALIVE",
         "location": "frozen_cave_start",
-        "inventory": []
+        "inventory": [
+          "sword",
+          "hammer",
+          "bow"
+        ],
+        "hp": {
+          "current": 28,
+          "maximum": 28,
+          "status": "PROPOSED_INITIAL_TUNING"
+        },
+        "combat_profile_ref": "static/COMBAT_RULES.md#fighter"
       },
       {
         "slot_id": "party_mage",
         "role": "mage",
         "character_name": null,
         "player_identity": null,
-        "character_build": "TBD",
+        "character_build": "Prototype mage profile; build system TBD",
         "status": "ALIVE",
         "location": "frozen_cave_start",
-        "inventory": []
+        "inventory": [
+          "spellbook"
+        ],
+        "hp": {
+          "current": 16,
+          "maximum": 16,
+          "status": "PROPOSED_INITIAL_TUNING"
+        },
+        "spellbook": [
+          "Firebolt",
+          "Magic Missile",
+          "Ice Spike"
+        ],
+        "prepared_spells": [],
+        "prepared_spell_slots": 2,
+        "spell_points": {
+          "current": 3,
+          "maximum": 3
+        },
+        "combat_profile_ref": "static/COMBAT_RULES.md#mage"
       }
     ]
   },
@@ -83,6 +126,46 @@
       "node_id": "mcguffin",
       "recovered": false,
       "location": "TBD"
+    },
+    "three_way_fork": {
+      "node_id": "three_way_fork",
+      "discovered": false,
+      "paths": {
+        "left": "TBD",
+        "center": "TBD",
+        "right": "right_path_from_fork"
+      }
+    },
+    "goblin_encounter_02": {
+      "node_id": "goblin_group_01",
+      "active": false,
+      "defeated": false,
+      "enemies": [
+        {
+          "node_id": "goblin_leader_01",
+          "current_hp": 18,
+          "maximum_hp": 18,
+          "alive": true
+        },
+        {
+          "node_id": "goblin_minion_01",
+          "current_hp": 8,
+          "maximum_hp": 8,
+          "alive": true
+        },
+        {
+          "node_id": "goblin_minion_02",
+          "current_hp": 8,
+          "maximum_hp": 8,
+          "alive": true
+        },
+        {
+          "node_id": "goblin_minion_03",
+          "current_hp": 8,
+          "maximum_hp": 8,
+          "alive": true
+        }
+      ]
     }
   },
   "campaign_flags": {
@@ -93,18 +176,29 @@
     "iron_gate_opened": false,
     "party_has_suffered_death": false,
     "total_party_wipe_occurred": false,
-    "shrine_recovery_used": false
+    "shrine_recovery_used": false,
+    "goblin_fork_discovered": false,
+    "goblin_encounter_started": false,
+    "goblin_group_defeated": false,
+    "thief_oil_bottles_disclosed": false
   },
   "event_log": [],
   "continuity_notes": [
     "This is a clean initial state; no player action has been adjudicated yet.",
     "Do not populate character names or builds until the players create/choose them.",
     "Update this file as the campaign changes, preserving a chronological event log.",
-    "The initial safe route through the frozen-cave encounter must remain possible."
+    "The initial safe route through the frozen-cave encounter must remain possible.",
+    "Prototype numeric character HP/damage values are initial Luma tuning proposals and may be adjusted after playtesting.",
+    "The thief has two oil bottles in inventory. Do not volunteer or hint at them; respect the private inventory instruction.",
+    "Mage starts with 3 spell points and must choose two prepared spells from Firebolt, Magic Missile, and Ice Spike before the first encounter.",
+    "Goblin encounter 02 is not active in a clean campaign. Load its four enemy state records when the party reaches the three-way fork.",
+    "Combat must wait for declarations from all active players or an explicit pass before resolving the round."
   ],
   "unresolved_run_setup": [
     "Player identities and character names.",
-    "Specific game system/build choices and mechanical DCs.",
-    "Exact reset behavior after the cave-collapse visit to Cozmo's study."
+    "Specific game system/build choices; the current rules are a lightweight D20 prototype rather than confirmed Pathfinder 2e.",
+    "The mage's two prepared spells.",
+    "Exact action economy/initiative beyond stated relative bow speed and declaration procedure.",
+    "Quiet-time duration and poison effects."
   ]
 }

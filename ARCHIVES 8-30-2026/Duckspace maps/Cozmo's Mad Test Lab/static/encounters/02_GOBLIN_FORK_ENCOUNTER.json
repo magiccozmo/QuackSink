@@ -1,0 +1,120 @@
+{
+  "encounter_id": "02_GOBLIN_FORK_ENCOUNTER",
+  "title": "The Goblins at the Three-Way Fork",
+  "version": "0.1",
+  "status": "INITIAL_PLAYTEST_ENCOUNTER",
+  "difficulty_intent": "Moderate — challenging but not hard for three beginning adventurers using the prototype party profiles.",
+  "location_node": "three_way_fork",
+  "trigger": "After the party passes through the frozen iron gate and follows the tunnel to the three-way fork.",
+  "initial_scene": {
+    "fork_paths": [
+      "left_path_from_fork",
+      "center_path_from_fork",
+      "right_path_from_fork"
+    ],
+    "goblin_approach": "The goblins emerge from the right-hand path.",
+    "roster": "One large goblin leader and three goblin minions.",
+    "weapons": "All four goblins carry clubs.",
+    "surprise": false,
+    "reinforcements": false,
+    "exact_starting_distance": "TBD; describe them as visibly approaching before they engage."
+  },
+  "goblin_team": {
+    "leader": {
+      "node_id": "goblin_leader_01",
+      "name": "Large Goblin Leader",
+      "count": 1,
+      "hp": 18,
+      "weapon": "club",
+      "hit_chance_percent": 50,
+      "hit_roll": "d20 11-20",
+      "damage": "4-5",
+      "attacks_per_round": 1,
+      "traits": [
+        "larger and tougher than the minions",
+        "directs the minions",
+        "initially stays behind the minion line"
+      ]
+    },
+    "minions": {
+      "node_ids": [
+        "goblin_minion_01",
+        "goblin_minion_02",
+        "goblin_minion_03"
+      ],
+      "name": "Goblin Minion",
+      "count": 3,
+      "hp_each": 8,
+      "weapon": "club",
+      "hit_chance_percent": 40,
+      "hit_roll": "d20 13-20",
+      "damage_each": "2-3",
+      "attacks_per_round_each": 1,
+      "traits": [
+        "ordinary goblin fighters",
+        "no additional special abilities"
+      ]
+    }
+  },
+  "tactical_behaviour": {
+    "leader": "Directs the group from just behind the minions, then closes to attack when a reasonable opportunity presents itself.",
+    "minion_one": "Presses toward the fighter/front line.",
+    "minion_two": "Presses toward the fighter/front line.",
+    "minion_three": "Looks for an opening toward less-protected party members, but does not automatically ignore the fighter or coordinate a perfect focus-fire attack.",
+    "coordination": "Simple, imperfect teamwork. The goblins react to visible events and do not possess hidden tactical knowledge.",
+    "morale": "No formal morale roll in this first version. The DM may portray hesitation or retreat only when the battlefield gives a fair reason; do not invent a guaranteed flee trigger."
+  },
+  "encounter_balance": {
+    "rationale": [
+      "Four opponents create pressure and make the fighter's front-line role useful.",
+      "Three minions have only 8 HP and modest 40% attacks dealing 2-3 damage.",
+      "The leader has 18 HP, a 50% attack chance, and 4-5 damage, making it the main threat without being a boss-level encounter.",
+      "Each goblin gets at most one club attack per round.",
+      "The party has meaningful counterplay through the fighter's heavy melee, the thief's stealth, and mage spell choices.",
+      "The oil-and-Firebolt combination can reward cooperation but is never disclosed or required."
+    ],
+    "no_unlisted_abilities": true,
+    "no_hidden_hp_scaling": true,
+    "no_automatic_party_focus_fire": true
+  },
+  "dm_instructions": {
+    "before_combat": "Describe the fork and the goblins emerging from the right-hand path. They are visible before striking; do not surprise the party.",
+    "declaration_phase": "Wait until the fighter, thief, and mage have each declared an action or explicitly passed before resolving the round.",
+    "questions": "Answer questions about visible cover, range, danger, and the character's likely chance when appropriate. Keep enemy HP and hidden inventory private.",
+    "stacked_actions": "Resolve each player's declared action sequence in order until completed, impossible, interrupted, or beyond the available action/time limit. A hit does not automatically interrupt.",
+    "fairness": "Use the Combat Rules file. Do not increase goblin accuracy, damage, HP, or attack count because the party is doing well. Do not negate clever player plans.",
+    "oil_secret": "Do not volunteer, hint at, or suggest the thief's two oil bottles or the oil/Firebolt combo."
+  },
+  "state_tracking": {
+    "track_per_enemy": [
+      "current_hp",
+      "position",
+      "conditions",
+      "whether_acted_this_round"
+    ],
+    "track_party": [
+      "current_hp",
+      "prepared_spells",
+      "spell_points",
+      "ammunition",
+      "oil_bottles",
+      "dagger_locations",
+      "stealth_and_cover_state"
+    ],
+    "update_campaign_state_after_each_round": true
+  },
+  "exits_and_unknowns": {
+    "left_path_destination": "TBD",
+    "center_path_destination": "TBD",
+    "right_path_destination_after_goblins": "TBD",
+    "loot_or_rewards": "Not designed; do not invent a required item or critical clue as a reward.",
+    "environmental_cover": "Describe only what is actually established in the room map; exact cover features remain TBD."
+  },
+  "revision_history": [
+    {
+      "revision": "0.1",
+      "date": "2026-12-06",
+      "change": "Created first four-goblin fork encounter with moderate initial stats and simple enemy behaviour."
+    }
+  ]
+}

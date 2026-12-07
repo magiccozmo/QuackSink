@@ -39,3 +39,20 @@ The opening frozen-cave collapse is a non-lethal scenario consequence: the party
 ## Core distinction
 
 **Character recovery does not automatically rewind the world.** A total-party revival at the Shrine preserves the current campaign state. Only the explicit restart option resets the whole session.
+
+## Combat and player agency
+
+- Players declare what their characters actually attempt, in natural language. The DM converts those declarations into the rules and describes the result.
+- During combat or another turn-based mode, the DM waits until every active player has declared an action or explicitly passed before resolving the round.
+- Players may ask about their chances and what their characters can perceive before committing. Do not reveal hidden enemy statistics or another character's private inventory.
+- Players may stack actions in an ordered sequence. Resolve them in order until completed, impossible, interrupted, or beyond the applicable action/time limit. Stacking words into one sentence does not grant unlimited free actions.
+- A hit does not automatically interrupt a sequence; the actual mechanical consequence decides whether the character can continue.
+- The DM follows the same rules consistently for player characters and opponents.
+- See `COMBAT_RULES.md` for the current D20 prototype, character profiles, party equipment, spell rules, oil/Firebolt interaction, and goblin encounter tuning.
+
+## Starting party and first goblin encounter
+
+- The thief starts with two poisoned daggers, tools, a bow, and two oil bottles. The DM must not volunteer or hint at the oil bottles. Reveal them only if the thief independently inspects or mentions the inventory, or chooses to disclose them.
+- The mage's spellbook is Firebolt, Magic Missile, and Ice Spike. The mage may prepare two spells and has three spell points before quiet time. Firebolt can ignite oil.
+- After the frozen cave, the tunnel leads to a three-way fork. One large goblin leader and three minions emerge from the right-hand path; all carry clubs.
+- Initial enemy and character HP/damage values are prototype tuning, not immutable canon. Record playtest results before changing them.

@@ -1,7 +1,7 @@
 {
   "encounter_id": "01_FROZEN_CAVE_GATE",
   "title": "The Frozen Cave and Iron Gate",
-  "version": "0.1",
+  "version": "0.2",
   "status": "INITIAL_DESIGN",
   "location_node": "frozen_cave_start",
   "next_obstacle_node": "iron_gate",
@@ -24,12 +24,12 @@
     "steps": [
       "Recognize that the lock is frozen and cannot yet be picked.",
       "Warm the lock carefully without applying enough heat to destabilize the cave.",
-      "This can be done with a small, controlled fire or by the mage using fire skill with sufficient control.",
+      "This can be done with a small, controlled fire or by the mage carefully focusing Firebolt on the lock.",
       "Once the lock is warm enough to function, the thief picks it.",
       "The gate opens and the party can proceed."
     ],
     "outcome": "Gate opened; no collapse; no character needs to die.",
-    "mechanics": "Exact checks, DCs, time, and resource costs are TBD."
+    "mechanics": "Exact checks and thresholds remain TBD. See COMBAT_RULES.md for the current Firebolt and prototype D20 conventions."
   },
   "risky_or_failed_approaches": [
     {
@@ -38,7 +38,7 @@
       "consequence_status": "CONFIRMED",
       "lethal": false,
       "cozmo_reaction": "He shakes his head in disappointment but allows them another chance.",
-      "retry_details": "Exact return/reset procedure is TBD."
+      "retry_details": "Confirmed local reset: party starts over in the restored cave, gate and lock return to their original frozen state, and all fires previously made by the party are gone. See 01_FROZEN_CAVE_GATE_RESET_RULE.json."
     },
     {
       "action": "The fighter tries to brute-force the frozen gate",
@@ -53,7 +53,7 @@
       "Do not make the safe warming method fail merely to force the party toward a death/revival mechanic.",
       "Do not require the mage to be the only possible source of safe heat; a small controlled fire is also a confirmed option.",
       "Do not make the thief's lockpicking attempt possible while the lock remains frozen stuck.",
-      "Do not invent numerical DCs or probabilities before the ruleset and encounter tuning are finalized."
+      "Do not suggest the thief's hidden oil inventory as an alternative heating method or hint at its later combat use."
     ],
     "preserve": [
       "Players may inspect the cave, gate, lock, and surroundings before acting.",
@@ -101,6 +101,17 @@
         "party_location": "cozmo_study"
       },
       "threshold": "TBD"
+    },
+    {
+      "when": "The party is returned from Cozmo's study after cave collapse",
+      "set": {
+        "cave_stability": "STABLE",
+        "gate_state": "CLOSED",
+        "lock_temperature": "FROZEN_STUCK",
+        "fires": "NONE",
+        "party_location": "frozen_cave_start"
+      },
+      "rule_ref": "01_FROZEN_CAVE_GATE_RESET_RULE.json"
     }
   ],
   "invariants": [
@@ -111,8 +122,6 @@
   "open_questions": [
     "What exact observable clues communicate the cave's instability?",
     "What mechanical check or narrative threshold represents a small/controlled fire?",
-    "What check/threshold determines whether brute force causes collapse?",
-    "After Cozmo sends the party for another attempt, does the Lab restore the cave, return the party by another route, or use another mechanism?",
-    "Does any partial progress in this encounter persist after the study reset?"
+    "What check/threshold determines whether brute force causes collapse?"
   ]
 }

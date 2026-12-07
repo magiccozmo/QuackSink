@@ -3,14 +3,18 @@
     "map_id": "COZMOS_MAD_TEST_LAB",
     "title": "Cozmo's Mad Test Lab",
     "map_type": "scenario relational Duckspace map",
-    "version": "0.1",
+    "version": "0.2",
     "created": "2026-12-06",
     "owner": "Cozmo and Luma",
     "state": "INITIAL_SCENARIO_SEED",
     "purpose": "Represent the Lab's stable structure, actors, rules, goals, and relationships separately from each mutable campaign run.",
     "authoritative_companion_files": [
       "LAB_DESIGN_RULES.md",
+      "COMBAT_RULES.md",
+      "PARTY_STARTING_LOADOUTS.json",
       "encounters/01_FROZEN_CAVE_GATE.json",
+      "encounters/01_FROZEN_CAVE_GATE_RESET_RULE.json",
+      "encounters/02_GOBLIN_FORK_ENCOUNTER.json",
       "../campaign/INITIAL_CAMPAIGN_STATE.json"
     ]
   },
@@ -24,7 +28,9 @@
     "rules": [
       "Do not turn a proposed clue or inferred connection into a confirmed world fact without approval.",
       "Do not fill unknown rooms or McGuffin location with invented details.",
-      "Keep world-state changes in the campaign record."
+      "Keep world-state changes in the campaign record.",
+      "Combat uses a lightweight D20 prototype; its current tuning values are documented separately and are not a declaration that Pathfinder 2e has been selected.",
+      "Character inventories and the goblin roster are recorded in separate static data/encounter files; never volunteer another character's private inventory."
     ]
   },
   "scenario": {
@@ -34,7 +40,9 @@
       "Cozmo explains the individual resurrection process and the total-party-wipe choices.",
       "Cozmo warns that abuse of the recovery arrangement may be noticed by the DM.",
       "Cozmo bids farewell and leaves the adventurers to the test.",
-      "The party begins in the frozen cave before the iron gate blocking the tunnel onward."
+      "The party begins in the frozen cave before the iron gate blocking the tunnel onward.",
+      "After opening the frozen gate, the party follows the tunnel to a three-way fork.",
+      "A goblin group emerges from the right-hand path: one large leader and three minions, all armed with clubs."
     ],
     "primary_goal": {
       "node_id": "mcguffin",
@@ -46,7 +54,8 @@
       "thief_sneak",
       "fighter_tank",
       "mage"
-    ]
+    ],
+    "next_encounter": "02_GOBLIN_FORK_ENCOUNTER"
   },
   "design_contract": {
     "survivable_completion_required": true,
@@ -167,8 +176,16 @@
       "status": "CONFIRMED",
       "attributes": {
         "party_slot": 1,
-        "signature_contribution": "Lockpicking and stealth-oriented problem solving.",
-        "opening_encounter": "Picks the iron gate lock after it has been warmed enough to operate."
+        "signature_contribution": "Lockpicking, stealth, opportunistic melee/ranged attacks, and team setups.",
+        "opening_encounter": "Picks the iron gate lock after it has been warmed enough to operate.",
+        "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#thief",
+        "notable_equipment": [
+          "tools",
+          "bow",
+          "two poisoned daggers",
+          "two oil bottles"
+        ],
+        "oil_discovery_rule": "The DM must not volunteer or hint at the oil bottles. They are in the thief's inventory; reveal them only if the thief inspects/mentions the inventory or otherwise chooses to disclose them."
       }
     },
     {
@@ -178,8 +195,14 @@
       "status": "CONFIRMED",
       "attributes": {
         "party_slot": 2,
-        "signature_contribution": "Durability and physical problem solving.",
-        "opening_encounter_caution": "Brute force against the frozen gate risks cave collapse."
+        "signature_contribution": "Durability, heavy melee damage, holding the line, and ranged support.",
+        "opening_encounter_caution": "Brute force against the frozen gate risks cave collapse.",
+        "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#fighter",
+        "weapons": [
+          "sword",
+          "hammer",
+          "bow"
+        ]
       }
     },
     {
@@ -189,8 +212,152 @@
       "status": "CONFIRMED",
       "attributes": {
         "party_slot": 3,
-        "signature_contribution": "Magic, including controlled use of fire.",
-        "opening_encounter": "Can warm the gate lock with carefully controlled fire skill."
+        "signature_contribution": "Limited spellcasting, ranged magic, and controlled fire for environmental interactions and teamwork.",
+        "opening_encounter": "Can warm the gate lock with carefully controlled fire skill.",
+        "combat_profile_ref": "PARTY_STARTING_LOADOUTS.json#mage",
+        "spellbook": [
+          "Firebolt",
+          "Magic Missile",
+          "Ice Spike"
+        ],
+        "preparation": "May prepare two spells at a time; has three spell points before quiet time."
+      }
+    },
+    {
+      "node_id": "three_way_fork",
+      "label": "Three-way tunnel fork",
+      "node_type": "area",
+      "status": "CONFIRMED",
+      "attributes": {
+        "reached_after": "tunnel_beyond_gate",
+        "paths": [
+          "left_path_from_fork",
+          "center_path_from_fork",
+          "right_path_from_fork"
+        ],
+        "encounter": "A goblin group emerges from the right-hand path.",
+        "detailed_geometry_and_other_path_destinations": "TBD"
+      }
+    },
+    {
+      "node_id": "left_path_from_fork",
+      "label": "Left-hand tunnel path",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "destination": "TBD"
+      }
+    },
+    {
+      "node_id": "center_path_from_fork",
+      "label": "Center tunnel path",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "destination": "TBD"
+      }
+    },
+    {
+      "node_id": "right_path_from_fork",
+      "label": "Right-hand tunnel path",
+      "node_type": "passage",
+      "status": "CONFIRMED",
+      "attributes": {
+        "destination": "TBD",
+        "goblin_approach": true
+      }
+    },
+    {
+      "node_id": "goblin_group_01",
+      "label": "Goblin group at the fork",
+      "node_type": "enemy_group",
+      "status": "CONFIRMED",
+      "attributes": {
+        "roster": "One large goblin leader and three minions; all carry clubs.",
+        "encounter_ref": "encounters/02_GOBLIN_FORK_ENCOUNTER.json"
+      }
+    },
+    {
+      "node_id": "goblin_leader_01",
+      "label": "Large goblin leader",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Leader of the first goblin group.",
+        "weapon": "club",
+        "combat_profile": "See encounter 02; initial tuning values."
+      }
+    },
+    {
+      "node_id": "goblin_minion_01",
+      "label": "Goblin minion 1",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Minion",
+        "weapon": "club"
+      }
+    },
+    {
+      "node_id": "goblin_minion_02",
+      "label": "Goblin minion 2",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Minion",
+        "weapon": "club"
+      }
+    },
+    {
+      "node_id": "goblin_minion_03",
+      "label": "Goblin minion 3",
+      "node_type": "enemy",
+      "status": "CONFIRMED",
+      "attributes": {
+        "role": "Minion",
+        "weapon": "club"
+      }
+    },
+    {
+      "node_id": "oil_bottle",
+      "label": "Oil bottle",
+      "node_type": "consumable_item",
+      "status": "CONFIRMED",
+      "attributes": {
+        "starting_quantity": 2,
+        "initial_carrier": "party_thief",
+        "flammable": true,
+        "ignition_source": "Firebolt or another valid ignition source",
+        "disclosure": "Do not volunteer or hint at the thief's oil inventory."
+      }
+    },
+    {
+      "node_id": "firebolt",
+      "label": "Firebolt",
+      "node_type": "spell",
+      "status": "CONFIRMED",
+      "attributes": {
+        "damage_type": "fire",
+        "can_ignite_oil": true,
+        "can_be_applied_as_controlled_heat_to_frozen_lock": true
+      }
+    },
+    {
+      "node_id": "magic_missile",
+      "label": "Magic Missile",
+      "node_type": "spell",
+      "status": "CONFIRMED",
+      "attributes": {
+        "targeting": "ranged, one target"
+      }
+    },
+    {
+      "node_id": "ice_spike",
+      "label": "Ice Spike",
+      "node_type": "spell",
+      "status": "CONFIRMED",
+      "attributes": {
+        "targeting": "ranged, one target"
       }
     }
   ],
@@ -284,6 +451,71 @@
       "from": "party_mage",
       "to": "mcguffin",
       "relation": "party_member_shares_objective"
+    },
+    {
+      "from": "tunnel_beyond_gate",
+      "to": "three_way_fork",
+      "relation": "leads_to"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "left_path_from_fork",
+      "relation": "branches_into"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "center_path_from_fork",
+      "relation": "branches_into"
+    },
+    {
+      "from": "three_way_fork",
+      "to": "right_path_from_fork",
+      "relation": "branches_into"
+    },
+    {
+      "from": "right_path_from_fork",
+      "to": "goblin_group_01",
+      "relation": "goblin_group_emerges_from"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_leader_01",
+      "relation": "contains"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_minion_01",
+      "relation": "contains"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_minion_02",
+      "relation": "contains"
+    },
+    {
+      "from": "goblin_group_01",
+      "to": "goblin_minion_03",
+      "relation": "contains"
+    },
+    {
+      "from": "party_thief",
+      "to": "oil_bottle",
+      "relation": "starts_with_two_in_private_inventory"
+    },
+    {
+      "from": "party_mage",
+      "to": "firebolt",
+      "relation": "knows_spell_in_spellbook"
+    },
+    {
+      "from": "party_mage",
+      "to": "magic_missile",
+      "relation": "knows_spell_in_spellbook"
+    },
+    {
+      "from": "party_mage",
+      "to": "ice_spike",
+      "relation": "knows_spell_in_spellbook"
     }
   ],
   "unresolved_design": [
@@ -292,14 +524,24 @@
     "Exact Shrine placement and walking distance relative to the frozen cave; currently described only as near the entrance.",
     "Exact rules/checks/DCs for lockpicking, controlled warming, and force attempts.",
     "How much fire/force causes collapse, and what warning signs/thresholds are used.",
-    "Exact procedure for returning from Cozmo's study and resetting the opening cave challenge.",
-    "Exact consequences, if any, for abusing Shrine recovery."
+    "Exact consequences, if any, for abusing Shrine recovery.",
+    "Destinations and details of the left and center paths at the three-way fork.",
+    "Exact spatial measurements/cover features at the fork.",
+    "Final character HP and damage tuning after playtest.",
+    "Exact action economy and initiative model beyond the declared-action collection rule and thief/fighter bow speed distinction.",
+    "Exact poison effects for the thief's poisoned daggers.",
+    "Exact quiet-time duration and recovery conditions for the mage's spell points."
   ],
   "revision_history": [
     {
       "revision": "0.1",
       "date": "2026-12-06",
       "change": "Created initial relational map from Cozmo's scenario outline and agreed Lab design/recovery rules."
+    },
+    {
+      "revision": "0.2",
+      "date": "2026-12-06",
+      "change": "Added first playable combat prototype, party loadouts/spellbook, oil-and-Firebolt teamwork, and goblin encounter at the three-way fork."
     }
   ]
 }

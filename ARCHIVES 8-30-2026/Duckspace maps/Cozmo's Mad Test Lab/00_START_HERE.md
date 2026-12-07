@@ -1,39 +1,45 @@
 # Cozmo's Mad Test Lab — Duckspace Map
 
-**Map version:** 0.1 — initial scenario seed
+**Map version:** 0.2 — opening encounter and combat prototype
 **Purpose:** Persistent, machine-readable world model and campaign starting state for the three-adventurer Lab scenario.
 
 ## Restoration / read order
 
-1. `00_START_HERE.md` — this file and the file map.
-2. `static/LAB_DESIGN_RULES.md` — binding design rules, fair-play contract, and death/recovery rules.
-3. `static/LAB_STATIC_MAP.json` — authoritative immutable world topology, entities, and scenario relationships.
-4. `static/encounters/01_FROZEN_CAVE_GATE.json` — opening encounter details and resolution logic.
-5. `campaign/INITIAL_CAMPAIGN_STATE.json` — initial mutable state for a new run.
+1. `00_START_HERE.md` — this recovery guide and file map.
+2. `static/LAB_DESIGN_RULES.md` — binding Lab fair-play, recovery, and player-agency rules.
+3. `static/COMBAT_RULES.md` — combat declaration procedure, D20 prototype, party profiles, spellcasting, and oil teamwork.
+4. `static/PARTY_STARTING_LOADOUTS.json` — DM reference for initial character equipment and resources. Respect the thief's oil secrecy instruction.
+5. `static/LAB_STATIC_MAP.json` — immutable world topology, entities, and relationships.
+6. `static/encounters/01_FROZEN_CAVE_GATE.json` and `01_FROZEN_CAVE_GATE_RESET_RULE.json` — opening gate obstacle and its local reset.
+7. `static/encounters/02_GOBLIN_FORK_ENCOUNTER.json` — the first goblin team, tactics, and initial balance.
+8. `campaign/INITIAL_CAMPAIGN_STATE.json` — initial mutable state for a new run.
 
-Read the files; do not rely on remembered summaries. The static map describes what the Lab is. The campaign state describes what is true in this particular run. Update the campaign state as play changes the world; do not edit static facts merely because a player changes them.
+Read the files; do not rely on remembered summaries. The static map describes what the Lab is. The campaign state describes what is true in this particular run. Update campaign state as play changes the world; do not edit static facts merely because a player changes them.
 
 ## Core scenario
 
 Cozmo invites three adventurers to join his organization. He brings them to the Lab entrance, where the gate and resurrection Shrine are located. He explains the recovery arrangement and warns that abusing it may attract the DM's attention. He then bids farewell. The party begins in a frozen cave before an iron gate that blocks the tunnel onward.
 
-The party's objective is to work together through the Mad Test Lab and recover the McGuffin. Its location and the rooms beyond the opening encounter have not yet been designed; do not invent them as established map facts.
+After the gate, a tunnel leads to a three-way fork. One large goblin leader and three minions emerge from the right-hand path. All four carry clubs.
+
+The party's objective is to work together through the Mad Test Lab and recover the McGuffin. Its location and the rooms beyond the opening encounters have not yet been designed; do not invent them as established map facts.
 
 ## Party model
 
-The scenario has three adventurer roles: thief/sneak, fighter/tank, and mage. Character names, player identities, ancestries, builds, and exact game mechanics remain to be assigned. The role descriptions are functional prompts, not restrictions on creative player solutions.
+The scenario has three adventurer roles: thief/sneak, fighter/tank, and mage. Character names, player identities, ancestries, and exact game-system builds remain to be assigned. Current prototype profiles and loadouts are in the combat/loadout files.
 
 ## Map boundaries and truth discipline
 
-- Treat `static/` as the authored, stable design layer. Changes to the world caused by play belong in `campaign/`.
-- Clearly distinguish confirmed Cozmo decisions from proposed DM presentation details and unresolved mechanics.
-- Do not invent exact checks, DCs, damage, distances, timings, or probabilities. Mark them TBD until deliberately designed.
-- Preserve the design requirement that at least one survivable route to the McGuffin exists without any character needing to die.
+- Treat `static/` as the authored, stable world/design layer. Changes caused by play belong in `campaign/`.
+- Distinguish decisions confirmed by Cozmo from initial numerical tuning proposed by Luma.
+- Do not invent exact details for unknown rooms or the McGuffin location.
+- Preserve at least one survivable route to the goal without any character dying.
 - A failed attempt must not silently make the adventure unwinnable.
+- The thief's two oil bottles are a deliberate undisclosed inventory item. Do not hint at or volunteer them.
 
 ## Current starting position
 
-The initial campaign state places the three adventurers in the frozen cave, immediately before the frozen iron gate. The Shrine is available near the Lab entrance. Cozmo has completed the briefing and departed.
+The initial campaign state places the three adventurers in the frozen cave, immediately before the frozen iron gate. The Shrine is available near the Lab entrance. Cozmo has completed the briefing and departed. The goblin encounter is later in the adventure and is not yet active in a clean campaign.
 
 ## Revision practice
 

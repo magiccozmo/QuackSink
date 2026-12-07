@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "status": "INITIAL_PLAYTEST_LOADOUTS",
+  "note": "Player role inventory is listed here for the DM. The thief's oil bottles are deliberately not to be volunteered or hinted at. Numeric HP/damage values are initial Luma tuning proposals; class hit chances and the inventory/ability concepts come from Cozmo.",
+  "party": [
+    {
+      "slot_id": "party_fighter",
+      "role": "fighter_tank",
+      "hp": {
+        "current": 28,
+        "maximum": 28,
+        "status": "PROPOSED_INITIAL_TUNING"
+      },
+      "hit_chances": {
+        "melee_percent": 70,
+        "ranged_percent": 40
+      },
+      "equipment": [
+        {
+          "item": "sword",
+          "quantity": 1,
+          "damage": "5-6",
+          "category": "melee weapon"
+        },
+        {
+          "item": "hammer",
+          "quantity": 1,
+          "damage": "6-8",
+          "category": "melee weapon"
+        },
+        {
+          "item": "bow",
+          "quantity": 1,
+          "damage": "3-4",
+          "category": "ranged weapon"
+        }
+      ],
+      "traits": [
+        "highest starting HP",
+        "heavy melee damage",
+        "thief resolves bow attack before fighter when both shoot in same round"
+      ]
+    },
+    {
+      "slot_id": "party_thief",
+      "role": "thief_sneak",
+      "hp": {
+        "current": 18,
+        "maximum": 18,
+        "status": "PROPOSED_INITIAL_TUNING"
+      },
+      "hit_chances": {
+        "normal_melee_percent": 50,
+        "normal_ranged_percent": 50,
+        "stealth_attack_percent": 90
+      },
+      "stealth": {
+        "successful_hidden_attack_damage_multiplier": 2,
+        "cover_blow_chance_after_each_hidden_attack": {
+          "ranged_percent": 30,
+          "close_percent": 70
+        },
+        "cover_check_occurs_on_hit_or_miss": true
+      },
+      "equipment": [
+        {
+          "item": "thieves_tools",
+          "quantity": 1,
+          "category": "tool kit"
+        },
+        {
+          "item": "bow",
+          "quantity": 1,
+          "damage": "2-3",
+          "category": "ranged weapon"
+        },
+        {
+          "item": "poisoned dagger",
+          "quantity": 2,
+          "damage": "3-4",
+          "category": "melee or thrown weapon",
+          "thrown_dagger_recovery_required": true,
+          "poison_effect": "TBD"
+        },
+        {
+          "item": "oil bottle",
+          "quantity": 2,
+          "category": "flammable consumable",
+          "ignition_source_required": true,
+          "dm_disclosure": "DO_NOT_VOLUNTEER_OR_HINT"
+        }
+      ],
+      "private_inventory_instruction": "Do not tell the thief about the oil bottles, remind the thief of them, or suggest their use. If the thief independently checks or mentions the inventory, acknowledge the bottles. Do not disclose this private inventory to another player; if another player asks whether someone has oil, invite the players to ask one another."
+    },
+    {
+      "slot_id": "party_mage",
+      "role": "mage",
+      "hp": {
+        "current": 16,
+        "maximum": 16,
+        "status": "PROPOSED_INITIAL_TUNING"
+      },
+      "spell_points": {
+        "current": 3,
+        "maximum": 3,
+        "cost_per_cast": 1,
+        "quiet_time_restores": 3,
+        "quiet_time_duration": "TBD"
+      },
+      "spellbook": [
+        {
+          "spell": "Firebolt",
+          "targeting": "ranged, one target",
+          "hit_percent": 70,
+          "damage": "4-5",
+          "can_ignite_oil": true,
+          "can_carefully_warm_frozen_lock": true
+        },
+        {
+          "spell": "Magic Missile",
+          "targeting": "ranged, one target",
+          "hit_percent": 90,
+          "damage": "3-4"
+        },
+        {
+          "spell": "Ice Spike",
+          "targeting": "ranged, one target",
+          "hit_percent": 70,
+          "damage": "5-6"
+        }
+      ],
+      "preparation": {
+        "slots": 2,
+        "selection": "Player chooses two of the three known spells before first encounter; may change selection during quiet time."
+      }
+    }
+  ],
+  "oil_fire_teamwork": {
+    "sequence": [
+      "Thief throws oil bottle (normal ranged 50%, or stealth 90% if hidden).",
+      "If it lands, mage casts Firebolt at the oil (70% ignition chance).",
+      "On ignition, creatures within 5 feet of splash point take 4 area damage."
+    ],
+    "no_ongoing_damage": true,
+    "bottles_consumed_when_thrown": true,
+    "do_not_suggest_to_players": true
+  }
+}
