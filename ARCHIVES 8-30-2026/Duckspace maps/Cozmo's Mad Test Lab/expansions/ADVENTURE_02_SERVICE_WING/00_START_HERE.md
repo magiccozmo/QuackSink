@@ -12,7 +12,7 @@ Adventure Two begins only after Adventure One has formally ended. Cozmo may then
 
 ## DM restoration/read order
 
-1. Parent map: `../00_START_HERE.md` — original world and DM contract.
+1. Parent map: `../../00_START_HERE.md` — original world and DM contract.
 2. Parent `static/LAB_DESIGN_RULES.md` and `static/COMBAT_RULES.md` — inherited fairness and combat rules.
 3. Parent `static/PARTY_STARTING_LOADOUTS.json` — inherited prototype roles and inventories.
 4. `ADVENTURE_02_STATIC_MAP.json` — this chapter's topology, sequence, and boundaries.
