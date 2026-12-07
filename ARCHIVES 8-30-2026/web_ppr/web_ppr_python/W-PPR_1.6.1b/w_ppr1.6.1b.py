@@ -10831,7 +10831,7 @@ class QSController:
                 if not canonical or canonical == submitted:
                     continue
                 if canonical in transient_texts or re.fullmatch(
-                    r"searching(?: the web)?\\.{0,3}", canonical, re.IGNORECASE
+                    r"searching(?: the web)?\.{0,3}", canonical, re.IGNORECASE
                 ):
                     continue
                 fresh.append(candidate)
@@ -11671,24 +11671,30 @@ class QSController:
             node._grok_capture_keys = [key] if key else []
 
             if not isinstance(result, dict) or not result.get("ok"):
-                if isinstance(result, dict) and result.get("transient"):
+                if (
+                    isinstance(result, dict) and result.get("transient") and
+                    getattr(node, "_grok_last_transient_key", None) != key
+                ):
                     self.ui.log(
                         f"[GROK-CAPTURE] Ignoring transient status "
                         f"(response={key or 'unidentified'}).",
                         is_system=True,
                     )
+                    node._grok_last_transient_key = key
                 return []
 
             text = str(result.get("text") or "").strip()
             if not text:
                 return []
 
-            self.ui.log(
-                f"[GROK-CAPTURE] Latest assistant turn captured by response UUID "
-                f"(response={key}, elements={result.get('elementCount')}, "
-                f"chars={len(text)}).",
-                is_system=True,
-            )
+            if getattr(node, "_grok_last_logged_capture_key", None) != key:
+                self.ui.log(
+                    f"[GROK-CAPTURE] Latest assistant turn captured by response UUID "
+                    f"(response={key}, elements={result.get('elementCount')}, "
+                    f"chars={len(text)}).",
+                    is_system=True,
+                )
+                node._grok_last_logged_capture_key = key
             return [text]
 
         except Exception as exc:
