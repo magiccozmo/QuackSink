@@ -3,7 +3,7 @@
     "map_id": "COZMOS_MAD_TEST_LAB",
     "title": "Cozmo's Mad Test Lab",
     "map_type": "scenario relational Duckspace map",
-    "version": "0.2",
+    "version": "0.3",
     "created": "2026-12-06",
     "owner": "Cozmo and Luma",
     "state": "INITIAL_SCENARIO_SEED",
@@ -55,7 +55,24 @@
       "fighter_tank",
       "mage"
     ],
-    "next_encounter": "02_GOBLIN_FORK_ENCOUNTER"
+    "next_encounter": "02_GOBLIN_FORK_ENCOUNTER",
+    "first_adventure": {
+      "id": "ADVENTURE_01_GOBLIN_FORK",
+      "title": "The Goblin Fork",
+      "status": "WORK_IN_PROGRESS",
+      "scope": [
+        "Cozmo's welcome, organization invitation, and Shrine briefing.",
+        "Frozen cave and iron gate opening puzzle.",
+        "Tunnel leading to a three-way fork.",
+        "Goblin group emerges from the right-hand path.",
+        "Party defeats the goblin leader and three minions."
+      ],
+      "completion_condition": "All four goblins in encounter 02 are defeated or otherwise dealt with so the party has clearly overcome the encounter.",
+      "terminal_message": "TO BE CONTINUED",
+      "player_disclosure": "Before play begins, tell all players that the Lab adventure is a work in progress and that the currently playable first adventure ends at the goblin encounter.",
+      "dm_boundary": "Once the party completes the goblin encounter, announce the TO BE CONTINUED endpoint and stop. Do not invent additional rooms, encounters, or a continuation beyond the authored WIP boundary.",
+      "future_content": "Unwritten; reserved for later design."
+    }
   },
   "design_contract": {
     "survivable_completion_required": true,
@@ -542,6 +559,11 @@
       "revision": "0.2",
       "date": "2026-12-06",
       "change": "Added first playable combat prototype, party loadouts/spellbook, oil-and-Firebolt teamwork, and goblin encounter at the three-way fork."
+    },
+    {
+      "revision": "0.3",
+      "date": "2026-12-06",
+      "change": "Defined the first playable adventure's WIP scope and TO BE CONTINUED endpoint after the goblin fork encounter."
     }
   ]
 }

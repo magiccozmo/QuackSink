@@ -1,6 +1,6 @@
 # Cozmo's Mad Test Lab — Duckspace Map
 
-**Map version:** 0.2 — opening encounter and combat prototype
+**Map version:** 0.3 — first WIP adventure scope and endpoint
 **Purpose:** Persistent, machine-readable world model and campaign starting state for the three-adventurer Lab scenario.
 
 ## Restoration / read order
@@ -22,7 +22,7 @@ Cozmo invites three adventurers to join his organization. He brings them to the 
 
 After the gate, a tunnel leads to a three-way fork. One large goblin leader and three minions emerge from the right-hand path. All four carry clubs.
 
-The party's objective is to work together through the Mad Test Lab and recover the McGuffin. Its location and the rooms beyond the opening encounters have not yet been designed; do not invent them as established map facts.
+The larger campaign objective is to work together through the Mad Test Lab and recover the McGuffin. The first playable adventure is deliberately smaller: Cozmo's briefing, the frozen cave/gate, the tunnel and three-way fork, and the goblin encounter. The first adventure ends when the goblin group is overcome. At that point announce **TO BE CONTINUED** and stop; later Lab areas are unwritten.
 
 ## Party model
 
@@ -39,7 +39,7 @@ The scenario has three adventurer roles: thief/sneak, fighter/tank, and mage. Ch
 
 ## Current starting position
 
-The initial campaign state places the three adventurers in the frozen cave, immediately before the frozen iron gate. The Shrine is available near the Lab entrance. Cozmo has completed the briefing and departed. The goblin encounter is later in the adventure and is not yet active in a clean campaign.
+The initial campaign state places the three adventurers in the frozen cave, immediately before the frozen iron gate. The Shrine is available near the Lab entrance. Cozmo has completed the briefing and departed. The goblin encounter is the first adventure's endpoint. At campaign start, it is not yet active.
 
 ## Revision practice
 
