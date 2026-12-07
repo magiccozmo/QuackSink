@@ -23,6 +23,8 @@ Roll one twenty-sided die (d20). A stated hit percentage is the chance to succee
 
 A roll below the threshold misses/fails. These are baseline chances; a situational modifier may apply only when the circumstances justify it. The DM must apply modifiers consistently and communicate the relevant chance when a player asks before committing.
 
+For a damage range, roll a separate six-sided die (d6) after a successful hit: for a two-value range, 1–3 gives the lower value and 4–6 the higher value; for a three-value range, 1–2 gives the lower value, 3–4 the middle value, and 5–6 the higher value. Fixed damage (such as the oil ignition's 4 area damage) needs no damage roll.
+
 No critical-hit, critical-failure, armor-class, or damage-reduction subsystem has been added yet. Do not silently invent one.
 
 ## 3. Turn-based declaration protocol
