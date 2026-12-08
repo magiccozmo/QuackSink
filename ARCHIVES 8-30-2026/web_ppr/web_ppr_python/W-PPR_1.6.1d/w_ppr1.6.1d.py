@@ -5849,12 +5849,16 @@ class QSController:
 
         The legacy !>> ... <<! form remains the host/Web PPR protocol.
         Browser LLM nodes may additionally use !{{ ... {{! or !{{ ... !}}.
-        The latter is an alias retained because both closing forms have been
-        observed in real interface tests.
+        The !}} closing variant is also accepted; Cozmo reported that form tested.
         """
         raw = str(raw_text or "")
         if not raw.strip():
             return [], "empty submission"
+        if not allow_llm_syntax and "!{{" in raw:
+            return [], (
+                "LLM-safe targeted syntax is reserved for browser LLM nodes; "
+                "host and Web guest submissions must use !>>...<<!"
+            )
 
         packets = []
 
