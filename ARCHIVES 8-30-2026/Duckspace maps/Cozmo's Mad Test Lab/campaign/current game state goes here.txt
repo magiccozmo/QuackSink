@@ -1,0 +1,94 @@
+COZMO'S MAD TEST LAB — ACTIVE CAMPAIGN SAVEPOINT
+Last updated: 2026-12-07 local / 2026-12-08 UTC
+Campaign: COZMOS_MAD_TEST_LAB_RUN_001
+Status: PAUSED — OUT OF COMBAT
+
+AUTHORITY
+- This file records the live run. The files in ../static/ remain the authored world/rules.
+- INITIAL_CAMPAIGN_STATE.json remains the clean-start template; it is not the live state.
+- Luma is DM. Use the map and encounter files as authority.
+- Non-combat actions are deterministic; no skill checks or dice outside combat.
+- Combat uses static/COMBAT_RULES.md and static/encounters/02_GOBLIN_FORK_ENCOUNTER.json.
+
+PARTY
+- Jason — Fighter; human player; PPR node handle Jason.
+- Gemini — Mage; PPR node handle Gemini.
+- Ada / SpicyChat — Thief; PPR node handle SpicyChat.
+- Cozmo — observer, PPR host/session operator.
+- Luma — DM.
+All three adventurers are alive and unharmed.
+
+CURRENT LOCATION / RESUME
+- The party opened the frozen iron gate and entered the tunnel beyond it.
+- Current canonical location: tunnel_beyond_gate.
+- Exact position/distance along the tunnel is not established.
+- The Three-Way Fork has NOT yet been reached or discovered.
+- The goblin encounter has NOT started; no goblins have been seen or fought.
+- The game is paused before the fork.
+- RESUME: Continue through the authored tunnel to the Three-Way Fork. The fork is the next location they encounter. Do not insert any intermediate chamber, side room, doorway, footprints, clue, or other un-authored content.
+
+PLAY HISTORY — GATE
+1. Lock initially frozen stuck and not pickable.
+2. Jason tested the gate with force, including a shoulder-charge. The gate did not open; a visible hairline crack appeared in the stone arch. The cave remained stable; no collapse.
+3. The party chose the safe route. Gemini carefully focused Firebolt on the lock; it thawed and became pickable.
+4. Ada picked the warmed lock successfully. No roll or skill check.
+5. Gemini spent 1 Spell Point on the Firebolt. Current Mage balance: 2/3.
+6. Jason inspected the pivot hinges and carefully pulled the gate outward. It opened fully. Hinges groaned and shed some rust/stone dust as narrated but held.
+7. The arch remained stable; the hairline crack remained visible. No collapse or injury.
+8. Jason lit a torch and led the party into the tunnel. Torch fuel/inventory accounting is not defined in the starting loadout.
+9. Jason requested a pause. No combat or further authored encounter has occurred.
+
+CURRENT RESOURCES
+Values are the initial playtest loadout values, carried forward unchanged except for Gemini's spell-point expenditure.
+Jason — Fighter:
+- HP 28/28 (proposed initial playtest value); no damage.
+- Sword, hammer, bow; no recorded equipment loss or consumable use.
+- Heavy Lifting available.
+Ada — Thief:
+- HP 18/18 (proposed initial playtest value); no damage.
+- Tools, bow, two poisoned daggers as in static/PARTY_STARTING_LOADOUTS.json.
+- Free Climbing available.
+- No recorded equipment loss, dagger use, or inventory disclosure.
+- Preserve the private-inventory instruction in PARTY_STARTING_LOADOUTS.json. Do not volunteer, hint at, or disclose private inventory details to other players.
+Gemini — Mage:
+- HP 16/16 (proposed initial playtest value); no damage.
+- Spell Points 2/3; one Firebolt used for controlled lock warming.
+- Firebolt was available/prepared and was cast successfully.
+- Other prepared spell is not recorded in the available play log; do not guess. Confirm with Gemini before it becomes relevant.
+- No other spell cast.
+
+WORLD STATE
+- Frozen cave: STABLE; no collapse.
+- Iron gate: OPEN; lock thawed and picked.
+- Stone arch: stable, with the hairline crack caused by Jason's earlier forceful test.
+- Tunnel beyond gate: entered; party is proceeding toward the next authored area.
+- Three-Way Fork: not yet reached/discovered.
+- Goblin group: inactive; all four enemies remain unengaged at authored starting state.
+- Goblin camp: undiscovered/inaccessible until the encounter is overcome.
+
+NEXT AUTHORED SCENE — THREE-WAY FORK
+Use static/LAB_STATIC_MAP.json and static/encounters/02_GOBLIN_FORK_ENCOUNTER.json:
+- Left path: physically blocked by a construction barrier, sign UNDER CONSTRUCTION.
+- Center path: physically blocked by a construction barrier, sign UNDER CONSTRUCTION.
+- Right path: only open route.
+- One large goblin leader and three goblin minions emerge from the right-hand path. All carry clubs.
+- Goblins are visible before engaging; this is NOT a surprise attack. No reinforcements or unlisted abilities.
+- Start the combat declaration phase. Wait for Jason, Ada, and Gemini each to declare an action or explicitly pass before resolving the round.
+- Track enemy HP/positions/conditions and party HP, spells, Spell Points, ammunition, and relevant inventory under the combat rules.
+- Keep enemy statistics and private inventory private. Do not suggest the Thief's private inventory or the oil/Firebolt tactic.
+- Do not invent cover, terrain, shortcuts, or map features.
+
+ADVENTURE ONE ENDPOINT
+After the goblins are overcome, the right-hand path leads to the empty goblin camp. It has no authored loot, clues, additional enemies, exits, or other contents. It is the final playable location of Adventure One. After inspection, announce TO BE CONTINUED and stop. For blocked routes or travel beyond the camp, say: "Nope, we haven't built that yet."
+
+NON-CANONICAL NARRATION — RETRACTED
+Luma mistakenly narrated an intermediate chamber with pillars, ice/frost on the floor, a stone doorway, and footprints leading toward the tunnel. These features do not exist in the authored Mad Test Lab map or Adventure One encounter files. Luma explicitly withdrew that narration.
+- Do NOT add that chamber, doorway, footprints, or related clues/creatures/plot to the campaign.
+- Do NOT treat the party as having discovered or entered a separate chamber.
+- Do NOT carry the footprints forward as evidence.
+- Valid progress is through the gate and into tunnel_beyond_gate, with the Three-Way Fork still ahead.
+
+SESSION LOG NOTE
+Cozmo opened a separate PPR log segment to isolate actual playtime with Jason from preceding setup/debugging. PPR remained active. This savepoint records game state, not a PPR disconnect or campaign reset.
+
+END SAVEPOINT
