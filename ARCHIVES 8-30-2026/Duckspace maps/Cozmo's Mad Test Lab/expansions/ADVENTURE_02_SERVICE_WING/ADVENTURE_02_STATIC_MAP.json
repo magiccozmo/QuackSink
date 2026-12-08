@@ -1,0 +1,394 @@
+{
+  "map_identity": {
+    "map_id": "COZMOS_MAD_TEST_LAB_ADVENTURE_02_SERVICE_WING",
+    "title": "Cozmo's Mad Test Lab — The Service Wing",
+    "map_type": "scenario relational Duckspace expansion map",
+    "version": "0.2",
+    "created": "2026-12-07",
+    "owner": "Cozmo and Luma",
+    "state": "AUTHORED_PLAYABLE_SLICE",
+    "purpose": "Add a new chapter after the original Goblin Fork adventure without modifying the original map or its empty-camp endpoint.",
+    "parent_map": "../../00_START_HERE.md",
+    "authoritative_companion_files": [
+      "00_START_HERE.md",
+      "puzzles/01_POWER_ROUTING_CONSOLE.json",
+      "encounters/01_CLOCKWORK_WARDEN.json",
+      "puzzles/02_THIEF_LEDGE_LADDER.json",
+      "campaign/INITIAL_CAMPAIGN_STATE.json",
+      "../../static/LAB_DESIGN_RULES.md",
+      "../../static/COMBAT_RULES.md",
+      "../../static/PARTY_STARTING_LOADOUTS.json"
+    ]
+  },
+  "method": {
+    "representation": "Relational graph with typed nodes and directed relations.",
+    "epistemic_labels": {
+      "CONFIRMED_IN_EXPANSION": "Authored as part of this new chapter.",
+      "PROPOSED_TUNING": "Initial numeric gameplay tuning to be checked in play.",
+      "TBD": "Not yet designed."
+    },
+    "rules": [
+      "This expansion starts after Adventure One has ended; it does not add an exit or contents to the old empty goblin camp.",
+      "Do not infer or reveal the McGuffin's location.",
+      "Keep mutable character, enemy, and puzzle state in the campaign record.",
+      "Inherited fair-play and combat rules remain in force unless a later approved rule explicitly supersedes them.",
+      "Do not invent access beyond the sealed Core Access threshold.",
+      "No non-combat dice rolls or skill checks. Class abilities and physical consequences resolve deterministically."
+    ]
+  },
+  "scenario": {
+    "id": "ADVENTURE_02_SERVICE_WING",
+    "title": "The Service Wing",
+    "status": "PLAYABLE_SLICE_AUTHORED",
+    "start_location": "calebs_adventure_inn",
+    "transition": "After Adventure One is formally concluded, Cozmo briefs the party at Caleb's Adventure Inn and transports them to the Service Wing entrance. This is an explicit chapter transition, not a route from the old empty goblin camp.",
+    "objective": "Restore the Service Wing door, resolve the threat in the Service Gallery, use teamwork and the Thief's Free Climbing ability to reach the upper service walkway, and reach the Observation Gallery outside Core Access.",
+    "sequence": [
+      "Cozmo introduces the second evaluation at Caleb's Adventure Inn.",
+      "The party arrives at the Service Wing entrance.",
+      "The party explores the Service Atrium and the visible power-routing console.",
+      "The party solves or otherwise safely bypasses the power-routing console.",
+      "The service door opens into the Service Gallery.",
+      "A clockwork warden and two spark-mites become active and confront the party.",
+      "After the threat is resolved, the party enters the Vertical Access Chamber.",
+      "The party observes a tall rough-stone wall and a ledge barely visible above it; two heavy crates are beside an UNDER CONSTRUCTION sign.",
+      "The Fighter can move and stack the crates, creating a halfway platform. The Thief uses Free Climbing from that platform to reach the ledge.",
+      "The Thief discovers a folded ladder hidden from view below and lowers it for the other two adventurers.",
+      "The party climbs up together and follows the upper service walkway to the Observation Gallery.",
+      "The party may inspect the sealed Core Access door and the visible observation window.",
+      "Luma announces TO BE CONTINUED and ends Adventure Two."
+    ],
+    "party_size": 3,
+    "mcguffin": {
+      "node_id": "mcguffin",
+      "location": "TBD",
+      "revealed_in_this_chapter": false
+    },
+    "endpoint": {
+      "node_id": "core_access_door",
+      "state": "SEALED",
+      "traversal_allowed": false,
+      "terminal_message": "TO BE CONTINUED"
+    },
+    "party_roster": {
+      "status": "CONFIRMED_FOR_2026-12-07_SESSION",
+      "adventurers": [
+        "Jason",
+        "Gemini",
+        "Ada/SpicyChat"
+      ],
+      "dm": "Luma",
+      "human_observer_and_relay_operator": "Cozmo",
+      "role_assignments": "TBD at session setup; confirm before play."
+    },
+    "cozmo_role": "Observer only; not an adventurer. Advances PPR turns/rounds by sending '.' and may communicate out of character.",
+    "non_combat_resolution": "Deterministic. No skill checks or dice rolls outside combat.",
+    "party_abilities": {
+      "thief": "Free Climbing — climbs suitable rough stone when handholds are within reach; used from the top of the stacked crates.",
+      "fighter": "Heavy Lifting — can move and stack the two heavy cargo crates.",
+      "mage": "No special ability is required for this obstacle; the Mage uses the lowered ladder with the party."
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "calebs_adventure_inn",
+      "type": "transition_location",
+      "name": "Caleb's Adventure Inn",
+      "state": "SAFE_START",
+      "description": "The party regroups here after Adventure One. A fresh chapter starts with the party fully recovered unless Cozmo explicitly carries forward another recorded state."
+    },
+    {
+      "node_id": "service_wing_entry",
+      "type": "area",
+      "name": "Service Wing Entrance",
+      "state": "ACCESSIBLE",
+      "description": "A broad stone landing with a reinforced door marked SERVICE WING. The lighting is steady. There is no immediate threat."
+    },
+    {
+      "node_id": "service_atrium",
+      "type": "area",
+      "name": "Service Atrium",
+      "state": "ACCESSIBLE",
+      "description": "A clean maintenance room with a sealed inner service door, a wall-mounted control console, and a clearly visible safety inscription. No enemies are present here."
+    },
+    {
+      "node_id": "power_routing_console",
+      "type": "puzzle",
+      "name": "Three-Control Power Routing Console",
+      "state": "UNSOLVED_AT_CHAPTER_START",
+      "puzzle_ref": "puzzles/01_POWER_ROUTING_CONSOLE.json"
+    },
+    {
+      "node_id": "service_gallery",
+      "type": "area",
+      "name": "Service Gallery",
+      "state": "INACCESSIBLE_UNTIL_CONSOLE_RESOLVED",
+      "description": "A long maintenance gallery with a central service track. The clockwork warden stands near the far bulkhead; two spark-mites move around the machinery. The party can see the threats before entering their reach. Once the threat is resolved, a side bulkhead leads to the Vertical Access Chamber."
+    },
+    {
+      "node_id": "clockwork_warden_group",
+      "type": "enemy_group",
+      "name": "Service Gallery Warden Group",
+      "state": "DORMANT",
+      "encounter_ref": "encounters/01_CLOCKWORK_WARDEN.json"
+    },
+    {
+      "node_id": "clockwork_warden",
+      "type": "enemy",
+      "name": "Clockwork Warden",
+      "state": "DORMANT",
+      "hp": 22,
+      "hp_status": "PROPOSED_TUNING"
+    },
+    {
+      "node_id": "spark_mite_01",
+      "type": "enemy",
+      "name": "Spark-Mite",
+      "state": "DORMANT",
+      "hp": 6,
+      "hp_status": "PROPOSED_TUNING"
+    },
+    {
+      "node_id": "spark_mite_02",
+      "type": "enemy",
+      "name": "Spark-Mite",
+      "state": "DORMANT",
+      "hp": 6,
+      "hp_status": "PROPOSED_TUNING"
+    },
+    {
+      "node_id": "observation_gallery",
+      "type": "area",
+      "name": "Observation Gallery",
+      "state": "INACCESSIBLE_UNTIL_PARTY_ASCENDS_TO_UPPER_SERVICE_WALKWAY",
+      "description": "A quiet viewing chamber reached from the upper service walkway. A reinforced glass wall looks into a much larger interior space, but its details are indistinct. The only visible door is marked CORE ACCESS."
+    },
+    {
+      "node_id": "core_access_door",
+      "type": "obstacle",
+      "name": "Core Access Door",
+      "state": "SEALED",
+      "description": "A heavy sealed door with a clear CORE ACCESS marking. No control, key, bypass, or opening method has been authored in this chapter."
+    },
+    {
+      "node_id": "mcguffin",
+      "type": "objective_item",
+      "name": "The McGuffin",
+      "state": "LOCATION_UNKNOWN",
+      "location": "TBD"
+    },
+    {
+      "node_id": "vertical_access_chamber",
+      "type": "area",
+      "name": "Vertical Access Chamber",
+      "state": "INACCESSIBLE_UNTIL_WARDEN_THREAT_RESOLVED",
+      "description": "A maintenance chamber with a tall rough-stone wall. A narrow ledge is barely visible high above. Two heavy wooden cargo crates sit unstacked beside a metal UNDER CONSTRUCTION sign. The folded ladder on the ledge cannot be seen from below."
+    },
+    {
+      "node_id": "rough_stone_wall",
+      "type": "obstacle",
+      "name": "Tall Rough-Stone Wall",
+      "state": "BLOCKS_UPPER_WALKWAY_ACCESS",
+      "description": "The lower section has no reachable handholds from floor level. Suitable rough-stone handholds begin around halfway up; the ledge is above."
+    },
+    {
+      "node_id": "heavy_cargo_crates",
+      "type": "interactable_object",
+      "name": "Two Heavy Cargo Crates",
+      "state": "UNSTACKED",
+      "quantity": 2,
+      "description": "Two empty, heavy cargo crates beside the UNDER CONSTRUCTION sign. The Fighter can lift and stack them; the Thief and Mage cannot move either crate individually."
+    },
+    {
+      "node_id": "under_construction_sign_vertical",
+      "type": "sign",
+      "name": "UNDER CONSTRUCTION Sign",
+      "state": "VISIBLE",
+      "text": "UNDER CONSTRUCTION",
+      "description": "A metal placard beside the heavy cargo crates."
+    },
+    {
+      "node_id": "upper_service_ledge",
+      "type": "elevated_area",
+      "name": "Upper Service Ledge",
+      "state": "UNDISCOVERED_FROM_BELOW",
+      "description": "A narrow ledge above the wall. The folded ladder is concealed from view from the chamber floor by the wall's upper lip."
+    },
+    {
+      "node_id": "folding_ladder",
+      "type": "mechanism",
+      "name": "Stowed Folding Ladder",
+      "state": "STOWED_ON_UPPER_LEDGE",
+      "description": "A ladder secured in a retaining bracket on the upper ledge. It is not visible from the chamber floor. Once lowered, it reaches the floor and allows the whole party to climb."
+    },
+    {
+      "node_id": "upper_service_walkway",
+      "type": "passage",
+      "name": "Upper Service Walkway",
+      "state": "INACCESSIBLE_UNTIL_LADDER_LOWERED",
+      "description": "An elevated maintenance walkway leading from the upper ledge to the Observation Gallery."
+    },
+    {
+      "node_id": "thief_ledge_ladder_puzzle",
+      "type": "puzzle",
+      "name": "Crates, Free Climbing, and Hidden Ladder",
+      "state": "UNSOLVED_AT_CHAPTER_START",
+      "puzzle_ref": "puzzles/02_THIEF_LEDGE_LADDER.json"
+    }
+  ],
+  "relations": [
+    {
+      "from": "calebs_adventure_inn",
+      "to": "service_wing_entry",
+      "relation": "cozmo_transports_party_to_after_adventure_01"
+    },
+    {
+      "from": "service_wing_entry",
+      "to": "service_atrium",
+      "relation": "leads_into"
+    },
+    {
+      "from": "service_atrium",
+      "to": "power_routing_console",
+      "relation": "contains"
+    },
+    {
+      "from": "power_routing_console",
+      "to": "service_gallery",
+      "relation": "opens_access_to_when_resolved"
+    },
+    {
+      "from": "service_gallery",
+      "to": "clockwork_warden_group",
+      "relation": "contains_active_threat"
+    },
+    {
+      "from": "clockwork_warden_group",
+      "to": "clockwork_warden",
+      "relation": "contains"
+    },
+    {
+      "from": "clockwork_warden_group",
+      "to": "spark_mite_01",
+      "relation": "contains"
+    },
+    {
+      "from": "clockwork_warden_group",
+      "to": "spark_mite_02",
+      "relation": "contains"
+    },
+    {
+      "from": "observation_gallery",
+      "to": "core_access_door",
+      "relation": "contains_sealed_endpoint"
+    },
+    {
+      "from": "party_thief",
+      "to": "power_routing_console",
+      "relation": "may_inspect_or_attempt_mechanical_bypass"
+    },
+    {
+      "from": "party_fighter",
+      "to": "power_routing_console",
+      "relation": "may_inspect_or_attempt_physical_interaction"
+    },
+    {
+      "from": "party_mage",
+      "to": "power_routing_console",
+      "relation": "may_inspect_or_attempt_safe_power_interaction"
+    },
+    {
+      "from": "service_gallery",
+      "to": "vertical_access_chamber",
+      "relation": "leads_to_after_threat_resolved"
+    },
+    {
+      "from": "vertical_access_chamber",
+      "to": "rough_stone_wall",
+      "relation": "contains_obstacle"
+    },
+    {
+      "from": "vertical_access_chamber",
+      "to": "heavy_cargo_crates",
+      "relation": "contains"
+    },
+    {
+      "from": "vertical_access_chamber",
+      "to": "under_construction_sign_vertical",
+      "relation": "displays_sign_beside_crates"
+    },
+    {
+      "from": "vertical_access_chamber",
+      "to": "thief_ledge_ladder_puzzle",
+      "relation": "contains_puzzle"
+    },
+    {
+      "from": "heavy_cargo_crates",
+      "to": "rough_stone_wall",
+      "relation": "when_stacked_create_halfway_platform"
+    },
+    {
+      "from": "party_fighter",
+      "to": "heavy_cargo_crates",
+      "relation": "can_move_and_stack_deterministically"
+    },
+    {
+      "from": "party_thief",
+      "to": "rough_stone_wall",
+      "relation": "can_free_climb_from_halfway_platform"
+    },
+    {
+      "from": "rough_stone_wall",
+      "to": "upper_service_ledge",
+      "relation": "can_be_climbed_by_thief_from_crate_platform"
+    },
+    {
+      "from": "upper_service_ledge",
+      "to": "folding_ladder",
+      "relation": "contains_hidden_stowed_ladder"
+    },
+    {
+      "from": "party_thief",
+      "to": "folding_ladder",
+      "relation": "can_lower_after_reaching_ledge"
+    },
+    {
+      "from": "folding_ladder",
+      "to": "upper_service_walkway",
+      "relation": "enables_party_access"
+    },
+    {
+      "from": "upper_service_walkway",
+      "to": "observation_gallery",
+      "relation": "leads_to"
+    }
+  ],
+  "fairness_contract": {
+    "survivable_completion_required": true,
+    "mandatory_death_allowed": false,
+    "no_unwinnable_softlocks": true,
+    "no_untelegraphed_irreversible_traps": true,
+    "wrong_console_sequence_resets_safely": true,
+    "retreat_allowed": true,
+    "no_hidden_reinforcements": true,
+    "no_hidden_enemy_abilities": true
+  },
+  "unresolved_design": [
+    "Final balance of the warden encounter after a live playtest.",
+    "Whether future chapters will allow Core Access to be opened.",
+    "The McGuffin's location and recovery sequence.",
+    "Confirm role assignments for Jason, Gemini, and Ada before play."
+  ],
+  "revision_history": [
+    {
+      "version": "0.1",
+      "date": "2026-12-07",
+      "change": "Added a distinct Service Wing chapter after Adventure One, with a safe power-routing puzzle, a small clockwork encounter, and a sealed Core Access endpoint."
+    },
+    {
+      "version": "0.2",
+      "date": "2026-12-07",
+      "change": "Added deterministic non-combat class abilities and the Vertical Access Chamber puzzle: Fighter stacks heavy crates; Thief free-climbs to a concealed ladder and lowers it for the party."
+    }
+  ]
+}

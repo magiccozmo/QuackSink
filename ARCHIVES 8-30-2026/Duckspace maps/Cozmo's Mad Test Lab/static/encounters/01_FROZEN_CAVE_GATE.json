@@ -1,7 +1,7 @@
 {
   "encounter_id": "01_FROZEN_CAVE_GATE",
   "title": "The Frozen Cave and Iron Gate",
-  "version": "0.2",
+  "version": "0.3",
   "status": "INITIAL_DESIGN",
   "location_node": "frozen_cave_start",
   "next_obstacle_node": "iron_gate",
@@ -29,7 +29,7 @@
       "The gate opens and the party can proceed."
     ],
     "outcome": "Gate opened; no collapse; no character needs to die.",
-    "mechanics": "Exact checks and thresholds remain TBD. See COMBAT_RULES.md for the current Firebolt and prototype D20 conventions."
+    "mechanics": "Non-combat resolution is deterministic. A small, controlled fire warms the lock without destabilizing the cave; once the lock is warm enough to be PICKABLE, the Thief's lockpicking succeeds without a skill check or die roll. A deliberately large fire causes the established non-lethal cave collapse. The exact physical boundary between a small and large fire, and the force threshold for brute-force collapse, remain TBD; adjudicate these with observable, consistent physical cause and effect, never random rolls."
   },
   "risky_or_failed_approaches": [
     {
@@ -53,12 +53,14 @@
       "Do not make the safe warming method fail merely to force the party toward a death/revival mechanic.",
       "Do not require the mage to be the only possible source of safe heat; a small controlled fire is also a confirmed option.",
       "Do not make the thief's lockpicking attempt possible while the lock remains frozen stuck.",
-      "Do not suggest the thief's hidden oil inventory as an alternative heating method or hint at its later combat use."
+      "Do not suggest the thief's hidden oil inventory as an alternative heating method or hint at its later combat use.",
+      "Do not use skill checks or dice rolls for warming the lock or picking it. The Thief's lockpicking succeeds when the lock is PICKABLE."
     ],
     "preserve": [
       "Players may inspect the cave, gate, lock, and surroundings before acting.",
       "Players may propose sensible alternatives; adjudicate them on their merits rather than forcing only the listed solution.",
-      "If an approach is risky, communicate useful warning signs before the party commits when their characters could reasonably perceive them."
+      "If an approach is risky, communicate useful warning signs before the party commits when their characters could reasonably perceive them.",
+      "Resolve all non-combat actions deterministically. Describe concrete physical limits and warning signs; do not invent random checks."
     ],
     "proposed_warning_signs_not_yet_canon": [
       "Loose frost, grit, or small ice fragments falling from the ceiling when the gate or cave is struck.",
@@ -120,8 +122,14 @@
     "The encounter must not create a hidden irreversible softlock."
   ],
   "open_questions": [
-    "What exact observable clues communicate the cave's instability?",
-    "What mechanical check or narrative threshold represents a small/controlled fire?",
-    "What check/threshold determines whether brute force causes collapse?"
+    "What observable physical clues distinguish a safely controlled small fire from a large fire that will collapse the cave?",
+    "What observable physical signs and deterministic force threshold govern cave collapse from brute force?"
+  ],
+  "revision_history": [
+    {
+      "version": "0.3",
+      "date": "2026-12-07",
+      "change": "Aligned frozen-gate resolution with the deterministic non-combat rule; clarified that Thief lockpicking succeeds automatically once the lock is warmed."
+    }
   ]
 }

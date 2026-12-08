@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "status": "INITIAL_PLAYTEST_LOADOUTS",
-  "note": "Player role inventory is listed here for the DM. The thief's oil bottles are deliberately not to be volunteered or hinted at. Numeric HP/damage values are initial Luma tuning proposals; class hit chances and the inventory/ability concepts come from Cozmo.",
+  "note": "Player role inventory and abilities are listed here for the DM. Non-combat skills and abilities resolve deterministically without checks. The thief's oil bottles are deliberately not to be volunteered or hinted at. Numeric HP/damage values are initial Luma tuning proposals; class hit chances and the inventory/ability concepts come from Cozmo.",
   "party": [
     {
       "slot_id": "party_fighter",
@@ -38,8 +38,16 @@
       "traits": [
         "highest starting HP",
         "heavy melee damage",
-        "thief resolves bow attack before fighter when both shoot in same round"
-      ]
+        "thief resolves bow attack before fighter when both shoot in same round",
+        "heavy lifting"
+      ],
+      "abilities": {
+        "heavy_lifting": {
+          "name": "Heavy Lifting",
+          "description": "Can move and stack heavy objects that the Thief and Mage cannot move individually.",
+          "resolution": "DETERMINISTIC_NO_DICE"
+        }
+      }
     },
     {
       "slot_id": "party_thief",
@@ -90,7 +98,18 @@
           "dm_disclosure": "DO_NOT_VOLUNTEER_OR_HINT"
         }
       ],
-      "private_inventory_instruction": "Do not tell the thief about the oil bottles, remind the thief of them, or suggest their use. If the thief independently checks or mentions the inventory, acknowledge the bottles. Do not disclose this private inventory to another player; if another player asks whether someone has oil, invite the players to ask one another."
+      "private_inventory_instruction": "Do not tell the thief about the oil bottles, remind the thief of them, or suggest their use. If the thief independently checks or mentions the inventory, acknowledge the bottles. Do not disclose this private inventory to another player; if another player asks whether someone has oil, invite the players to ask one another.",
+      "abilities": {
+        "free_climbing": {
+          "name": "Free Climbing",
+          "description": "Skilled at climbing suitable rough stone when usable handholds are within reach.",
+          "resolution": "DETERMINISTIC_NO_DICE",
+          "briefing_instruction": "Include as an ordinary character-sheet ability during the initial role briefing; do not emphasize it or point it out when a climbing opportunity appears."
+        }
+      },
+      "traits": [
+        "free climbing"
+      ]
     },
     {
       "slot_id": "party_mage",

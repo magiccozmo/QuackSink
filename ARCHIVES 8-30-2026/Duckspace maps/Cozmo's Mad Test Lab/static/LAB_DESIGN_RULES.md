@@ -1,15 +1,33 @@
 # Lab Design Rules and Recovery Contract
 
-**Status:** Initial rules accepted for the scenario design, 2026-12-06.
+**Status:** Updated 2026-12-07 — deterministic non-combat resolution confirmed; class abilities added.
 
 ## Fair-play rules
 
 1. **At least one death-free winning route.** A clever and/or persistent team must be able to reach and recover the McGuffin without any character dying.
 2. **Death is never mandatory.** The Shrine is a recovery system, not a required puzzle mechanic or toll gate.
 3. **No arbitrary missable essentials.** A critical object, clue, or capability must not be hidden in an arbitrary place where players can unknowingly pass a point of no return.
-4. **No silent softlocks.** Losing an item, choosing a route, failing a check, or making a poor decision must not quietly make the objective impossible. If a failure closes one route, another reasonable route must remain or the DM must provide a fair recovery path.
+4. **No silent softlocks.** Losing an item, choosing a route, making an unsuccessful attempt or a poor decision must not quietly make the objective impossible. If a failure closes one route, another reasonable route must remain or the DM must provide a fair recovery path.
 5. **Telegraph serious danger.** Players should have a reasonable opportunity to recognize escalating environmental danger before irreversible consequences occur.
 6. **Reward observation, cooperation, and persistence.** Different party roles should contribute meaningfully, but the DM should remain open to sensible player-devised solutions.
+
+## Deterministic non-combat resolution
+
+**Combat is randomized. Everything outside combat is deterministic.**
+
+- Do not roll dice or call for skill checks during exploration, puzzles, lockpicking, climbing, lifting, perception, or other non-combat activity.
+- When a character has an established skill or ability and uses it in circumstances suited to that ability, it succeeds automatically.
+- When circumstances do not support an attempt, describe the concrete limitation (for example, a handhold is out of reach or an object is too heavy for that character). Do not turn the limitation into a random check.
+- Puzzle outcomes follow their authored clues, controls, and state transitions. Experimentation produces consistent feedback; failed puzzle inputs do not acquire arbitrary penalties.
+- Environmental consequences are deterministic and should be telegraphed when the character could perceive the danger.
+- When an unusual action has no authored rule, adjudicate it using straightforward physical logic. If an unresolved decision would create a consequential or irreversible change to the campaign, pause and consult Cozmo rather than rolling or inventing a random result.
+- Combat remains the exception: use the dice procedures in `COMBAT_RULES.md` for attacks, damage, and explicitly defined combat checks.
+
+## Class abilities used by the Service Wing
+
+- **Thief — Free Climbing:** The Thief can climb suitable rough stone when usable handholds are within reach. The Service Wing wall puzzle defines the required starting position. Once in a suitable position, the climb succeeds without a die roll.
+- **Fighter — Heavy Lifting:** The Fighter can move and stack the heavy cargo crates in the Service Wing. This is an established strength capability, not a check.
+- These abilities are listed on the role loadout/character sheet and should be included in the normal initial role briefing without special emphasis.
 
 ## Individual death and revival
 

@@ -32,7 +32,10 @@
           "status": "PROPOSED_INITIAL_TUNING"
         },
         "private_inventory_instruction": "DM: Do not volunteer, hint at, or suggest the oil bottles. If the thief independently checks/mentions inventory or chooses to disclose them, acknowledge truthfully. Do not disclose to other players on the thief's behalf.",
-        "combat_profile_ref": "static/COMBAT_RULES.md#thief"
+        "combat_profile_ref": "static/COMBAT_RULES.md#thief",
+        "abilities": [
+          "free_climbing"
+        ]
       },
       {
         "slot_id": "party_fighter",
@@ -52,7 +55,10 @@
           "maximum": 28,
           "status": "PROPOSED_INITIAL_TUNING"
         },
-        "combat_profile_ref": "static/COMBAT_RULES.md#fighter"
+        "combat_profile_ref": "static/COMBAT_RULES.md#fighter",
+        "abilities": [
+          "heavy_lifting"
+        ]
       },
       {
         "slot_id": "party_mage",
@@ -224,7 +230,9 @@
     "The right passage is the only open route. The goblins must be overcome before the party follows it to the empty goblin camp.",
     "The empty goblin camp is the first adventure's final playable location; nothing beyond it is authored.",
     "Luma is the DM. If players ask to explore an unbuilt route or beyond the empty camp, say: 'Nope, we haven't built that yet.'",
-    "After inspection of the empty camp, announce TO BE CONTINUED and stop the adventure."
+    "After inspection of the empty camp, announce TO BE CONTINUED and stop the adventure.",
+    "Non-combat actions are deterministic; no skill checks or dice rolls are used outside combat.",
+    "Thief has the Free Climbing class ability; Fighter has the Heavy Lifting class ability. See static/PARTY_STARTING_LOADOUTS.json."
   ],
   "unresolved_run_setup": [
     "Player identities and character names.",
