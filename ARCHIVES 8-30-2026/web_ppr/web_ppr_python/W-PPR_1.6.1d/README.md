@@ -20,7 +20,7 @@ The tested alternate closing form is also accepted:
 
 `!{{target1,target2: message text!}}`
 
-The targeted parser accepts the legacy syntax for all supported senders. The new `!{{` syntax is enabled only for browser LLM nodes; host and WebSocket guest parsing remains on the existing protocol. PPR's handle resolution, multi-recipient support, atomic rejection, and destination FIFO delivery are shared by both forms.
+The targeted parser accepts the legacy syntax for all supported senders. The new `!{{` syntax is enabled only for browser LLM nodes; host and WebSocket guest submissions attempting it receive a validation rejection rather than having the text broadcast. Host and Web guests should continue using the existing protocol. PPR's handle resolution, multi-recipient support, atomic rejection, and destination FIFO delivery are shared by both forms.
 
 The targeted-comms protocol notice now tells LLM nodes to prefer the new curly-brace form. It explicitly tells host and Web PPR users to keep using the existing syntax.
 
