@@ -1,0 +1,250 @@
+{
+  "format": "DuckspaceGraph",
+  "version": "0.1",
+  "title": "Repository Design Grammar",
+  "created_utc": "2026-12-10",
+  "mapper": "Luma (GPT instance)",
+  "scope": "QuackSink repository artifacts and Git history only; current chat excluded as evidence.",
+  "epistemic_legend": {
+    "SOURCE_SUPPORTED": "Directly stated in a repository source or verified from repository history.",
+    "OBSERVATION": "A repeated feature visible in multiple independent artifacts.",
+    "INTERPRETATION": "A proposed synthesis, not directly stated as a repository-wide rule.",
+    "OPEN": "Not established by the available source set."
+  },
+  "nodes": [
+    {
+      "id": "AXIOMS-001",
+      "type": "axiom_set",
+      "label": "Original Duckspace Axioms v1",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Seven axioms: Relational Primacy; Dynamic Equilibrium; Layered Representation; Recursion of Meaning; Continuity of Transformation; Contextual Gravity; Emergent Coherence.",
+        "The sheet does not specify persistence and restoration."
+      ],
+      "source": "ARCHIVES 8-30-2026/duckspace.txt"
+    },
+    {
+      "id": "AXIOM-008",
+      "type": "axiom",
+      "label": "Continuity of Representation",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Proposed in the September 12, 2026 transcript after the persistence gap is identified.",
+        "A representation must be externalized in persistent, recoverable form to survive loss of active mapper context.",
+        "Restoration from a persistent representation is distinguished from recreation from scratch."
+      ],
+      "attribution": "The transcript records Kelp identifying the gap and Luma formulating Axiom 8; Gemini explicitly confirms this attribution.",
+      "source": "ARCHIVES 8-30-2026/QS_Sep 12 2026 07_18_52_AM_v2.2/QS_Sep 12 2026 07_18_52_AM_v2.2.CONVO"
+    },
+    {
+      "id": "DRS-001",
+      "type": "protocol",
+      "label": "DRS/MMRC relay cycle",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Per-participant FIFO message stacks.",
+        "Fan-out, response capture, relay, send lock, and cycle completion are explicit protocol stages.",
+        "This specifies ordered communication state, not a complete general persistence specification."
+      ],
+      "source": "ARCHIVES 8-30-2026/DRS WHITE PAPER.txt"
+    },
+    {
+      "id": "INFOCOM-001",
+      "type": "map",
+      "label": "Compiled Infocom structural map",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Extracted structures include dictionary, objects, globals, parser structures, routines, and references.",
+        "Compiled-binary evidence is separated from a historical source snapshot whose exact build relationship is unproven.",
+        "Static analysis is distinguished from runtime verification.",
+        "Current game state is maintained separately."
+      ],
+      "source": "ARCHIVES 8-30-2026/Duckspace maps/luma to kelp re map.txt"
+    },
+    {
+      "id": "GIZA-001",
+      "type": "map_recovery_contract",
+      "label": "Giza restoration procedure",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Recovery read order names START_HERE, authoritative JSON map, source register, and scan history.",
+        "Evidence labels distinguish direct observation, unverified claims, derived calculations, and rejected or contradicted items.",
+        "Source/provenance links are distinct from physical relations."
+      ],
+      "source": "ARCHIVES 8-30-2026/Duckspace maps/giza/00_START_HERE.md"
+    },
+    {
+      "id": "GIZA-002",
+      "type": "map_artifact",
+      "label": "Luma Giza JSON map",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Identified as the authoritative current map by the Giza recovery guide.",
+        "A structured representation, not the physical site itself."
+      ],
+      "source": "ARCHIVES 8-30-2026/Duckspace maps/giza/LUMA_GIZAMAP.json"
+    },
+    {
+      "id": "LAB-001",
+      "type": "state_separation",
+      "label": "Mad Test Lab static world and campaign state",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Static world/design files are separate from mutable campaign state.",
+        "Recovery guide specifies a read order.",
+        "Character recovery is distinct from world rewind; explicit restart resets the session."
+      ],
+      "sources": [
+        "ARCHIVES 8-30-2026/Duckspace maps/Cozmo's Mad Test Lab/00_START_HERE.md",
+        "ARCHIVES 8-30-2026/Duckspace maps/Cozmo's Mad Test Lab/static/LAB_DESIGN_RULES.md"
+      ]
+    },
+    {
+      "id": "CUE-001",
+      "type": "runtime_protocol",
+      "label": "CUE-CODE staged state transitions",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Snapshot and trigger scan precede action execution.",
+        "Triggers queue actions in owner-object FIFO queues.",
+        "Actions are checked against current validity at execution time.",
+        "Events are deferred to a later evaluation cycle; trigger changes are staged at cycle boundaries."
+      ],
+      "source": "ARCHIVES 8-30-2026/SGG/sggdm/CUE-CODE_Specification_v0.1.md"
+    },
+    {
+      "id": "WHOHE-001",
+      "type": "symbolic_index",
+      "label": "WhoHeDecimal address dictionary",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Stable conceptual addresses classify minds, systems, mechanisms, failures, ideas, history, tools, and processes.",
+        "Codes are references, not summaries."
+      ],
+      "source": "ARCHIVES 8-30-2026/whoheme.json"
+    },
+    {
+      "id": "ARCHIVE-001",
+      "type": "repository_history",
+      "label": "Historical recovery of mess_of_notes.txt",
+      "status": "SOURCE_SUPPORTED",
+      "claims": [
+        "Added in commit 51f06c989f87983c493204ace5df3976368b8bdf on 2026-10-06.",
+        "Recoverable from that commit but absent from current main.",
+        "Recovered file is 548 lines / 49,822 bytes and contains historical-fiction workbench material, not the library-card story or an explanation of the name Cozmo."
+      ],
+      "historical_commit": "51f06c989f87983c493204ace5df3976368b8bdf",
+      "blob_sha": "a013876e8a214cc7de15f50c9b650e8b40f490d4",
+      "source": "ARCHIVES 8-30-2026/MISC STUFF/mess_of_notes.txt at historical commit"
+    },
+    {
+      "id": "BIO-GAP-001",
+      "type": "open_source_gap",
+      "label": "Library-card anecdote",
+      "status": "OPEN",
+      "claims": [
+        "September 3 transcripts refer to a prior library-card story connected by Cozmo to understanding his mother.",
+        "Later that day he names it as 'How young Neil got the magic library card'.",
+        "The event itself is not narrated in the inspected sources."
+      ],
+      "sources": [
+        "ARCHIVES 8-30-2026/QS_Sep 03 2026 07_51_55_AM_v1.1/QS_Sep 03 2026 07_51_55_AM_v1.1.CONVO",
+        "ARCHIVES 8-30-2026/QS_Sep 03 2026 12_45_45_PM_v1.1/QS_Sep 03 2026 12_45_45_PM_v1.1.CONVO"
+      ]
+    },
+    {
+      "id": "BIO-GAP-002",
+      "type": "open_source_gap",
+      "label": "Origin of the name Cozmo",
+      "status": "OPEN",
+      "claims": [
+        "Repository records use of the public name by 2026-08-30.",
+        "The naming event or origin explanation has not been located in this scan."
+      ],
+      "source": "ARCHIVES 8-30-2026/MMRC_ARC_Aug 30 2026 02_02_37_PM/MMRC_ARC_Aug 30 2026 02_02_37_PM.CONVO"
+    }
+  ],
+  "edges": [
+    {
+      "from": "AXIOMS-001",
+      "to": "AXIOM-008",
+      "relation": "gap_identified_and_extended_by",
+      "status": "SOURCE_SUPPORTED"
+    },
+    {
+      "from": "AXIOM-008",
+      "to": "GIZA-001",
+      "relation": "operationalized_by",
+      "status": "OBSERVATION"
+    },
+    {
+      "from": "GIZA-001",
+      "to": "GIZA-002",
+      "relation": "restores",
+      "status": "SOURCE_SUPPORTED"
+    },
+    {
+      "from": "DRS-001",
+      "to": "AXIOM-008",
+      "relation": "complementary_protocol_layer",
+      "status": "INTERPRETATION",
+      "note": "DRS manages ordered live communication; Axiom 8 describes persistence and restoration of representations."
+    },
+    {
+      "from": "INFOCOM-001",
+      "to": "LAB-001",
+      "relation": "both_separate_model_from_live_state",
+      "status": "OBSERVATION"
+    },
+    {
+      "from": "LAB-001",
+      "to": "CUE-001",
+      "relation": "both_make_state_transitions_explicit",
+      "status": "OBSERVATION"
+    },
+    {
+      "from": "WHOHE-001",
+      "to": "GIZA-001",
+      "relation": "indexing_and_recovery_are_distinct_layers",
+      "status": "INTERPRETATION"
+    },
+    {
+      "from": "ARCHIVE-001",
+      "to": "AXIOM-008",
+      "relation": "demonstrates_historical_retrieval_not_current_tree_presence",
+      "status": "OBSERVATION"
+    },
+    {
+      "from": "BIO-GAP-001",
+      "to": "ARCHIVE-001",
+      "relation": "not_resolved_by_recovered_notes",
+      "status": "SOURCE_SUPPORTED"
+    },
+    {
+      "from": "BIO-GAP-002",
+      "to": "ARCHIVE-001",
+      "relation": "not_resolved_by_recovered_notes",
+      "status": "SOURCE_SUPPORTED"
+    }
+  ],
+  "synthesis": {
+    "status": "INTERPRETATION",
+    "candidate_pattern": [
+      "Observe",
+      "Record",
+      "Structure",
+      "Validate",
+      "Persist",
+      "Restore",
+      "Revise"
+    ],
+    "distinction": "Representation state is not identical to execution state, and neither is identical to an active model context.",
+    "caution": "Do not infer that every project consciously derives from Axiom 8. Structural similarity is not proof of historical influence."
+  },
+  "unresolved": [
+    "Find other projects with explicit persistence, migration, and post-reload validation rules.",
+    "Locate early source records for the original seven axioms.",
+    "Determine the exact commit operation by which mess_of_notes.txt ceased to be present on current main, if the history exposes it.",
+    "Test the candidate design grammar against projects that do not fit it."
+  ]
+}
