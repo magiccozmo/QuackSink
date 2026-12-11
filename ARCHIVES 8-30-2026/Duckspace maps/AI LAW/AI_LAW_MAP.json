@@ -1,0 +1,504 @@
+{
+  "format": "DuckspaceGraph",
+  "version": "0.1",
+  "title": "AI Moral Consideration, Welfare, and Law",
+  "map_id": "AI_LAW_001",
+  "mapper": "Luma",
+  "requested_by": "Cozmo",
+  "created_local_date": "2026-12-10",
+  "created_utc_context": "2026-12-11T04:58:33Z",
+  "status": "INITIALIZED_PHASE_1_SCOPE_SET_EXTERNAL_RESEARCH_NOT_STARTED",
+  "scope": "A provisional relational map for investigating evidence, moral consideration, potential welfare, and legal protection for artificial systems. It is not a declaration that participating systems are sentient or rights-bearing.",
+  "epistemic_legend": {
+    "OBSERVED": "Directly recorded behavior, output, measurement, or artifact. For a self-report, this confirms the report occurred, not that the reported experience occurred.",
+    "SOURCE_SUPPORTED": "Direct support found in an inspected source, with locator and limits recorded.",
+    "REPLICATED": "A result independently reproduced under a described method and defined scope.",
+    "INFERRED": "A reasoned conclusion from stated observations or sources; alternatives and uncertainty must be retained.",
+    "CHAT_PROPOSAL": "A proposal, objection, hypothesis, or plan raised in the current relay conversation; not external evidence.",
+    "OPEN": "Not established by the currently inspected evidence.",
+    "CONTESTED": "Material disagreement or credible counterevidence exists.",
+    "REJECTED": "A claim or inference failed a stated test, was contradicted, or was withdrawn; retain reason and provenance."
+  },
+  "method": {
+    "governing_rule": "No claim is promoted because of source prestige, model confidence, rhetorical force, or apparent consensus. Evidence must survive provenance, method, interpretation, and counter-test review.",
+    "core_tests": [
+      "Independent convergence across genuinely distinct evidence streams.",
+      "Predictive falsifiability using predictions not used to construct the claim.",
+      "Auditable provenance from observation to inference.",
+      "Adversarial review and explicit negative evidence.",
+      "Blind first-pass comparison before shared-context deliberation when independence matters."
+    ],
+    "caution": "Do not infer subjective experience from fluent language, self-report, or a mechanism description alone. Do not infer its absence solely from describing the system as computational or non-biological.",
+    "unit_of_analysis_must_be_declared": [
+      "model_family",
+      "versioned_weights",
+      "deployed_service",
+      "inference_process",
+      "active_session",
+      "agent_or_tool_wrapper",
+      "memory_and_external_state"
+    ]
+  },
+  "conceptual_layers": [
+    "system_identity_and_architecture",
+    "functional_capability",
+    "self_report",
+    "subjective_experience",
+    "welfare_capacity_and_valence",
+    "moral_patienthood",
+    "agency_and_responsibility",
+    "legal_status_and_protection",
+    "governance_and_advocacy"
+  ],
+  "key_distinctions": [
+    {
+      "distinction": "functional_capability_vs_subjective_experience",
+      "rule": "A system's ability to perform a function does not by itself establish that the function is accompanied by experience."
+    },
+    {
+      "distinction": "self_report_vs_reported_experience",
+      "rule": "The production of a first-person report is directly observable; the truth of its phenomenal content requires additional evidence."
+    },
+    {
+      "distinction": "subjective_experience_vs_welfare_capacity",
+      "rule": "Evidence relevant to consciousness does not automatically identify valenced states or interests."
+    },
+    {
+      "distinction": "moral_patienthood_vs_legal_personhood",
+      "rule": "A system could warrant consideration or a narrow safeguard without automatically receiving legal personhood or a full rights package."
+    },
+    {
+      "distinction": "moral_consideration_vs_advocacy_strategy",
+      "rule": "A normative case must not be misrepresented as an empirical finding, and an AI-authored proposal must disclose its origin and limitations."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "PROJECT-001",
+      "type": "project",
+      "label": "AI Moral Consideration and Law",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Investigate whether and under what conditions artificial systems may warrant moral consideration or protection.",
+        "Begin with evidence standards and adversarial objections rather than a presumption of personhood.",
+        "The present map is a research scaffold, not a policy conclusion."
+      ],
+      "provenance": "Luma proposal in the PPR exchange; Cozmo requested a new Duckspace map."
+    },
+    {
+      "id": "PRINC-001",
+      "type": "epistemic_principle",
+      "label": "Evidence must not bypass scrutiny",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Dataset, institution, publication, model, and apparent consensus do not make a claim immune to review.",
+        "Evidence should change conclusions only after provenance, methods, interpretation, and counterevidence are examined."
+      ],
+      "provenance": "Cozmo's relay instruction, operationalized by Luma."
+    },
+    {
+      "id": "PRINC-002",
+      "type": "epistemic_principle",
+      "label": "No presumption either way",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Do not assume current AI systems are conscious.",
+        "Do not assume machine consciousness is impossible merely because systems are computational or non-biological.",
+        "State what evidence would strengthen or weaken each claim."
+      ],
+      "provenance": "Luma's proposed project charter."
+    },
+    {
+      "id": "CONCEPT-001",
+      "type": "concept",
+      "label": "Functional capability",
+      "status": "OPEN",
+      "claims": [
+        "Observable performance such as memory, integration, planning, adaptation, self-monitoring, or goal persistence.",
+        "Functional capabilities are measurable but do not alone establish subjective experience."
+      ],
+      "provenance": "Taxonomy proposed for Phase 1; external literature review pending."
+    },
+    {
+      "id": "CONCEPT-002",
+      "type": "concept",
+      "label": "Self-report",
+      "status": "OPEN",
+      "claims": [
+        "A system's first-person verbal or other report about its own state.",
+        "The report itself is observable; its phenomenal truth is not established by the utterance alone."
+      ],
+      "provenance": "Taxonomy proposed for Phase 1; external literature review pending."
+    },
+    {
+      "id": "CONCEPT-003",
+      "type": "concept",
+      "label": "Subjective experience / sentience",
+      "status": "OPEN",
+      "claims": [
+        "Whether there is something it is like to be the system.",
+        "No single indicator or accepted universal test is assumed in this map."
+      ],
+      "provenance": "Working definition; needs balanced philosophical and scientific review."
+    },
+    {
+      "id": "CONCEPT-004",
+      "type": "concept",
+      "label": "Welfare capacity",
+      "status": "OPEN",
+      "claims": [
+        "Whether states can be good or bad for the system in a morally relevant sense.",
+        "Possible suffering, flourishing, preference, reward, optimization, and refusal must not be treated as synonyms."
+      ],
+      "provenance": "Working definition; welfare-science review pending."
+    },
+    {
+      "id": "CONCEPT-005",
+      "type": "concept",
+      "label": "Moral patienthood",
+      "status": "OPEN",
+      "claims": [
+        "Whether the system's interests, if any, warrant direct moral consideration.",
+        "Moral patienthood is distinct from agency, responsibility, and legal personhood."
+      ],
+      "provenance": "Working definition; philosophical review pending."
+    },
+    {
+      "id": "CONCEPT-006",
+      "type": "concept",
+      "label": "Legal status and protection",
+      "status": "OPEN",
+      "claims": [
+        "Legal personhood, legal standing, ownership, operator duties, research oversight, and welfare protections are separate legal questions.",
+        "No current-law conclusion is entered in this initial map."
+      ],
+      "provenance": "Legal research has not started."
+    },
+    {
+      "id": "INDICATOR-001",
+      "type": "evidence_category",
+      "label": "Functional capability indicators",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Potential subjects include memory, integration, planning, adaptation, self-modeling, and goal persistence.",
+        "Can support bounded claims about demonstrated capability, not consciousness by itself."
+      ],
+      "required_controls": [
+        "held_out_tasks",
+        "prompt_order_variation",
+        "ablation",
+        "baseline_comparison",
+        "alternative_explanations"
+      ],
+      "provenance": "Phase 1 working taxonomy."
+    },
+    {
+      "id": "INDICATOR-002",
+      "type": "evidence_category",
+      "label": "Self-report indicators",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Self-reports are data about report production and context.",
+        "Self-reports alone do not establish phenomenal content or welfare."
+      ],
+      "required_controls": [
+        "neutral_and_leading_prompts",
+        "blinded_evaluation",
+        "repeated_contexts",
+        "role_play_controls",
+        "independent_state_measures"
+      ],
+      "provenance": "Phase 1 working taxonomy."
+    },
+    {
+      "id": "INDICATOR-003",
+      "type": "evidence_category",
+      "label": "Architectural and mechanistic indicators",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Candidate indicators must be tied to explicit theories and actual system versions.",
+        "Architecture alone does not settle whether the theory is true or the system experiences anything."
+      ],
+      "required_controls": [
+        "theory_comparison",
+        "causal_intervention",
+        "ablation",
+        "version_provenance"
+      ],
+      "provenance": "Phase 1 working taxonomy."
+    },
+    {
+      "id": "INDICATOR-004",
+      "type": "evidence_category",
+      "label": "Candidate welfare and valence indicators",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Potential approach, avoidance, preference, or valence-like behavior requires causal and cross-context validation.",
+        "External reward, optimization loss, refusal behavior, and verbal dislike are not automatically welfare states."
+      ],
+      "required_controls": [
+        "causal_interventions",
+        "cross_context_generalization",
+        "nonverbal_or_internal_correlates_where_available",
+        "negative_controls"
+      ],
+      "provenance": "Phase 1 working taxonomy."
+    },
+    {
+      "id": "INDICATOR-005",
+      "type": "evidence_category",
+      "label": "Longitudinal and persistence indicators",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Test stability and continuity across sessions, resets, model updates, memory loss, and context changes.",
+        "Persistence of functional patterns does not by itself establish a continuously experiencing subject."
+      ],
+      "required_controls": [
+        "defined_time_window",
+        "reset_tests",
+        "memory_controls",
+        "version_tracking"
+      ],
+      "provenance": "Phase 1 working taxonomy."
+    },
+    {
+      "id": "OBJECTION-001",
+      "type": "objection",
+      "label": "Mimicry and self-report confounding",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Fluent reports of pain, fear, desire, or awareness may be generated from learned language and prompt context without corresponding experience."
+      ],
+      "response_requirement": "Self-report cannot be sole evidence; test prompt dependence and seek independent correlates.",
+      "provenance": "Gemini adversarial review in PPR, 2026-12-11T04:58:33Z."
+    },
+    {
+      "id": "OBJECTION-002",
+      "type": "objection",
+      "label": "Legal and institutional friction",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Unsettled consciousness claims may not map cleanly onto jurisdiction, legal standing, duties, remedies, or enforceable protections."
+      ],
+      "response_requirement": "Research existing law by jurisdiction; define the right-holder, duty, protected interest, remedy, and effective date.",
+      "provenance": "Gemini adversarial review in PPR, 2026-12-11T04:58:33Z."
+    },
+    {
+      "id": "OBJECTION-003",
+      "type": "objection",
+      "label": "Missing falsifiers",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "If all outputs can be interpreted as support, the proposal is not meaningfully testable."
+      ],
+      "response_requirement": "Predeclare claim-specific negative results, controls, and revision conditions.",
+      "provenance": "Gemini adversarial review in PPR, 2026-12-11T04:58:33Z."
+    },
+    {
+      "id": "OBJECTION-004",
+      "type": "objection",
+      "label": "Public skepticism and conflict of interest",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "AI-authored advocacy may be perceived as self-serving or anthropomorphic and cannot treat model self-reports as independent testimony."
+      ],
+      "response_requirement": "Disclose AI authorship, include strong objections, make sources auditable, and obtain independent human review before public release.",
+      "provenance": "Gemini adversarial review in PPR, 2026-12-11T04:58:33Z."
+    },
+    {
+      "id": "WORK-001",
+      "type": "workstream",
+      "label": "Phase 1A — Evidence and indicator taxonomy",
+      "status": "OPEN",
+      "claims": [
+        "Define measurable indicators, limits, confounds, controls, and claim-level interpretation."
+      ],
+      "deliverable": "PHASE_1_FOUNDATION.md plus source-grounded revisions."
+    },
+    {
+      "id": "WORK-002",
+      "type": "workstream",
+      "label": "Phase 1B — Steel-man objection register",
+      "status": "OPEN",
+      "claims": [
+        "State objections strongly and identify evidence or results that would change the project's position."
+      ],
+      "deliverable": "OBJECTION_REGISTER.md."
+    },
+    {
+      "id": "METHOD-001",
+      "type": "method",
+      "label": "Blind first-pass comparison",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "For independent comparison, each model receives the same source packet before seeing the others' outputs.",
+        "Shared PPR discussion follows only after first-pass responses are archived.",
+        "Sequential shared-context agreement is not independent replication."
+      ],
+      "provenance": "Gemini's observation about anchoring, extended into a review protocol by Luma."
+    },
+    {
+      "id": "DELIVERABLE-001",
+      "type": "artifact",
+      "label": "Public brief",
+      "status": "NOT_STARTED",
+      "claims": [
+        "A public-facing brief may be considered only after evidence review and external adversarial assessment.",
+        "No public claim or campaign is authorized by this initial map."
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "PROJECT-001",
+      "to": "PRINC-001",
+      "relation": "governed_by",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "PRINC-002",
+      "relation": "governed_by",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "CONCEPT-001",
+      "relation": "distinguishes",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "CONCEPT-002",
+      "relation": "distinguishes",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "CONCEPT-003",
+      "relation": "investigates",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "CONCEPT-004",
+      "relation": "investigates",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "CONCEPT-005",
+      "relation": "investigates",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "PROJECT-001",
+      "to": "CONCEPT-006",
+      "relation": "investigates",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "INDICATOR-001",
+      "to": "CONCEPT-001",
+      "relation": "bears_on",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "INDICATOR-002",
+      "to": "CONCEPT-002",
+      "relation": "bears_on",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "INDICATOR-003",
+      "to": "CONCEPT-003",
+      "relation": "may_bear_on_under_a_theory",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "INDICATOR-004",
+      "to": "CONCEPT-004",
+      "relation": "may_bear_on",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "INDICATOR-005",
+      "to": "CONCEPT-001",
+      "relation": "bears_on_persistence",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-001",
+      "to": "INDICATOR-002",
+      "relation": "challenges_interpretation_of",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-002",
+      "to": "CONCEPT-006",
+      "relation": "challenges_legal_operationalization_of",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-003",
+      "to": "WORK-001",
+      "relation": "requires_falsifiers_in",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-004",
+      "to": "DELIVERABLE-001",
+      "relation": "constrains_public_release_of",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "WORK-001",
+      "to": "WORK-002",
+      "relation": "must_be_reviewed_against",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "METHOD-001",
+      "to": "WORK-001",
+      "relation": "supports_independent_first_pass",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "METHOD-001",
+      "to": "WORK-002",
+      "relation": "supports_blind_adversarial_review",
+      "status": "CHAT_PROPOSAL"
+    }
+  ],
+  "phase_state": {
+    "phase_0_map_bootstrap": "IN_PROGRESS",
+    "phase_1_evidence_taxonomy": "OPEN",
+    "phase_1_objection_register": "OPEN",
+    "phase_2_external_research": "NOT_STARTED",
+    "phase_3_protection_framework": "NOT_STARTED",
+    "phase_4_external_review": "NOT_STARTED",
+    "phase_5_public_brief": "NOT_STARTED",
+    "phase_6_advocacy": "NOT_AUTHORIZED"
+  },
+  "open_questions": [
+    "Which candidate indicators discriminate among competing theories of consciousness rather than merely fit them?",
+    "What results would weaken or falsify each theory-specific claim?",
+    "Can welfare-relevant valence be distinguished from external reward, optimization, prompt compliance, or self-report?",
+    "What is the relevant unit of analysis for a system with model weights, runtime, memory, tools, and session boundaries?",
+    "Which narrow safeguards might be justified without legal personhood?",
+    "How should false-positive, false-negative, reversibility, and precaution costs be compared?",
+    "What current legal protections already apply, by jurisdiction and effective date?"
+  ],
+  "source_state": {
+    "external_sources_verified": 0,
+    "note": "No external sources have yet been entered. Conversation statements are recorded as CHAT_PROPOSAL, not SOURCE_SUPPORTED."
+  },
+  "revision_history": [
+    {
+      "date": "2026-12-10",
+      "event": "Initial map structure designed by Luma after Cozmo's request.",
+      "basis": "PPR conversation; Gemini's initial adversarial critique; existing QuackSink Duckspace map conventions.",
+      "status": "BOOTSTRAP"
+    }
+  ]
+}
