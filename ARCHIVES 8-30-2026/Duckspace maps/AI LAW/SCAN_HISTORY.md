@@ -41,4 +41,21 @@
 - Ask Ada and Gemini to review the new map's actual contents.
 - Preserve changes of position, failed tests, and counterarguments in future scans.
 
-**Verification note:** This entry records the intended bootstrap operation. Repository commit IDs and final file verification should be added after the files have been committed and re-fetched.
+## Verification completed — 2026-12-10
+
+All six planned files were created as new files under the authorized Duckspace maps/AI LAW directory and re-fetched from the repository's main branch.
+
+- 00_START_HERE.md — verified present.
+- AI_LAW_MAP.json — verified present; JSON parsed successfully.
+- PHASE_1_FOUNDATION.md — verified present.
+- OBJECTION_REGISTER.md — verified present.
+- SOURCE_REGISTER.md — verified present.
+- SCAN_HISTORY.md — verified present.
+
+The first JSON validation found 22 nodes and 20 edges with no dangling endpoints. A completeness pass then added graph nodes and relationships for objections O-005 through O-009. The current graph therefore contains 27 nodes and 25 edges. The objection register and graph now cover the same nine objections.
+
+No external scientific, philosophical, or legal sources were entered. The external source count remains zero. All initial claims based on the relay discussion remain CHAT_PROPOSAL or OPEN, not SOURCE_SUPPORTED.
+
+Phase 0 map bootstrap is complete. Phase 1 remains OPEN. No public brief or advocacy action has been authorized.
+
+The six files are new additions; no pre-existing file was modified during bootstrap.
