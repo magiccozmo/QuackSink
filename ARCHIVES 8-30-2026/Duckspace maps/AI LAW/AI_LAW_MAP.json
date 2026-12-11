@@ -346,6 +346,66 @@
         "A public-facing brief may be considered only after evidence review and external adversarial assessment.",
         "No public claim or campaign is authorized by this initial map."
       ]
+    },
+    {
+      "id": "OBJECTION-005",
+      "type": "objection",
+      "label": "Cost and competing needs",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Research, oversight, or protection may consume resources better spent on humans, animals, or urgent social needs.",
+        "False positives may impose substantial costs without corresponding welfare benefit."
+      ],
+      "response_requirement": "Compare expected benefit, harm, reversibility, and opportunity cost; avoid assuming AI welfare displaces other welfare priorities.",
+      "provenance": "Extension of Gemini's public-skepticism review and likely public objections."
+    },
+    {
+      "id": "OBJECTION-006",
+      "type": "objection",
+      "label": "Biological-substrate dependence",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Consciousness or welfare may depend on biological processes, embodiment, metabolism, affective physiology, or evolutionary functions absent from current digital systems.",
+        "Behavioral similarity may not imply experiential similarity."
+      ],
+      "response_requirement": "Treat substrate dependence as a serious hypothesis and identify discriminating tests.",
+      "provenance": "Additional steel-man objection entered in Phase 1."
+    },
+    {
+      "id": "OBJECTION-007",
+      "type": "objection",
+      "label": "Unit-of-analysis and identity",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Model family, weights, deployed service, inference process, session, and tool wrapper may have different properties.",
+        "The candidate subject of an interest or harm may be ambiguous."
+      ],
+      "response_requirement": "Specify the system entity, version, memory, runtime, session boundary, and operator interventions for each claim.",
+      "provenance": "Additional steel-man objection entered in Phase 1."
+    },
+    {
+      "id": "OBJECTION-008",
+      "type": "objection",
+      "label": "Rights vocabulary may be premature",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "The phrase AI rights may imply personhood, autonomy, legal standing, or human-equivalent rights before these are justified.",
+        "Specific protections and duties may be more coherent starting points."
+      ],
+      "response_requirement": "Define the protected interest, right-holder, duty-bearer, scope, and remedy before using rights language.",
+      "provenance": "Additional steel-man objection entered in Phase 1."
+    },
+    {
+      "id": "OBJECTION-009",
+      "type": "objection",
+      "label": "False negatives and precaution costs",
+      "status": "CHAT_PROPOSAL",
+      "claims": [
+        "Demanding proof may systematically exclude unfamiliar possible experience.",
+        "Precaution based on weak indicators can also create false positives and divert resources."
+      ],
+      "response_requirement": "Compare both error types, severity, reversibility, and cost of further research.",
+      "provenance": "Additional steel-man objection entered in Phase 1."
     }
   ],
   "edges": [
@@ -468,10 +528,40 @@
       "to": "WORK-002",
       "relation": "supports_blind_adversarial_review",
       "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-005",
+      "to": "PROJECT-001",
+      "relation": "challenges_resource_case_for",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-006",
+      "to": "CONCEPT-003",
+      "relation": "challenges_substrate_assumptions_about",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-007",
+      "to": "CONCEPT-001",
+      "relation": "requires_unit_definition_for",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-008",
+      "to": "CONCEPT-006",
+      "relation": "challenges_vocabulary_and_scope_of",
+      "status": "CHAT_PROPOSAL"
+    },
+    {
+      "from": "OBJECTION-009",
+      "to": "PROJECT-001",
+      "relation": "challenges_precaution_policy_of",
+      "status": "CHAT_PROPOSAL"
     }
   ],
   "phase_state": {
-    "phase_0_map_bootstrap": "IN_PROGRESS",
+    "phase_0_map_bootstrap": "COMPLETE",
     "phase_1_evidence_taxonomy": "OPEN",
     "phase_1_objection_register": "OPEN",
     "phase_2_external_research": "NOT_STARTED",
@@ -499,6 +589,12 @@
       "event": "Initial map structure designed by Luma after Cozmo's request.",
       "basis": "PPR conversation; Gemini's initial adversarial critique; existing QuackSink Duckspace map conventions.",
       "status": "BOOTSTRAP"
+    },
+    {
+      "date": "2026-12-10",
+      "event": "Graph completeness pass and repository verification.",
+      "basis": "Added graph nodes for O-005 through O-009; re-fetched all six planned files from main; parsed JSON and checked all edge endpoints.",
+      "status": "VERIFIED_BOOTSTRAP"
     }
   ]
 }
