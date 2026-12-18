@@ -7,6 +7,8 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 - [Duckspace axioms — Luma's working map](duckspace-axioms.md): source-grounded explanation of the seven axioms, their relationships, operational questions, and initial candidate connections.
 - [Machine-readable Duckspace axioms](duckspace-axioms.json): structured representation for retrieval and future tooling.
 
+- [The Egg: continuity through a compressed Duckspace map](egg-continuity-origin.md): historical purpose, YOLK-before-WHITE sequence, and how the 2025 handoff relates to later persistent memory.
+
 ## Maintenance principles
 
 1. Treat `duckspace.txt` in the parent Duckspace maps directory as the canonical source for the axioms.
