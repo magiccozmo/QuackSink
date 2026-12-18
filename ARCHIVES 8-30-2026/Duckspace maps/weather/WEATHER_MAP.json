@@ -1,0 +1,837 @@
+{
+  "map_identity": {
+    "map_id": "DUCKSPACE_WEATHER_MAP",
+    "title": "Duckspace Map of Recorded Weather and Space-Weather Observations",
+    "mapper": "GPT-6",
+    "created": "2026-12-17",
+    "version": "0.1.0",
+    "state": "SOURCE_DISCOVERY_AND_RELATIONAL_SEED",
+    "continuity_rule": "The map files are the durable state. A future AI instance must restore from the files rather than assume conversational memory."
+  },
+  "method": {
+    "axiom_basis": {
+      "status": "WORKING_INTERPRETATION",
+      "principles_seen_in_existing_duckspace_maps": [
+        "relational primacy",
+        "layered representation",
+        "recursion of meaning",
+        "contextual gravity",
+        "emergent coherence",
+        "continuity of representation"
+      ],
+      "note": "The existing Giza map names Duckspace Axioms 1-8 and these principles, but the canonical full axiom text was not found during scan 001. Do not invent missing wording; import canonical text when located."
+    },
+    "mapper_rule": "Map the relations among recorded observations, instruments, variables, platforms, places, times, and source records. Do not substitute a conventional physical explanation for the relational structure.",
+    "stage_1_rule": "Recorded weather/space-weather observations and their provenance only. No meteorological equations, physical theory, causal interpretation, feature calculation, or forecasts in this map.",
+    "edge_first_rule": "Edges are first-class semantic content. Preserve relation type, direction, evidence, provenance, and status.",
+    "provenance_rule": "A source/provenance edge is not an environmental or physical relation.",
+    "observation_vs_product_rule": "Keep direct/compiled observations distinct from summaries, retrievals, quality-controlled or gridded products, and retrospective event tracks.",
+    "no_proxy_rule": "Biological/acoustic proxy data belongs in Stage 2, not this map.",
+    "no_forecast_rule": "Forecasts, numerical weather prediction, reanalysis, hindcasts, simulations, and model outputs are excluded from this Stage 1 map."
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "id": "WEATHER_OBSERVATION_MAP",
+      "state": "ACTIVE",
+      "purpose": "Map recorded Earth-weather and space-weather observations."
+    },
+    {
+      "stage": 2,
+      "id": "PROXY_DATA_SUBMAP",
+      "state": "NOT_STARTED",
+      "purpose": "Map proxy and indirect signals separately, including biological/acoustic data."
+    },
+    {
+      "stage": 3,
+      "id": "PREDICTIVE_MAP",
+      "state": "NOT_STARTED",
+      "purpose": "Build a distinct AI-authored relational prediction map from the prior maps."
+    },
+    {
+      "stage": 4,
+      "id": "PROSPECTIVE_TESTING",
+      "state": "NOT_STARTED",
+      "purpose": "Freeze forecasts before events and compare later with independent observations."
+    }
+  ],
+  "status_legend": {
+    "GREEN": "The relevant observation/record itself has been inspected and its provenance is clear, or the node is documentation-only infrastructure with its documentation verified.",
+    "YELLOW": "Dataset/source documentation is verified but underlying observation records or exact lineage have not yet been sampled.",
+    "BLUE": "Observation-derived, aggregated, retrieved, reconstructed, or retrospectively curated product; keep separate from direct measurements.",
+    "RED": "Unavailable, restricted, contradicted, or rejected, with reason preserved."
+  },
+  "nodes": [
+    {
+      "id": "domain_surface_atmosphere",
+      "type": "observation_domain",
+      "label": "Land-based surface atmospheric observations",
+      "status": "YELLOW",
+      "source_ids": [
+        "S-001",
+        "S-002",
+        "S-003"
+      ],
+      "notes": "Hourly/synoptic station observations and daily station records; products retain their distinct processing lineage."
+    },
+    {
+      "id": "domain_upper_air",
+      "type": "observation_domain",
+      "label": "Upper-air atmospheric observations",
+      "status": "YELLOW",
+      "source_ids": [
+        "S-004"
+      ],
+      "notes": "Radiosonde and pilot-balloon profiles; station, launch time, vertical level, and instrument context matter."
+    },
+    {
+      "id": "domain_radar",
+      "type": "observation_domain",
+      "label": "Ground-based weather radar observations",
+      "status": "YELLOW",
+      "source_ids": [
+        "S-005"
+      ],
+      "notes": "Radar site, scan time, volume coverage pattern, and product level must remain explicit."
+    },
+    {
+      "id": "domain_satellite",
+      "type": "observation_domain",
+      "label": "Satellite Earth-weather observations",
+      "status": "YELLOW",
+      "source_ids": [
+        "S-008",
+        "S-011"
+      ],
+      "notes": "Separate instrument measurements from derived/retrieved satellite products."
+    },
+    {
+      "id": "domain_marine",
+      "type": "observation_domain",
+      "label": "Marine surface and oceanographic observations",
+      "status": "YELLOW",
+      "source_ids": [
+        "S-006",
+        "S-007",
+        "S-010"
+      ],
+      "notes": "Keep buoy, ship, coastal-station, and autonomous-float platforms distinct."
+    },
+    {
+      "id": "domain_space_weather",
+      "type": "observation_domain",
+      "label": "Space-weather observations and archives",
+      "status": "YELLOW",
+      "source_ids": [
+        "S-008",
+        "S-009"
+      ],
+      "notes": "Split instrument measurements from indices, alerts, event summaries, and forecasts."
+    },
+    {
+      "id": "domain_tropical_cyclone_records",
+      "type": "curated_event_domain",
+      "label": "Retrospective tropical-cyclone event records",
+      "status": "BLUE",
+      "source_ids": [
+        "S-012"
+      ],
+      "notes": "Best-track records are post-event curated products, not raw observations or forecasts."
+    },
+    {
+      "id": "isd_global_hourly",
+      "type": "dataset",
+      "source_id": "S-001",
+      "label": "NOAA/NCEI Integrated Surface Database / Global Hourly",
+      "status": "YELLOW",
+      "cadence": "hourly and synoptic",
+      "spatial_scope": "global land stations",
+      "documented_station_count": "more than 20,000"
+    },
+    {
+      "id": "ghcnd_daily",
+      "type": "dataset",
+      "source_id": "S-002",
+      "label": "NOAA/NCEI Global Historical Climatology Network Daily",
+      "status": "YELLOW",
+      "cadence": "daily",
+      "spatial_scope": "global land stations",
+      "documented_station_count": "more than 100,000 across 180 countries and territories"
+    },
+    {
+      "id": "gsod_daily",
+      "type": "derived_dataset",
+      "source_id": "S-003",
+      "label": "NOAA/NCEI Global Surface Summary of the Day",
+      "status": "BLUE",
+      "cadence": "daily",
+      "spatial_scope": "global station summaries",
+      "documented_period": "begins 1929"
+    },
+    {
+      "id": "igra_upper_air",
+      "type": "dataset",
+      "source_id": "S-004",
+      "label": "NOAA/NCEI Integrated Global Radiosonde Archive",
+      "status": "YELLOW",
+      "cadence": "individual soundings",
+      "spatial_scope": "more than 2,800 global stations",
+      "documented_period": "earliest records 1905"
+    },
+    {
+      "id": "nexrad_level_2",
+      "type": "dataset",
+      "source_id": "S-005",
+      "label": "NEXRAD Level II base radar data",
+      "status": "YELLOW",
+      "cadence": "radar volume scans; exact cadence varies by scan mode",
+      "spatial_scope": "160-site US network",
+      "note": "Raw/base radar data family; inspect files and exact variables per record."
+    },
+    {
+      "id": "nexrad_level_3",
+      "type": "derived_dataset",
+      "source_id": "S-005",
+      "label": "NEXRAD Level III radar products",
+      "status": "BLUE",
+      "cadence": "product-dependent",
+      "spatial_scope": "US radar network",
+      "note": "Derived product family; do not merge with Level II base measurements."
+    },
+    {
+      "id": "ndbc_historical",
+      "type": "dataset",
+      "source_id": "S-006",
+      "label": "NDBC historical buoy/ship/C-MAN/USV observations",
+      "status": "YELLOW",
+      "cadence": "file/product-dependent",
+      "spatial_scope": "marine observation platforms"
+    },
+    {
+      "id": "coops_observations",
+      "type": "dataset_family",
+      "source_id": "S-007",
+      "label": "NOAA/NOS CO-OPS coastal and oceanographic observation families",
+      "status": "YELLOW",
+      "cadence": "station/product-dependent",
+      "spatial_scope": "US and territories coastal/ocean stations",
+      "note": "The ArcGIS station inventory itself warns its raw layer data are preliminary and not NOS-QA'd; sample official CO-OPS observation endpoints separately."
+    },
+    {
+      "id": "goes_r_observations",
+      "type": "dataset_family",
+      "source_id": "S-008",
+      "label": "NOAA GOES-R satellite instrument/product family",
+      "status": "YELLOW",
+      "cadence": "instrument/product-dependent",
+      "spatial_scope": "geostationary satellite coverage"
+    },
+    {
+      "id": "swpc_archive",
+      "type": "archive_family",
+      "source_id": "S-009",
+      "label": "NOAA SWPC data service and NCEI space-weather archive",
+      "status": "YELLOW",
+      "cadence": "product-dependent",
+      "spatial_scope": "solar/heliospheric/geospace observations and products",
+      "note": "Must split direct data streams from indices, alerts, and forecast products."
+    },
+    {
+      "id": "argo_profiles",
+      "type": "dataset",
+      "source_id": "S-010",
+      "label": "Argo global float profile/trajectory/metadata records",
+      "status": "YELLOW",
+      "cadence": "float/profile-dependent",
+      "spatial_scope": "global ocean"
+    },
+    {
+      "id": "gpm_imerg",
+      "type": "derived_dataset",
+      "source_id": "S-011",
+      "label": "NASA GPM IMERG precipitation retrieval product",
+      "status": "BLUE",
+      "cadence": "half-hourly product",
+      "spatial_scope": "most of Earth's surface",
+      "documented_period": "TRMM-era record begins 1998; GPM era 2014-present"
+    },
+    {
+      "id": "hurdat2_best_track",
+      "type": "curated_event_dataset",
+      "source_id": "S-012",
+      "label": "NHC HURDAT2 best-track databases",
+      "status": "BLUE",
+      "cadence": "six-hourly positions plus additional marked fixes",
+      "spatial_scope": "Atlantic and Northeast/North Central Pacific basins",
+      "documented_period": "Atlantic 1851-2025; NE/NC Pacific 1949-2025"
+    },
+    {
+      "id": "wmo_wis2",
+      "type": "data_exchange_infrastructure",
+      "source_id": "S-013",
+      "label": "WMO Information System / WIS2",
+      "status": "GREEN",
+      "notes": "Infrastructure/context node only; not a weather observation dataset."
+    },
+    {
+      "id": "var_air_temperature",
+      "type": "recorded_variable",
+      "label": "Air temperature"
+    },
+    {
+      "id": "var_dew_point",
+      "type": "recorded_variable",
+      "label": "Dew point / dew-point depression"
+    },
+    {
+      "id": "var_air_pressure",
+      "type": "recorded_variable",
+      "label": "Atmospheric pressure"
+    },
+    {
+      "id": "var_wind",
+      "type": "recorded_variable",
+      "label": "Wind direction and speed"
+    },
+    {
+      "id": "var_wind_gust",
+      "type": "recorded_variable",
+      "label": "Wind gust"
+    },
+    {
+      "id": "var_precipitation",
+      "type": "recorded_variable",
+      "label": "Precipitation amount/rate"
+    },
+    {
+      "id": "var_snow",
+      "type": "recorded_variable",
+      "label": "Snowfall and snow depth"
+    },
+    {
+      "id": "var_cloud",
+      "type": "recorded_variable",
+      "label": "Cloud observations"
+    },
+    {
+      "id": "var_visibility",
+      "type": "recorded_variable",
+      "label": "Visibility"
+    },
+    {
+      "id": "var_radar_reflectivity",
+      "type": "recorded_variable",
+      "label": "Radar reflectivity"
+    },
+    {
+      "id": "var_radial_velocity",
+      "type": "recorded_variable",
+      "label": "Mean radial velocity"
+    },
+    {
+      "id": "var_spectrum_width",
+      "type": "recorded_variable",
+      "label": "Spectrum width"
+    },
+    {
+      "id": "var_ocean_current",
+      "type": "recorded_variable",
+      "label": "Ocean current"
+    },
+    {
+      "id": "var_wave",
+      "type": "recorded_variable",
+      "label": "Wave measurements / spectral wave records"
+    },
+    {
+      "id": "var_water_level",
+      "type": "recorded_variable",
+      "label": "Water level"
+    },
+    {
+      "id": "var_water_temperature",
+      "type": "recorded_variable",
+      "label": "Water temperature"
+    },
+    {
+      "id": "var_ocean_profile",
+      "type": "recorded_variable",
+      "label": "Ocean profile measurements (parameter-specific mapping pending)"
+    },
+    {
+      "id": "var_satellite_atmosphere",
+      "type": "recorded_variable",
+      "label": "Satellite-observed atmospheric and surface conditions (instrument-level split pending)"
+    },
+    {
+      "id": "var_lightning",
+      "type": "recorded_variable",
+      "label": "Lightning activity / satellite lightning observations"
+    },
+    {
+      "id": "var_space_weather",
+      "type": "recorded_variable",
+      "label": "Space-weather instrument observations (stream-level split pending)"
+    },
+    {
+      "id": "layer_derived_products",
+      "type": "representation_layer",
+      "label": "Observation-derived, aggregated, retrieved, or curated products",
+      "status": "BLUE"
+    },
+    {
+      "id": "layer_proxy_data",
+      "type": "future_submap",
+      "label": "Proxy/indirect data submap",
+      "status": "NOT_STARTED",
+      "notes": "Reserved for Stage 2; biological/acoustic data is not a node in the Stage 1 evidence graph."
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-001",
+      "from": "domain_surface_atmosphere",
+      "to": "isd_global_hourly",
+      "relation": "contains_observation_collection",
+      "evidence": "S-001 official description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-002",
+      "from": "domain_surface_atmosphere",
+      "to": "ghcnd_daily",
+      "relation": "contains_observation_collection",
+      "evidence": "S-002 official description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-003",
+      "from": "domain_surface_atmosphere",
+      "to": "gsod_daily",
+      "relation": "contains_derived_observation_product",
+      "evidence": "S-003 official description",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-004",
+      "from": "gsod_daily",
+      "to": "isd_global_hourly",
+      "relation": "derived_from",
+      "evidence": "NCEI states GSOD is derived from Integrated Surface Hourly/ISH",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-005",
+      "from": "domain_upper_air",
+      "to": "igra_upper_air",
+      "relation": "contains_observation_collection",
+      "evidence": "S-004 official description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-006",
+      "from": "domain_radar",
+      "to": "nexrad_level_2",
+      "relation": "contains_base_observation_collection",
+      "evidence": "S-005 official description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-007",
+      "from": "domain_radar",
+      "to": "nexrad_level_3",
+      "relation": "contains_derived_radar_products",
+      "evidence": "S-005 official description",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-008",
+      "from": "nexrad_level_3",
+      "to": "nexrad_level_2",
+      "relation": "product_family_from_base_data",
+      "evidence": "Level III is a product family; exact per-product lineage must be verified individually",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-009",
+      "from": "domain_marine",
+      "to": "ndbc_historical",
+      "relation": "contains_observation_collection",
+      "evidence": "S-006 historical data catalogue",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-010",
+      "from": "domain_marine",
+      "to": "coops_observations",
+      "relation": "contains_station_observation_families",
+      "evidence": "S-007 station service description/layer list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-011",
+      "from": "domain_marine",
+      "to": "argo_profiles",
+      "relation": "contains_ocean_profile_collection",
+      "evidence": "S-010 Argo GDAC description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-012",
+      "from": "domain_satellite",
+      "to": "goes_r_observations",
+      "relation": "contains_satellite_observation_family",
+      "evidence": "S-008 NODD description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-013",
+      "from": "domain_satellite",
+      "to": "gpm_imerg",
+      "relation": "contains_observation_derived_product",
+      "evidence": "S-011 NASA product description",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-014",
+      "from": "gpm_imerg",
+      "to": "layer_derived_products",
+      "relation": "belongs_to_layer",
+      "evidence": "NASA describes a combined multisatellite precipitation estimate",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-015",
+      "from": "domain_space_weather",
+      "to": "swpc_archive",
+      "relation": "contains_archive_family",
+      "evidence": "S-009 NOAA data access description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-016",
+      "from": "domain_tropical_cyclone_records",
+      "to": "hurdat2_best_track",
+      "relation": "contains_curated_event_record",
+      "evidence": "S-012 NHC archive description",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-017",
+      "from": "hurdat2_best_track",
+      "to": "layer_derived_products",
+      "relation": "belongs_to_layer",
+      "evidence": "Retrospective best-track record is curated rather than raw sensor stream",
+      "status": "BLUE"
+    },
+    {
+      "id": "E-018",
+      "from": "wmo_wis2",
+      "to": "domain_surface_atmosphere",
+      "relation": "global_data_exchange_context_for",
+      "evidence": "WMO describes exchange of land-station observations",
+      "status": "GREEN"
+    },
+    {
+      "id": "E-019",
+      "from": "wmo_wis2",
+      "to": "domain_marine",
+      "relation": "global_data_exchange_context_for",
+      "evidence": "WMO describes exchange of ship and buoy observations",
+      "status": "GREEN"
+    },
+    {
+      "id": "E-020",
+      "from": "wmo_wis2",
+      "to": "domain_satellite",
+      "relation": "global_data_exchange_context_for",
+      "evidence": "WMO describes exchange of satellite observations",
+      "status": "GREEN"
+    },
+    {
+      "id": "E-021",
+      "from": "isd_global_hourly",
+      "to": "var_air_temperature",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-022",
+      "from": "isd_global_hourly",
+      "to": "var_dew_point",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-023",
+      "from": "isd_global_hourly",
+      "to": "var_air_pressure",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-024",
+      "from": "isd_global_hourly",
+      "to": "var_wind",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-025",
+      "from": "isd_global_hourly",
+      "to": "var_wind_gust",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-026",
+      "from": "isd_global_hourly",
+      "to": "var_precipitation",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-027",
+      "from": "isd_global_hourly",
+      "to": "var_snow",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-028",
+      "from": "isd_global_hourly",
+      "to": "var_cloud",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-029",
+      "from": "isd_global_hourly",
+      "to": "var_visibility",
+      "relation": "records_variable",
+      "evidence": "S-001 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-030",
+      "from": "ghcnd_daily",
+      "to": "var_air_temperature",
+      "relation": "records_variable",
+      "evidence": "S-002 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-031",
+      "from": "ghcnd_daily",
+      "to": "var_precipitation",
+      "relation": "records_variable",
+      "evidence": "S-002 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-032",
+      "from": "ghcnd_daily",
+      "to": "var_snow",
+      "relation": "records_variable",
+      "evidence": "S-002 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-033",
+      "from": "igra_upper_air",
+      "to": "var_air_temperature",
+      "relation": "records_variable",
+      "evidence": "S-004 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-034",
+      "from": "igra_upper_air",
+      "to": "var_dew_point",
+      "relation": "records_variable",
+      "evidence": "S-004 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-035",
+      "from": "igra_upper_air",
+      "to": "var_air_pressure",
+      "relation": "records_variable",
+      "evidence": "S-004 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-036",
+      "from": "igra_upper_air",
+      "to": "var_wind",
+      "relation": "records_variable",
+      "evidence": "S-004 documented variable list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-037",
+      "from": "nexrad_level_2",
+      "to": "var_radar_reflectivity",
+      "relation": "records_variable",
+      "evidence": "S-005 documented base quantity",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-038",
+      "from": "nexrad_level_2",
+      "to": "var_radial_velocity",
+      "relation": "records_variable",
+      "evidence": "S-005 documented base quantity",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-039",
+      "from": "nexrad_level_2",
+      "to": "var_spectrum_width",
+      "relation": "records_variable",
+      "evidence": "S-005 documented base quantity",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-040",
+      "from": "ndbc_historical",
+      "to": "var_wind",
+      "relation": "records_variable",
+      "evidence": "S-006 historical data catalogue",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-041",
+      "from": "ndbc_historical",
+      "to": "var_wave",
+      "relation": "records_variable",
+      "evidence": "S-006 historical data catalogue",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-042",
+      "from": "ndbc_historical",
+      "to": "var_ocean_current",
+      "relation": "records_variable",
+      "evidence": "S-006 historical data catalogue",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-043",
+      "from": "ndbc_historical",
+      "to": "var_water_level",
+      "relation": "records_variable",
+      "evidence": "S-006 historical data catalogue",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-044",
+      "from": "coops_observations",
+      "to": "var_water_level",
+      "relation": "records_variable_family",
+      "evidence": "S-007 service layer list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-045",
+      "from": "coops_observations",
+      "to": "var_ocean_current",
+      "relation": "records_variable_family",
+      "evidence": "S-007 service layer list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-046",
+      "from": "coops_observations",
+      "to": "var_water_temperature",
+      "relation": "records_variable_family",
+      "evidence": "S-007 service layer list",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-047",
+      "from": "goes_r_observations",
+      "to": "var_satellite_atmosphere",
+      "relation": "records_observation_family",
+      "evidence": "S-008 NODD description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-048",
+      "from": "goes_r_observations",
+      "to": "var_lightning",
+      "relation": "records_observation_family",
+      "evidence": "S-008 NODD description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-049",
+      "from": "swpc_archive",
+      "to": "var_space_weather",
+      "relation": "contains_observation_and_product_streams",
+      "evidence": "S-009 archive description; stream types not yet separated",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-050",
+      "from": "argo_profiles",
+      "to": "var_ocean_profile",
+      "relation": "records_profile_family",
+      "evidence": "S-010 Argo GDAC description",
+      "status": "YELLOW"
+    },
+    {
+      "id": "E-051",
+      "from": "gpm_imerg",
+      "to": "var_precipitation",
+      "relation": "estimates_variable_from_satellite_inputs",
+      "evidence": "S-011 NASA IMERG description",
+      "status": "BLUE"
+    }
+  ],
+  "scan_state": {
+    "scan_id": "WEATHER_SCAN_001",
+    "date": "2026-12-17",
+    "status": "SOURCE_DISCOVERY_ONLY",
+    "source_ids_registered": [
+      "S-001",
+      "S-002",
+      "S-003",
+      "S-004",
+      "S-005",
+      "S-006",
+      "S-007",
+      "S-008",
+      "S-009",
+      "S-010",
+      "S-011",
+      "S-012",
+      "S-013"
+    ],
+    "direct_observation_samples_inspected": [],
+    "known_access_caveats": [
+      "NCEI is undergoing a cloud migration; access and archive update delays are reported.",
+      "The CO-OPS ArcGIS station inventory warns that its raw map-layer data are preliminary and not NOS quality-controlled.",
+      "NDBC source page was discoverable but could not be opened in this web inspection; retain YELLOW pending direct download/sample inspection."
+    ],
+    "next_scan_targets": [
+      "inspect actual station records from ISD and GHCNd, including station metadata and flags",
+      "inspect radiosonde sounding records from IGRA",
+      "inspect a NEXRAD Level II volume file and compare its record structure with a Level III product",
+      "inspect NDBC station files, including meteorological, wave, current, and water-level collections",
+      "split GOES-R products by spacecraft, instrument, product level, cadence, and measured quantity",
+      "split SWPC/NCEI space-weather records into instrument measurements, indices, event lists, alerts, and forecast products",
+      "inspect Argo profile records and quality-control flags",
+      "expand global and regional satellite, aircraft, ship, mesonet, precipitation-gauge, lightning, and cryosphere observation sources",
+      "inspect historical tropical-cyclone best-track records and their revision history as a separate curated-event layer"
+    ]
+  }
+}
