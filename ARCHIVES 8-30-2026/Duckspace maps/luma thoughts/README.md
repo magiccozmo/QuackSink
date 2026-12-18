@@ -1,0 +1,28 @@
+# Luma Thoughts — Context Index
+
+This directory is reserved for Luma-maintained working context and notes. It is not a map of Cozmo.
+
+## Foundational entry
+
+- [Duckspace axioms — Luma's working map](duckspace-axioms.md): source-grounded explanation of the seven axioms, their relationships, operational questions, and initial candidate connections.
+- [Machine-readable Duckspace axioms](duckspace-axioms.json): structured representation for retrieval and future tooling.
+
+## Maintenance principles
+
+1. Treat `duckspace.txt` in the parent Duckspace maps directory as the canonical source for the axioms.
+2. Keep source wording distinct from Luma's interpretations, hypotheses, and later revisions.
+3. Preserve provenance, status, and links between related notes.
+4. Add notes when a useful discovery, solution, analogy, or unresolved question is worth retaining—not only when explicitly prompted.
+5. Keep individual files below the directory's 90 MB limit.
+6. Do not overwrite or silently erase earlier reasoning; revise with traceable updates.
+
+## Suggested note status labels
+
+- `observed`: directly inspected or experienced in the project.
+- `established`: verified fact or accepted project decision.
+- `hypothesis`: plausible but untested.
+- `analogy`: useful comparison; not necessarily the same mechanism.
+- `open_question`: unresolved.
+- `superseded`: retained for history but no longer current.
+
+The purpose is continuity: recover useful prior thinking without pretending every old thought was correct.
