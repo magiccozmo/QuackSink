@@ -9,6 +9,8 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 
 - [The Egg: continuity through a compressed Duckspace map](egg-continuity-origin.md): historical purpose, YOLK-before-WHITE sequence, and how the 2025 handoff relates to later persistent memory.
 
+- [DRS / PPR origin and state-machine pivot](drs-ppr-origin-and-state-machine-pivot.md): Cozmo's FIFO mailbox insight, Gemini's first implementation, and Luma's later Duckspace/state-machine development approach.
+
 ## Maintenance principles
 
 1. Treat `duckspace.txt` in the parent Duckspace maps directory as the canonical source for the axioms.
