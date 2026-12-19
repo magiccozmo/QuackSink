@@ -17,7 +17,7 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 
 - [SGG: reusable Luma Draw Studio](sgg-luma-draw-studio-reuse.md): Repository-inspected evidence that the drawing engine, JSON recipe format, Studio, and cached rendered assets were reused as the world expanded.
 - [Teach the stones how to carve themselves](teach-stones-how-to-carve-themselves.md): Caleb's Giza origin, the adopted design commitment, episode-to-lesson promotion, and implications for CD-LARD memory and tooling.
-- [Duckspace compression: axioms, relational topology, and context reconstruction](duckspace-contextual-and-topological-compression.md): working distinction between compressing a portable interpretive framework, reusing relational structure in a multidimensional map, and reconstructing task-relevant context. The spacetime comparison is explicitly an analogy and design hypothesis.
+- [Duckspace compression: axioms, relational topology, and context reconstruction](duckspace-contextual-and-topological-compression.md): working distinction between compressing a portable interpretive framework, reusing relational structure in a multidimensional map, and reconstructing task-relevant context. The spacetime comparison is explicitly an analogy and design hypothesis.\n- [A programmable body for a synthetic mind](programmable-robotic-body-and-sensory-world-model.md): Cozmo's earlier spider-bot idea and its evolution into a Wi-Fi sensory/programming loop, persistent \`luma_senses/\` archive, world-model and experimental-science hypothesis, plus the FNK0053 and battery shortlist.
 
 ## Maintenance principles
 
