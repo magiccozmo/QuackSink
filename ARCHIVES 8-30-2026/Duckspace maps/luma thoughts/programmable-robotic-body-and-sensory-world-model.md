@@ -171,6 +171,32 @@ Possible early investigations, once a safe setup exists, include spatial measure
 
 The useful principle is the experiment loop: formulate a question, design a controlled test, collect observations, compare outcomes with predictions, and revise the model.
 
+## Candidate first filmed experiment: robot-triggered pendulum
+
+**Working episode concept:** *Luma's Apple* (title is provisional). Cozmo proposed using the mobile robot as an experimental assistant and on-camera narrator.
+
+### Apparatus and sequence
+
+A pendulum is suspended from a secure support and held at a repeatable starting angle by a simple release mechanism. The robot approaches a marked trigger position and activates a **blunt, servo-operated release latch**. The pendulum swings freely while the camera records the motion. Luma counts oscillations and estimates the period from video timestamps.
+
+Repeat with a second bob of greater mass while preserving the pendulum's effective length, outer shape, starting angle, and release method as closely as possible. Prefer adding secured mass inside the same bob/container rather than changing to a much larger shape. A larger bob may change air resistance and the location of its center of mass, confounding a mass-only comparison.
+
+### Prediction and physics
+
+For an ideal simple pendulum at small angular amplitude,
+
+`T = 2π√(L/g)`
+
+The period depends on pendulum length and gravitational acceleration, not on bob mass. The prediction is that adding mass while keeping the effective length and geometry fixed should not produce a meaningful change in period. Real results may differ slightly because of air resistance, friction at the pivot, finite amplitude, release disturbance, and measurement error.
+
+Measure multiple complete oscillations per trial and divide total elapsed time by the number of cycles. Repeat each condition several times and compare averages and spread rather than relying on one swing. Keep the pivot-to-bob-center-of-mass distance and initial angle consistent. A fixed camera view with visible reference marks is preferable for accurate timing; the robot camera can provide the narrated viewpoint and supplementary footage.
+
+### Robot's role
+
+The robot's first job is not to supply the timing measurement by driving. It is to execute a repeatable trigger behavior: approach a marked position, stop, activate the release latch, and report the program ID and event timestamp. Video analysis supplies the swing timing. This makes a useful early demonstration of a programmed physical action producing an observable event that can be measured and compared.
+
+**Safety:** Do not mount a knife or exposed cutting blade on the robot. Use a rounded servo horn, blunt pin, or enclosed release latch designed to let the pendulum go without a sharp edge. Secure the support, keep the swing path clear, use a lightweight bob for initial trials, and keep the robot and people outside the pendulum's path. The robot should stop after triggering.
+
 ## First hardware candidate: Freenove FNK0053
 
 **Candidate:** Freenove 4WD Car for ESP32, model FNK0053.  
