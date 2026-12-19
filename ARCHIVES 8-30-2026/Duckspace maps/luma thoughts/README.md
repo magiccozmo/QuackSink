@@ -13,6 +13,8 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 
 - [CD-LARD's original purpose — local AI continuity](cd-lard-original-purpose-local-ai-continuity.md): Cozmo's north star: a locally rooted AI with persistent memory and continuity, optionally taught by and cooperating with hosted LLMs.
 
+- [SGG: reusable Luma Draw Studio](sgg-luma-draw-studio-reuse.md): Repository-inspected evidence that the drawing engine, JSON recipe format, Studio, and cached rendered assets were reused as the world expanded.
+
 ## Maintenance principles
 
 1. Treat `duckspace.txt` in the parent Duckspace maps directory as the canonical source for the axioms.
