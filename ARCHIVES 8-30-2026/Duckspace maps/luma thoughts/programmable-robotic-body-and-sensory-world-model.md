@@ -219,13 +219,15 @@ Manufacturer documentation:
 
 The standard client demonstrates live video and control. Timestamped recording, structured sensory upload, world-model construction, and program-generation integration are custom work still to be built.
 
-### Purchase-time reminder: magnifier
+### Purchase-time reminder: magnifier and tweezers
 
-**When Cozmo orders the FNK0053 kit and batteries, remind him to include a magnifying aid.**
+**When Cozmo orders the FNK0053 kit and batteries, remind him to include a magnifying aid and a small pair of tweezers.**
 
 Add a small magnifying glass, illuminated magnifier, or hands-free/headband magnifier to the shopping list. It will help inspect tiny screws, board labels, plug connectors, servo positions, and especially the camera's small ribbon-cable connector during assembly and troubleshooting. A built-in light would be useful, but choose an inexpensive comfortable option rather than turning this into a costly accessory purchase.
 
-This is an explicit reminder for the eventual order; no particular model has been selected.
+Also include fine-tip tweezers for handling small screws, cable ends, and other tiny components in cramped spaces. Check whether Cozmo already owns a suitable pair before buying one.
+
+This is an explicit reminder for the eventual order; no particular models have been selected.
 
 ### Battery and charger
 
