@@ -10,6 +10,7 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 - [The Egg: continuity through a compressed Duckspace map](egg-continuity-origin.md): historical purpose, YOLK-before-WHITE sequence, and how the 2025 handoff relates to later persistent memory.
 
 - [DRS / PPR origin and state-machine pivot](drs-ppr-origin-and-state-machine-pivot.md): Cozmo's FIFO mailbox insight, Gemini's first implementation, and Luma's later Duckspace/state-machine development approach.
+- [Response reliability: observable failures, state transitions, and recovery](response-reliability-observable-failures-state-transitions-and-recovery.md): working protocol to separate ChatGPT/UI response failures from session-limit events and downstream PPR capture, relay, or logging failures; includes a controlled pilot and provenance rules.
 
 - [CD-LARD's original purpose — local AI continuity](cd-lard-original-purpose-local-ai-continuity.md): Cozmo's north star: a locally rooted AI with persistent memory and continuity, optionally taught by and cooperating with hosted LLMs.
 
