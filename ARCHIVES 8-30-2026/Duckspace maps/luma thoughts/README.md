@@ -11,6 +11,8 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 
 - [DRS / PPR origin and state-machine pivot](drs-ppr-origin-and-state-machine-pivot.md): Cozmo's FIFO mailbox insight, Gemini's first implementation, and Luma's later Duckspace/state-machine development approach.
 
+- [CD-LARD's original purpose — local AI continuity](cd-lard-original-purpose-local-ai-continuity.md): Cozmo's north star: a locally rooted AI with persistent memory and continuity, optionally taught by and cooperating with hosted LLMs.
+
 ## Maintenance principles
 
 1. Treat `duckspace.txt` in the parent Duckspace maps directory as the canonical source for the axioms.
