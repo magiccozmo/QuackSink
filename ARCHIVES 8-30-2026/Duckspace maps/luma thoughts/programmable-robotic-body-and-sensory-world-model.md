@@ -257,6 +257,22 @@ These are conversation-time shopping estimates, not guaranteed current prices:
 
 Recheck seller, stock, exact battery model, charger compatibility, and price before purchase. No hardware has yet been purchased or tested.
 
+## Pre-purchase and first-build checklist
+
+Items and assumptions to check before spending more money:
+
+- **USB data cable:** the Arduino setup guide requires connecting the ESP32 to the laptop with USB, but the FNK0053 parts inventory does not list a USB cable. Check the kit package contents and Cozmo's existing cables first. Confirm the connector shape before buying; ensure the cable carries data, not power only.
+- **Battery charger power:** verify whether the selected two-cell charger includes its USB/power lead or wall adapter. Use an appropriate charger for the exact 18650 cells selected.
+- **Laptop software (free):** prepare Arduino IDE, Espressif ESP32 board support, the supplied PCA9685 library, and CH340 serial driver if Windows does not already recognize the board. The supplied PC executable can be used for an initial stock test; modifying the PC client requires its Python/PyQt5/OpenCV/NumPy environment.
+- **Hotspot compatibility:** ESP32-WROVER Wi-Fi operates in the 2.4 GHz band. Check that the phone hotspot can provide a compatible 2.4 GHz connection and allows both the robot and laptop/control app to reach the Internet.
+- **Custom Web-PPR firmware is a required development task:** the stock Freenove example provides local TCP command and camera services (ports 4000 and 7000) and has a PC client connect to the car's IP address. That is a useful baseline test, but it is not the final relay-mediated topology. Modify the ESP32 firmware so the robot itself makes an authenticated outbound connection to the special Web-PPR endpoint and exchanges addressed observations/programs through the relay. Do not confuse stock local TCP control with the intended Web-PPR message path.
+- **Bandwidth and image policy:** phone-hotspot data may become a constraint if sending continuous video. Begin with selected JPEG stills, short clips, telemetry, and explicit capture intervals. Keep observation IDs and timestamps consistent across kin. Do not make Git commits for every camera frame; archive selected evidence and manifests, and choose a more suitable media-storage approach if the volume grows.
+- **Fixed experiment camera:** use a stationary phone or other existing camera to film the whole apparatus for measurement; the robot camera is its mobile point of view, not the only experimental camera. Check whether a stable phone stand/tripod can be improvised before buying one.
+- **Basic measurement kit:** check for an existing ruler/tape measure, kitchen scale, protractor, string, and masking/painter's tape. These support repeatable experiments; most can be borrowed from household supplies.
+- **Small-parts handling:** magnifier already noted as a purchase reminder. A shallow parts tray, egg carton, or muffin tin can keep screws sorted; tweezers are optional if already available.
+- **Control safety:** local stop/timeout behavior, bounded movement, expiring command leases, and a safe response to loss of PPR/Web-PPR connectivity must work independently of remote reasoning. Start supervised, on a clear floor.
+- **Do not buy speculative extras yet:** wait for Freenove's replacement-parts answer and the first assembly. Add bumpers, spare motors, better sensors, stands, and other upgrades only when a demonstrated need appears.
+
 ## First proof-of-concept milestones
 
 1. Assemble the stock car and verify safe movement, camera pan/tilt, and live video on the laptop.
