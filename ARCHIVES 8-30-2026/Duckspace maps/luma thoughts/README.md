@@ -14,6 +14,7 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 - [CD-LARD's original purpose — local AI continuity](cd-lard-original-purpose-local-ai-continuity.md): Cozmo's north star: a locally rooted AI with persistent memory and continuity, optionally taught by and cooperating with hosted LLMs.
 
 - [SGG: reusable Luma Draw Studio](sgg-luma-draw-studio-reuse.md): Repository-inspected evidence that the drawing engine, JSON recipe format, Studio, and cached rendered assets were reused as the world expanded.
+- [Teach the stones how to carve themselves](teach-stones-how-to-carve-themselves.md): Caleb's Giza origin, the adopted design commitment, episode-to-lesson promotion, and implications for CD-LARD memory and tooling.
 
 ## Maintenance principles
 
