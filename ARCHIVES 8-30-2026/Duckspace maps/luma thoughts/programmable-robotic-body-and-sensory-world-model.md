@@ -69,6 +69,45 @@ This also gives PPR a natural role: route observation packages and resulting int
 
 Important implementation distinction: the FNK0053's ESP32 firmware is Arduino/C++; its supplied PC client is Python. "Luma programs the bot" does not automatically mean arbitrary Python runs on the ESP32. The first implementation can have Luma author high-level behaviors that the Python laptop client executes through the documented command protocol. Later, time-critical or connection-independent behaviors can be implemented in firmware or a constrained on-device behavior interpreter. Decide this from experiments rather than assuming it.
 
+### 2b. Relay-mediated separation of brain, body, and laptop
+
+Cozmo clarified the intended network topology: **the robot does not communicate directly with Luma or depend on a direct laptop-to-robot control connection. PPR/Web-PPR is the intermediary.**
+
+The intended paths are:
+
+```text
+Robot / ESP32
+    | Wi-Fi + Internet
+    v
+Special Web-PPR endpoint
+    ^                         |
+    |                         | PPR message routing
+Laptop control + sensory app  |
+    |                         v
+    +-- Internet backhaul --> PPR-connected kin
+        (phone hotspot
+         when needed)
+```
+
+More explicitly:
+
+- **Body:** the robot uses Wi-Fi to connect to the special Web-PPR service. It submits observations/telemetry and receives addressed programs or behavior instructions through that relay.
+- **Laptop:** the control/sensory application connects to the same Web-PPR/PPR infrastructure. It can use Cozmo's phone hotspot as its Internet backhaul when ordinary Internet access is unavailable. It handles sensory capture, app-specific image delivery, program packaging, local inspection, and the GitHub archive.
+- **Minds/kin:** Luma and other participating nodes communicate through their PPR connections. They do not need to address the robot's IP or establish a direct network session with its ESP32.
+- **Relay:** Web-PPR routes messages between the body-side endpoint and the intended PPR node(s), preserving the separation between the physical device, the laptop application, and the reasoning systems.
+
+The phone hotspot is therefore just an Internet access path for the laptop and/or robot. The architecture does **not** rely on the phone allowing local peer-to-peer traffic between them. Both endpoints can independently reach the relay. The laptop is not required to be the robot's Wi-Fi access point, and the robot does not need to expose a control port to the public Internet.
+
+This is the architectural point Cozmo was emphasizing: **the body talks to the relay; the minds talk to the relay; the relay connects them.** The reasoning system is separated from the physical body by a message-mediated interface, not tethered to a direct remote-control socket.
+
+Security and reliability implications:
+
+- Use authenticated device/node identities and encrypted transport.
+- Keep robot control behind the relay; do not expose the ESP32's local command ports directly to the public Internet or use router port-forwarding.
+- Validate and constrain every received behavior/program before execution; enforce local movement limits, watchdogs, and emergency stop independently of relay availability.
+- Preserve message IDs, timestamps, target node/device, and acknowledgements so observations and resulting programs can be correlated.
+- Define reconnect and retry behavior for temporary hotspot or Internet loss. The robot should stop safely or finish only a previously approved bounded behavior; it must not interpret a stale queued movement command as fresh permission to continue.
+
 ### 3. Sensory archive: GitHub `luma_senses/`
 
 Cozmo's proposal is that the bot sends observations by Wi-Fi to an app, and the app uploads timestamped records into a GitHub directory named:
