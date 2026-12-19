@@ -137,3 +137,115 @@ Or, more simply:
 **The aim is not necessarily to make the landscape smaller. It is to make the landscape navigable without carrying the whole landscape in working memory.**
 
 This is a promising architectural direction to investigate, not yet a proven compression algorithm. Keep it linked to the axioms, test it against actual retrieval workloads, and let evidence refine the model.
+
+## 7. What is being compressed—and what must remain intact?
+
+A useful refinement is to say that Duckspace is not proposing to compress the universe of knowledge itself. It is exploring whether the **representation of recurring relationships can be made less redundant** while preserving the distinctions that make those relationships meaningful.
+
+The map may remain large, multidimensional, and intricate. Its efficiency can come from avoiding repeated descriptions of the same structure and from allowing a query to enter at the appropriate place and scale.
+
+This suggests several separable dimensions. They may be represented in one implementation, but should not be confused conceptually:
+
+- **Topology:** which elements are connected, adjacent, reachable, or part of the same relational neighborhood.
+- **Geometry or weights:** distances, similarity, strength, cost, or other graded measures, when meaningful.
+- **Dynamics:** how entities, relations, and states change over time.
+- **Semantics:** what a relation means; for example, `causes`, `supports`, `contradicts`, `depends_on`, or `derived_from`.
+- **Provenance:** where an assertion or relationship came from, when it was recorded, and how certain it is.
+
+A map can have the correct topology and still mislead if its semantic or provenance layer is wrong. A connection is not automatically an explanation, and proximity is not automatically causation.
+
+### Preserve task-relevant invariants
+
+Any compression or abstraction should be judged by what it preserves for the questions the system must answer.
+
+Depending on the task, important invariants may include:
+
+- whether a path or relationship exists at all;
+- direction and type of a relationship;
+- temporal ordering and state transitions;
+- causal or dependency structure, where actually supported;
+- identity and distinction between entities;
+- the provenance and uncertainty of claims;
+- access to the original source when a summary is insufficient.
+
+For example, grouping several events under a shared pattern may be useful, but it must not erase which event occurred when, who was involved, or which source supports each detail. A compressed pattern should point back to its instances.
+
+This leads to a practical rule:
+
+**Compress repeated structure; do not compress away a distinction that could change the answer.**
+
+The relevant question is not whether every possible mathematical property of the original graph is preserved. It is whether the representation preserves the properties needed for its declared uses—and whether the system knows when it has reached the limits of that abstraction.
+
+## 8. A possible multiscale map: zoom without losing the route back
+
+A promising design possibility is a map that can be traversed at several scales.
+
+At a coarse scale, a region might be represented by a small number of themes, entities, and recurring relationship patterns. Each coarse element would link to a more detailed subgraph. That subgraph would in turn retain links to its source records and, where needed, finer-grained events or claims.
+
+This resembles zooming through an atlas:
+
+- A world view helps locate a region.
+- A regional view shows the important connections in that area.
+- A local view exposes the detailed relationships needed for a particular task.
+- Source records remain reachable when verification requires more detail.
+
+The benefit is not that the local view contains the entire atlas. It is that every level has navigable links to the level below and meaningful connections to neighboring regions.
+
+A practical implementation might use reusable motifs or schemas for recurring patterns, while keeping individual occurrences distinct. It might also use nested subgraphs, indexes, or explicit links between maps. These are candidate techniques, not a decision about the final data structure.
+
+An important caution: a coarse view should not silently become the only surviving record. If details are removed rather than referenced, later retrieval cannot recover them. The original evidence and the path to it must remain available.
+
+## 9. The role of multidimensionality
+
+“Multidimensional” need not mean that every item receives one enormous vector of attributes. It can mean that the same entity, event, or concept participates in several distinct relational layers at once.
+
+For example, a project event might have:
+
+- structural links to the components involved;
+- temporal links to what happened before and after;
+- semantic links to the ideas it illustrates;
+- social or interaction links to the participants;
+- evidential links to the recording or source;
+- operational links to decisions or later changes it influenced.
+
+These are not interchangeable dimensions. Keeping them distinguishable allows a query to follow the layer relevant to its purpose, then cross into another layer when the task calls for it.
+
+Some relationships naturally involve more than two participants. Such cases could be represented through an event or relation node connected to each participant, or through a suitable multi-way relation structure. The choice should follow the semantics and retrieval needs, not a preference for making every map look like a simple two-ended graph.
+
+This is one reason a single flat summary can be inadequate: it tends to collapse several dimensions into a single prose sequence. A layered relational representation can preserve them as distinct but traversable views.
+
+## 10. A stronger test: compare what each representation lets the system recover
+
+The earlier test plan can be sharpened. A fair comparison should hold the source knowledge and approximate working-context budget constant, then ask what each representation allows the model to recover.
+
+Useful test families include:
+
+1. **Relationship recovery:** Can the model correctly identify how two events, claims, or decisions are related?
+2. **Path recovery:** Can it follow a chain of dependencies or influence without inventing missing links?
+3. **Temporal recovery:** Can it distinguish earlier state, later revision, and current state?
+4. **Layer switching:** Can it answer a structural question, then a semantic or provenance question, using the same underlying map?
+5. **Correction propagation:** When a source claim is corrected, can dependent summaries and conclusions be located without rewriting unrelated material?
+6. **Abstraction boundary:** When a coarse pattern is insufficient, can the system descend to the specific instances and sources?
+7. **False-connection resistance:** Does the representation prevent mere proximity, shared labels, or repeated co-occurrence from being mistaken for causation or support?
+
+A useful evaluation should measure both successes and distortions: retrieval quality, relevant-link recall, provenance fidelity, context tokens, latency, redundant storage, false associations, and distinctions lost through abstraction.
+
+A smaller prompt is not enough to demonstrate success. Nor is a larger graph automatically better. The target is a better trade-off between retrieval cost and faithful reconstruction.
+
+## Further synthesis
+
+The current architectural picture now has four complementary operations:
+
+1. **Interpret:** the axioms provide a portable framework for deciding what kinds of relationships and layers to consider.
+2. **Organize:** the map stores entities, events, claims, and their typed, temporal, and sourced relationships.
+3. **Abstract:** recurring structures can be represented at reusable or coarser scales, provided links to specific instances and evidence remain intact.
+4. **Reconstruct:** retrieval traverses the appropriate region and scale to assemble the working context needed now.
+
+This is not a claim that Duckspace has already implemented all four operations. It is a candidate architecture suggested by the discussion and suitable for experiments.
+
+A final phrasing worth retaining:
+
+**The map can preserve the richness of the landscape while compressing repeated descriptions of how to move through it. The axioms help a mind interpret that landscape; retrieval brings the relevant part into view.**
+
+The test is whether this makes context easier to recover accurately—not whether the diagram looks elegant.
+
