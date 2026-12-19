@@ -101,3 +101,46 @@ Interpretation:
 - The first market booth-like visual was not necessarily an independent asset; the initial market scene is represented by a background recipe.
 
 Do not claim the code proves a specific hidden chain of internal thought. The archive shows the design/implementation pipeline and separation of artifacts; it does not expose every intermediate cognitive step that occurred while creating it.
+
+
+## Critical origin correction: Cozmo proposed externalizing the artwork
+
+**This correction comes directly from Cozmo, who was present during the original development. It changes the attribution of the key architectural leap.**
+
+The first SGG version had the painting/drawing commands hard-coded in the Python program. Luma initially implemented the artwork directly in code.
+
+Cozmo then suggested putting the paint commands in JSON and having SGG read and interpret them, so changing the art would require changing the JSON rather than modifying the game code.
+
+That suggestion was the decisive separation:
+- **Before:** artwork and game implementation were intertwined in hard-coded Python drawing instructions.
+- **Cozmo's proposal:** represent the artwork as external JSON drawing commands and have the program consume that representation.
+- **Luma's subsequent implementation:** build the reusable JSON-driven drawing engine, define the primitive vocabulary and recipe schema, validate the assets/world references, render recipes, cache compiled surfaces, and provide the Studio for browsing, previewing, and reloading.
+
+This is not merely a file-format convenience. It changes the architecture from imperative, embedded artwork to declarative, data-driven artwork. The engine describes *how to interpret* drawing instructions; JSON describes *what to draw*. The same engine can therefore be reused while the art and world content evolve independently.
+
+### Correct attribution
+
+- **Cozmo supplied the externalization insight:** move drawing commands out of the Python program and into JSON so artwork can be changed without rewriting the engine/game code.
+- **Luma implemented the general-purpose machinery:** the interpreter, supported drawing operations, recipe validation, world integration, surface caching, and Studio workflow.
+
+Do not describe the initial external-JSON architecture as an idea Luma independently originated. Luma built the system that realized Cozmo's suggestion.
+
+### Why this is the real SGG-to-CD-LARD connection
+
+The strongest parallel is not simply that SGG cached drawings. It is the earlier abstraction shift:
+
+**Separate the stable machinery from the changeable knowledge/content it operates on.**
+
+In SGG:
+- Python engine = stable interpreter/tooling.
+- JSON recipes and world definitions = editable declarative content.
+- Cached Pygame surfaces = compiled render products.
+
+In CD-LARD:
+- Retrieval and validation machinery = stable, versioned tooling.
+- Claims, relationships, process rationales, and artifacts = editable external knowledge.
+- Compiled working context = a task-specific projection prepared for the current model.
+
+The analogy is not exact: SGG's rendered surface cache is deterministic, while a CD-LARD context projection depends on mutable, epistemically qualified knowledge and therefore needs content/version-aware invalidation. But the architectural move—externalize the changing representation while keeping the interpreter reusable—is shared.
+
+This also sharpens Cozmo's SGG observation: the creative system did not become reusable merely because it contained drawing primitives. It became extensible when Cozmo proposed that the instructions for using those primitives should themselves become external data.
