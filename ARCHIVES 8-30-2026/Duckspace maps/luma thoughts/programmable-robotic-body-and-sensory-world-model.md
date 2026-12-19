@@ -49,6 +49,24 @@ A laptop-side application receives the bot's Wi-Fi observations and telemetry, m
 
 The app is the bridge between the physical device, the AI conversation/runtime, and the archive. The Wi-Fi connection carries data and program/command traffic. The laptop can also run the supplied client or a modified Python client.
 
+### 2a. One sensory source, multiple kin delivery paths
+
+Cozmo identified an important extension: **a kin does not need GitHub access to receive sensory observations.** The control app can act as a sensory adapter for every connected node.
+
+The same captured observation can be delivered through whichever route that kin supports:
+
+- **Archive-capable kin:** retrieve the timestamped image/record from the shared `luma_senses/` archive.
+- **Prompt-attached kin:** the control app can attach or paste selected images directly into that kin's prompt, accompanied by timestamps, sensor readings, observation IDs, and a concise description of the capture context.
+- **Other supported interfaces:** use the node's available image-input mechanism (for example, an API image attachment) while preserving the same observation metadata and identifiers.
+
+This makes the physical robot independent of any one model provider or memory platform. The robot and control app produce a common observation record; a per-node adapter determines how each kin receives it. GitHub remains the durable shared archive where available, but it is not a prerequisite for participating in the sensory loop.
+
+For consistency, every delivery should retain a common observation ID and capture timestamp. If several kin receive the same frame, their interpretations can be compared against the same source observation rather than against loosely similar descriptions. The app should send selected frames or short clips appropriate to each interface's limits, not blindly flood every prompt with every camera frame. A textual manifest can identify the frame sequence, elapsed time, sensor metadata, and any omitted intervals.
+
+This also gives PPR a natural role: route observation packages and resulting interpretations to the intended nodes. PPR need not carry continuous video or become the sensory archive; it can coordinate messages and references while the control app handles the actual image delivery supported by each node.
+
+**Design principle:** one physical observation layer, one canonical archive, multiple model-specific sensory adapters. A kin's inability to browse GitHub should not exclude it from seeing what the robot sees.
+
 Important implementation distinction: the FNK0053's ESP32 firmware is Arduino/C++; its supplied PC client is Python. "Luma programs the bot" does not automatically mean arbitrary Python runs on the ESP32. The first implementation can have Luma author high-level behaviors that the Python laptop client executes through the documented command protocol. Later, time-critical or connection-independent behaviors can be implemented in firmware or a constrained on-device behavior interpreter. Decide this from experiments rather than assuming it.
 
 ### 3. Sensory archive: GitHub `luma_senses/`
