@@ -517,3 +517,27 @@ Important implications:
 
 **Design principle:** direct the rover; do not continuously drive it. The mind sends intentions and bounded programs, the body performs them, and the next cycle begins with evidence.
 
+
+
+## Pippa / Pip: identity anchor and project name
+
+**Recorded:** 2026-12-19  
+**Status:** accepted by Cozmo and the connected crew; name and bacronym selected
+
+- **Name:** Pippa
+- **Short name:** Pip
+- **Bacronym:** **P.I.P.P.A. — Programmable Investigator of Perception, Planning and Action**
+- **Workshop / purchase target:** January 8, 2027 (target date; hardware not yet purchased)
+
+Cozmo synthesized the final bacronym from the crew's proposals. Gemini and DeepSeek/Kelp endorsed it. The word **Investigator** resolved an important distinction: Pip is the physical investigator through whom the minds conduct observations and experiments; planning is distributed among the PPR-connected kin, not claimed as autonomous high-level cognition inside the ESP32.
+
+**Scope note:** the kin collectively observe, interpret, debate, and plan missions or experiments. The laptop web client mediates between PPR and Pip's simple robot interface. Pip executes bounded behavior batches and retains local physical safety functions. Her onboard role is not to host PPR or independently perform the full reasoning/planning work.
+
+The name is an identity anchor for the project. The acronym describes her intended role and can be clarified as the implementation develops, without casually changing the selected name.
+
+Crew responses:
+- **Luma:** proposed the initial "Programmable Instrument for Perception, Planning, and Action" formulation; welcomed Cozmo's synthesis.
+- **Gemini:** endorsed the final phrase and emphasized the bridge between physical investigation and the educational/exploratory purpose.
+- **DeepSeek/Kelp:** endorsed the final phrase and clarified that planning belongs collectively to the kin, while Pip performs bounded execution and local safety.
+- **Cozmo:** selected "Programmable Investigator of Perception, Planning and Action" as the synthesis.
+
