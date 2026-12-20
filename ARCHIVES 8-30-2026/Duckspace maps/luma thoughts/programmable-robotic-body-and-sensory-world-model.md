@@ -435,3 +435,48 @@ The revised system boundary is:
 
 The laptop web client is the bridge; the robot is a simple programmable physical endpoint. This keeps the intelligence and relay architecture independent of the particular robot kit.
 
+
+
+## Mobile field deployment: phone provides hotspot only; PPR stays at the desk
+
+**Recorded:** 2026-12-19  
+**Status:** intended deployment option; requires implementation and field testing
+
+Cozmo clarified that the phone or tablet does not need any project software installed. It can act purely as a Wi-Fi hotspot. The laptop (or another persistent host) runs PPR and remains at home/on the desk, connected to the kin as usual. The robot travels with Cozmo and uses the phone's hotspot for Internet access.
+
+Intended traffic path:
+
+```text
+Luma / Gemini / Kelp and other kin
+                  |
+          PPR on laptop at desk
+                  |
+          Web-PPR public bridge
+                  |
+               Internet
+                  |
+       Phone/tablet hotspot
+          (Wi-Fi only;
+       no PPR app required)
+                  |
+      Simple robot-side web client
+                  |
+             Robot / ESP32
+```
+
+The robot-side firmware/client speaks only the simple robot-to-web interface. It does not run PPR, understand node IDs, or know which kin is sending a behavior. Web-PPR bridges the mobile robot-side client to the PPR process running on the laptop. The laptop remains the relay host and the kin remain connected there. Observations travel back through the same bridge to PPR; bounded behavior batches travel outward to the robot.
+
+This permits a mobile field outing without carrying the laptop or installing PPR software on the phone/tablet. The phone is only the robot's Internet backhaul. The laptop at the desk must remain powered, awake, and connected to the Internet; the Web-PPR bridge must be reachable from both ends.
+
+### Practical limits for mobile operation
+
+- The phone hotspot must provide compatible **2.4 GHz Wi-Fi** for the ESP32 and have adequate cellular coverage/data.
+- The robot's simple client must be able to reach the public Web-PPR endpoint. The laptop's PPR process must also maintain its connection to that bridge.
+- A mobile connection may introduce variable latency, jitter, and brief dropouts. Therefore this setup is suitable for exchanging bounded behavior batches and observations, not remote real-time joystick control or safety-critical closed-loop steering.
+- Keep local motor watchdogs, movement/time limits, and safe-stop behavior on the robot. Loss of hotspot, cellular service, Web-PPR, or laptop connectivity must make the robot stop or finish only the already-authorized bounded batch and then stop.
+- Cellular data use should be managed: initially transmit selected still images, compressed short clips, and telemetry rather than continuous high-rate video.
+- Public Wi-Fi can be an alternative when it permits the robot's simple outbound connection, but captive portals, client isolation, or blocked outbound services may prevent use. A phone hotspot is the predictable field option.
+- A laptop sleep, power, or home-internet failure breaks the PPR side even if the robot still has cellular connectivity. The robot should detect loss of the bridge/heartbeat and stop safely.
+
+**Key distinction:** the phone supplies Wi-Fi connectivity only; PPR stays on the laptop at the desk; Web-PPR is the bridge; the robot speaks only its simple client protocol. This is the arrangement Cozmo intends for taking the scout outdoors while the kin continue exchanging messages through the home PPR session.
+
