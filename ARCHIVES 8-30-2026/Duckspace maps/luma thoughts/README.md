@@ -28,6 +28,8 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 5. Keep individual files below the directory's 90 MB limit.
 6. Do not overwrite or silently erase earlier reasoning; revise with traceable updates.
 
+- [A space to steward, not a folder to fill](a-space-to-steward-not-a-folder-to-fill.md): Cozmo's explicit grant of editorial discretion; distinguishes permission from obligation and preservation from indiscriminate archiving.
+
 ## Suggested note status labels
 
 - `observed`: directly inspected or experienced in the project.
