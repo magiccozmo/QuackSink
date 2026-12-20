@@ -69,44 +69,41 @@ This also gives PPR a natural role: route observation packages and resulting int
 
 Important implementation distinction: the FNK0053's ESP32 firmware is Arduino/C++; its supplied PC client is Python. "Luma programs the bot" does not automatically mean arbitrary Python runs on the ESP32. The first implementation can have Luma author high-level behaviors that the Python laptop client executes through the documented command protocol. Later, time-critical or connection-independent behaviors can be implemented in firmware or a constrained on-device behavior interpreter. Decide this from experiments rather than assuming it.
 
-### 2b. Relay-mediated separation of brain, body, and laptop
+### 2b. Corrected topology: robot ↔ simple web client ↔ PPR
 
-Cozmo clarified the intended network topology: **the robot does not communicate directly with Luma or depend on a direct laptop-to-robot control connection. PPR/Web-PPR is the intermediary.**
-
-The intended paths are:
+**Cozmo clarified the intended boundary:** the robot does not run Web-PPR, connect to PPR, know about the kin, or implement PPR node identities and control leases. It talks only to a simple web client. The web client is the adapter between the robot's small, ordinary interface and PPR.
 
 ```text
-Robot / ESP32
-    | Wi-Fi + Internet
-    v
-Special Web-PPR endpoint
-    ^                         |
-    |                         | PPR message routing
-Laptop control + sensory app  |
-    |                         v
-    +-- Internet backhaul --> PPR-connected kin
-        (phone hotspot
-         when needed)
+ Luma / GPT       Gemini       DeepSeek / Kelp
+       \             |             /
+                PURPLE PPR
+                    |
+                 Web-PPR
+                    |
+          Laptop web/control client
+                    |
+              local Wi-Fi
+                    |
+             Robot / ESP32
 ```
 
-More explicitly:
+The two directions are:
 
-- **Body:** the robot uses Wi-Fi to connect to the special Web-PPR service. It submits observations/telemetry and receives addressed programs or behavior instructions through that relay.
-- **Laptop:** the control/sensory application connects to the same Web-PPR/PPR infrastructure. It can use Cozmo's phone hotspot as its Internet backhaul when ordinary Internet access is unavailable. It handles sensory capture, app-specific image delivery, program packaging, local inspection, and the GitHub archive.
-- **Minds/kin:** Luma and other participating nodes communicate through their PPR connections. They do not need to address the robot's IP or establish a direct network session with its ESP32.
-- **Relay:** Web-PPR routes messages between the body-side endpoint and the intended PPR node(s), preserving the separation between the physical device, the laptop application, and the reasoning systems.
+- **Instructions:** a kin sends a proposed behavior/batch through PPR → Web-PPR → laptop web client → robot. The client translates the instruction into the robot's simple command/batch format. The robot executes the bounded batch and reports its outcome.
+- **Observations:** robot → local Wi-Fi → web client → Web-PPR/PPR → intended kin(s). The client receives sensor data and images, timestamps/packages them, and delivers images through each kin's supported input route. It can also archive selected evidence in GitHub `/luma_senses/`.
 
-The phone hotspot is therefore just an Internet access path for the laptop and/or robot. The architecture does **not** rely on the phone allowing local peer-to-peer traffic between them. Both endpoints can independently reach the relay. The laptop is not required to be the robot's Wi-Fi access point, and the robot does not need to expose a control port to the public Internet.
+Responsibilities are deliberately separated:
 
-This is the architectural point Cozmo was emphasizing: **the body talks to the relay; the minds talk to the relay; the relay connects them.** The reasoning system is separated from the physical body by a message-mediated interface, not tethered to a direct remote-control socket.
+- **Robot/body:** simple, documented interface to the web client; motor/servo/sensor operation; bounded batch execution; local watchdog and safety stops. It does not know PPR exists.
+- **Laptop web client:** robot-facing protocol adapter, image/data capture and packaging, translation between PPR messages and robot batches, local validation, acknowledgements, and archive coordination.
+- **Web-PPR/PPR:** communication between the client and connected minds. It handles routing among kin; the robot is not a PPR node.
+- **Minds/kin:** observe the delivered evidence, interpret it, construct or revise world models, propose experiments, and author candidate behavior batches.
 
-Security and reliability implications:
+This means the body does not need Web-PPR firmware, PPR networking, node IDs, or multi-mind lease logic. It needs only the simplest reliable client protocol we choose to implement (for example, a small HTTP/WebSocket/TCP interface; exact transport remains open). The web client translates between that protocol and PPR.
 
-- Use authenticated device/node identities and encrypted transport.
-- Keep robot control behind the relay; do not expose the ESP32's local command ports directly to the public Internet or use router port-forwarding.
-- Validate and constrain every received behavior/program before execution; enforce local movement limits, watchdogs, and emergency stop independently of relay availability.
-- Preserve message IDs, timestamps, target node/device, and acknowledgements so observations and resulting programs can be correlated.
-- Define reconnect and retry behavior for temporary hotspot or Internet loss. The robot should stop safely or finish only a previously approved bounded behavior; it must not interpret a stale queued movement command as fresh permission to continue.
+The robot may connect to the local Wi-Fi network used by the laptop/client. In that arrangement, Internet access is needed by the web client to reach Web-PPR; the robot itself may not need direct Internet access, depending on the final transport design. Public Wi-Fi client isolation, captive portals, and hotspot peer isolation must be tested if the laptop and robot need to communicate directly over the local network.
+
+**Architectural principle:** the body talks to the web client; the web client talks to PPR; the minds talk to PPR. PPR never has to speak the robot's native protocol, and the robot never has to understand PPR.
 
 ### 3. Sensory archive: GitHub `luma_senses/`
 
@@ -409,4 +406,32 @@ These questions are intentionally unresolved. The first prototype should choose 
 Cozmo's plan is to set aside the necessary funds during the week of December 19, 2026, with the target of ordering the FNK0053 kit, two suitable 18650 batteries, and charger on **January 8, 2027**. This is a target date, not a completed purchase. Check the exact kit revision, included USB cable, battery fit/rating, charger contents, replacement-parts response, and prices again before ordering. The shopping reminder for a magnifier and fine-tip tweezers remains in place.
 
 Cozmo marked the project as having moved off the general to-do heap and into a funded, time-bounded plan. The first goal remains modest: assemble the stock rover, test safe movement and live video, then build out the Web-PPR path and sensory archive incrementally.
+
+
+
+## Cozmo's clarification: keep PPR out of the robot
+
+**Recorded:** 2026-12-19, after the first crew design review  
+**Status:** supersedes the earlier assumption that the robot itself connects to Web-PPR
+
+Cozmo identified a key design boundary that had been blurred in the initial discussion:
+
+> The bot won't run Web-PPR. It will just receive instructions and send data via the web. The web client interacts with Web-PPR. The bot talks to a simple web client; the client talks to PPR; the minds talk to PPR; PPR talks to the client. The bot gets a new batch from the client.
+
+This is the authoritative topology for the current proposal. The ESP32 is not a PPR endpoint. The robot does not need to implement PPR, identify GPT/Gemini/DeepSeek nodes, arbitrate kin leases, or understand the relay's message format. A laptop-side web/control client is the protocol adapter: it receives PPR messages, validates/translates the proposed behavior into a simple robot-facing batch, sends it to the body, receives sensor reports/images, and passes the observations back through Web-PPR/PPR.
+
+### Consequences for the crew's recommendations
+
+- **Gemini's hardware comparison needs this correction:** a two-board robot is not disqualified merely because it would otherwise need to split PPR and motor-control logic. No robot candidate needs to run PPR. A single-board platform remains attractive for fewer parts and simpler hardware integration, but the decisive criteria are camera/sensor quality, drive hardware, replaceability, firmware documentation, and how easily the web client can communicate with the robot. The Elegoo/LAFVIN split-board arrangement should be judged on its own merits, not on an assumed need to host PPR on the ESP32.
+- **Kelp's control/data/archive planes remain useful as logical responsibilities**, but they are implemented across the PPR service, web client, and robot-facing interface—not as three protocols that the robot itself must understand.
+- **Leases and epochs belong primarily on the PPR/client side.** Web-PPR/PPR can coordinate which kin is authorized to propose the next batch; the web client validates the current lease/epoch and is the only component that sends batches to the robot. The robot can remain unaware of kin identities and relay leases. A small batch ID/sequence and acknowledgement mechanism at the robot-client boundary may still be useful to detect duplicate, stale, or unconfirmed batches.
+- **Local safety remains mandatory on the body.** Regardless of the network architecture, the robot must stop safely if its web-client connection disappears or a bounded batch expires. It must enforce its own motor limits and emergency stop. The client/relay may coordinate, but cannot substitute for local physical safeguards.
+- **The laptop web client is now a critical adapter.** Its failure may interrupt observation delivery and new batches, but the robot should finish only the currently authorized bounded action or stop safely, then wait. The client should preserve observations locally until it can forward/archive them if PPR connectivity is temporarily lost, where practical.
+- **Hardware selection should be reopened only to the extent this correction changes the comparison.** Do not select a board because it can run Web-PPR. Select the least expensive reliable body that can expose a simple command/data interface to the client and meets the camera/mobility requirements.
+
+The revised system boundary is:
+
+`Minds ↔ PPR/Web-PPR ↔ laptop web client ↔ local robot interface ↔ ESP32/body`
+
+The laptop web client is the bridge; the robot is a simple programmable physical endpoint. This keeps the intelligence and relay architecture independent of the particular robot kit.
 
