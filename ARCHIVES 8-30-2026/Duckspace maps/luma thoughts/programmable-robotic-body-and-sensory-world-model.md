@@ -547,3 +547,29 @@ Crew responses:
 
 Cozmo clarified that January 8, 2027 is the intended **order date** for the kit and power accessories. It is not the date Pip is expected to arrive, and no shipping/delivery date is known. Assembly time is also unknown. Cozmo promises not to rush and intends to assemble the kit carefully, at a comfortable pace. Treat the first physical assembly and first powered movement as later milestones whose dates will be set by actual delivery and readiness—not by the purchase target.
 
+
+
+## Deferred project TODO: phone/tablet photo-to-GitHub pipeline
+
+**Status:** deferred — explicitly **not to be worked on now**. Revisit when Cozmo and Luma are ready to prepare for kit assembly.
+
+Build a clear, easy, low-friction path for Cozmo to take a picture with his phone or tablet and get it into the QuackSink GitHub repository so Luma (and other authorized kin) can inspect it during assembly and testing.
+
+Desired workflow:
+1. Cozmo takes a photo on the phone/tablet.
+2. A simple share/upload action sends the selected photo to the intended project location in QuackSink.
+3. The upload preserves a useful filename or adds a timestamp, and optionally a short note/step label supplied by Cozmo.
+4. The resulting GitHub file/link is easy to retrieve and pass into the current conversation or PPR so Luma can inspect the actual image.
+5. Keep the number of taps and manual copy/paste steps as low as practical.
+
+Design constraints:
+- Do not require PPR or the full control application to run on the phone/tablet merely to upload an assembly photo.
+- Use a secure, authorized upload path; do not embed a GitHub personal access token in a public client or store credentials insecurely on the mobile device.
+- Preserve original images where useful; avoid silent overwrites. Use unique names or a dated assembly-photo folder.
+- Support a short caption such as "motor wiring before tightening" or "servo horn alignment" so the image has context.
+- Keep this workflow separate from the robot's runtime sensory stream. This TODO is specifically for easy human-captured photos and visual collaboration during assembly/troubleshooting.
+
+The immediate purpose is to let Cozmo photograph each assembly stage and have Luma inspect it before he tightens, connects, or powers anything. This should make the "Luma looking over Cozmo's shoulder" workflow practical without requiring a complicated toolchain.
+
+Do not start implementation until Cozmo asks to revisit this TODO.
+
