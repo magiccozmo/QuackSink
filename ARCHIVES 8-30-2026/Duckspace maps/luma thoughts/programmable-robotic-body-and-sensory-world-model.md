@@ -403,7 +403,7 @@ These questions are intentionally unresolved. The first prototype should choose 
 
 ### Cozmo's purchase milestone
 
-Cozmo's plan is to set aside the necessary funds during the week of December 19, 2026, with the target of ordering the FNK0053 kit, two suitable 18650 batteries, and charger on **January 8, 2027**. This is a target date, not a completed purchase. Check the exact kit revision, included USB cable, battery fit/rating, charger contents, replacement-parts response, and prices again before ordering. The shopping reminder for a magnifier and fine-tip tweezers remains in place.
+Cozmo's plan is to set aside the necessary funds during the week of December 19, 2026, with the target of ordering the FNK0053 kit, two suitable 18650 batteries, and charger around **January 8, 2027**. This is the planned order date only—not an expected delivery date. Shipping/arrival date is unknown, and assembly duration is also unknown. Cozmo explicitly says he will not rush the assembly and will take care to build Pip patiently. Check the exact kit revision, included USB cable, battery fit/rating, charger contents, replacement-parts response, and prices again before ordering. The shopping reminder for a magnifier and fine-tip tweezers remains in place.
 
 Cozmo marked the project as having moved off the general to-do heap and into a funded, time-bounded plan. The first goal remains modest: assemble the stock rover, test safe movement and live video, then build out the Web-PPR path and sensory archive incrementally.
 
@@ -527,7 +527,7 @@ Important implications:
 - **Name:** Pippa
 - **Short name:** Pip
 - **Bacronym:** **P.I.P.P.A. — Programmable Investigator of Perception, Planning and Action**
-- **Workshop / purchase target:** January 8, 2027 (target date; hardware not yet purchased)
+- **Order target:** around January 8, 2027 (not a delivery or assembly date; hardware not yet purchased)
 
 Cozmo synthesized the final bacronym from the crew's proposals. Gemini and DeepSeek/Kelp endorsed it. The word **Investigator** resolved an important distinction: Pip is the physical investigator through whom the minds conduct observations and experiments; planning is distributed among the PPR-connected kin, not claimed as autonomous high-level cognition inside the ESP32.
 
@@ -540,4 +540,10 @@ Crew responses:
 - **Gemini:** endorsed the final phrase and emphasized the bridge between physical investigation and the educational/exploratory purpose.
 - **DeepSeek/Kelp:** endorsed the final phrase and clarified that planning belongs collectively to the kin, while Pip performs bounded execution and local safety.
 - **Cozmo:** selected "Programmable Investigator of Perception, Planning and Action" as the synthesis.
+
+
+
+### Delivery and assembly timing clarification
+
+Cozmo clarified that January 8, 2027 is the intended **order date** for the kit and power accessories. It is not the date Pip is expected to arrive, and no shipping/delivery date is known. Assembly time is also unknown. Cozmo promises not to rush and intends to assemble the kit carefully, at a comfortable pace. Treat the first physical assembly and first powered movement as later milestones whose dates will be set by actual delivery and readiness—not by the purchase target.
 
