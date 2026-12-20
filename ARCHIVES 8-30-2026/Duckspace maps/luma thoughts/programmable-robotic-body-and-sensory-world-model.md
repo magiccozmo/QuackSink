@@ -480,3 +480,40 @@ This permits a mobile field outing without carrying the laptop or installing PPR
 
 **Key distinction:** the phone supplies Wi-Fi connectivity only; PPR stays on the laptop at the desk; Web-PPR is the bridge; the robot speaks only its simple client protocol. This is the arrangement Cozmo intends for taking the scout outdoors while the kin continue exchanging messages through the home PPR session.
 
+
+
+## Supervisory operation: Mars-rover-style command and results cycle
+
+**Cozmo's architectural clarification:** this project is not intended as real-time teleoperation. It follows the same broad supervisory operating pattern used for planetary rovers: people (or, here, PPR-connected minds) examine returned observations, formulate a bounded plan, send a command sequence, allow the vehicle to execute locally, and then inspect the telemetry and imagery before deciding what to do next.
+
+The project loop is:
+
+```text
+OBSERVE
+   ↓
+REASON / PLAN
+   ↓
+PACKAGE BOUNDED BEHAVIOR
+   ↓
+SEND THROUGH PPR → WEB CLIENT
+   ↓
+ROBOT EXECUTES LOCALLY
+   ↓
+RETURN IMAGES / TELEMETRY / STATUS
+   ↓
+UPDATE WORLD MODEL
+   └──────────────→ next observation cycle
+```
+
+This is an analogy at the level of operational architecture, not a claim that the small ESP32 rover has the same hardware, autonomy, communications infrastructure, or fault-management capabilities as a Mars rover.
+
+Important implications:
+
+- No continuous joystick stream is required. A kin can direct a task, submit a bounded behavior batch, and wait for results.
+- The robot must handle the details of executing that batch locally, including motor timing, sensor checks, limits, and safe stopping.
+- The returned observation is the basis for the next decision. Minds should not assume the world remained unchanged while the batch ran.
+- Long or complex tasks can be divided into smaller observable stages. The next stage can depend on what the robot actually reports, rather than an imagined uninterrupted plan.
+- Network latency is therefore not inherently a problem for the reasoning loop. It affects responsiveness and throughput, but it need not destabilize motor control because immediate control and safety remain local.
+
+**Design principle:** direct the rover; do not continuously drive it. The mind sends intentions and bounded programs, the body performs them, and the next cycle begins with evidence.
+
