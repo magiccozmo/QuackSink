@@ -259,6 +259,21 @@ These are conversation-time shopping estimates, not guaranteed current prices:
 
 Recheck seller, stock, exact battery model, charger compatibility, and price before purchase. No hardware has yet been purchased or tested.
 
+## Later body upgrade: speaker and audible personality
+
+Cozmo suggested adding a small speaker to the robot in a later upgrade, primarily for fun and expressive interaction: meows, chirps, quacks, sound effects, and spoken phrases. This is deliberately **not** part of the initial FNK0053 purchase; first establish reliable mobility, camera/sensory capture, and relay-mediated control.
+
+Possible implementation paths to investigate later:
+
+- A small speaker with an appropriate amplifier/audio playback module controlled by the robot or its companion controller.
+- Short locally stored sound effects triggered by bounded PPR commands.
+- Optional speech/audio supplied by the laptop/control application and played through the robot, depending on bandwidth and hardware.
+- Separate volume control and a physical mute/off option.
+
+Before choosing components, inspect the exact FNK0053 board revision and available pins/power budget; do not assume the ESP32 car shield includes a speaker output or can safely power a speaker directly. Treat audio as a replaceable add-on module.
+
+The desired effect is expressive and playful—the robot should be able to meow and make other sounds as part of its character. Cozmo joked that this could lead to a humorous discussion with building management about whether a synthetic, wheeled research companion counts as a pet. This is a future fun feature, not a reason to delay the first build.
+
 ## Pre-purchase and first-build checklist
 
 Items and assumptions to check before spending more money:
