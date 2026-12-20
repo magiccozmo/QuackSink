@@ -346,3 +346,67 @@ Items and assumptions to check before spending more money:
 The first milestone is not to build a humanoid or a sophisticated autonomous robot. It is to prove that a modest, inexpensive mobile body can provide a synthetic mind with persistent, timestamped sensory access and can execute behaviors authored by that mind.
 
 If that loop works, the body can be upgraded incrementally. The intelligence need not be packed entirely into the robot; the body can remain a programmable instrument, while the world model and higher-level reasoning develop in the connected system.
+
+
+## First crew design review and purchase milestone
+
+**Recorded:** 2026-12-19  
+**Status:** crew review captured; hardware not yet purchased  
+**Participants:** Cozmo, Luma/GPT, Gemini, DeepSeek/Kelp
+
+Cozmo brought the proposal to the PPR crew for independent critique. Gemini and Kelp both supported exploring the architecture, while identifying concrete limits and design requirements. Their contributions are preserved with attribution below.
+
+### Gemini's review: hardware, perception, and physical limits
+
+Gemini highlighted that the FNK0053's four DC gearmotors have no wheel encoders in the stock configuration. Timed motor commands are therefore open-loop estimates, not reliable distance measurements. Surface changes, wheel slip, battery voltage, and motor variation will create drift. Early navigation should combine visual landmarks and ultrasonic checks; wheel encoders and/or an IMU such as an MPU6050 are possible later upgrades, not assumptions about the stock kit.
+
+Gemini also reinforced the value of raising the camera: a floor-level view is useful for nearby obstacles but poorly suited to observing tabletops, people, and experiments such as a pendulum. The proposed camera riser should be treated as a meaningful perception upgrade, while keeping the mast light and mechanically stable.
+
+For early sensor integration, Gemini suggested that the ESP32 remain focused on local reactive safety and hardware control, while the laptop/control application handles image differencing, timestamp alignment, and clean observation bundles. Candidate bundle fields include image/frame ID, capture timestamp, ultrasonic distance, pan/tilt angle, battery voltage, and motor state.
+
+Gemini challenged off-body reasoning on latency and stale state. Cloud reasoning cannot close fast physical control loops. Every observation and behavior should therefore carry a monotonic frame/observation ID and a control epoch, so plans based on an old image or expired control turn can be rejected.
+
+### Kelp's review: distinct planes, leases, and auditable execution
+
+Kelp proposed separating the system's guarantees into three logical planes:
+
+1. **Control plane:** leases, behavior commands, acknowledgements, heartbeats, and emergency stop. Small, ordered, and fenced.
+2. **Data plane:** camera frames and sensor telemetry. Timestamped at capture; delayed or dropped frames may be discarded rather than treated as current.
+3. **Archive plane:** GitHub `/luma_senses/` and canonical observation records. Eventually consistent and never required for immediate movement.
+
+This is a logical separation of responsibilities and guarantees; it does not require three physically separate networks.
+
+Kelp recommended a single-writer control lease. A lease should identify its holder, epoch/fencing token, time-to-live, and heartbeat. Every behavior command carries the epoch. The robot rejects commands from an old epoch or expired lease. A handoff should quiesce motion, stop, capture a state snapshot, release the old lease, and grant a new epoch. There must never be two simultaneous motion controllers.
+
+Kelp also distinguished four acknowledgement states: **received, accepted, completed, rejected (with reason)**. Because relays may retry messages, commands need idempotency keys so a repeated delivery cannot execute the same movement twice.
+
+Program delivery should use a constrained, versioned behavior specification rather than arbitrary generated code. A package can declare its hash/version, required sensors, maximum duration, and hard stop conditions. A laptop-side validator and a closed-verb ESP32 interpreter can enforce limits. No arbitrary Python execution or remote evaluation on the robot.
+
+Kelp's useful shorthand for the division of labor:
+- **Brainstem (robot):** local obstacle hard-stop, battery cutoff, motor watchdog, pan/tilt limits, emergency stop.
+- **Spinal cord (laptop/control app):** frame handling, timestamping, validation, packaging, and archive coordination.
+- **Cortex (PPR-connected minds):** interpretation, world-model construction, planning, and proposing new behaviors.
+
+This is a conceptual layering, not a final commitment that the laptop must be a single point of failure. The precise responsibilities of the robot, laptop app, and Web-PPR service remain to be tested against Cozmo's intended topology, where the robot and laptop app independently connect to the relay.
+
+### Shared observation and disagreement
+
+Gemini and Kelp both stressed that "all kin see the same observation" must mean more than sending roughly similar descriptions. A canonical observation should have a stable ID, capture timestamp, sensor provenance, and archive reference/hash. Each kin may receive it through a different supported route (direct image attachment, clip, text description, or archive pointer); the delivery route and any loss of visual information should be recorded.
+
+Raw evidence must remain separate from mind-authored hypotheses. Each interpretation should be attributed to its authoring node, carry confidence/uncertainty if available, and point back to the evidence it interprets. Disagreement then becomes a testable set of claims rather than a silent overwrite of the shared map.
+
+### Open architecture questions raised by Kelp
+
+- Who grants the control lease, and who enforces it? Web-PPR is a natural candidate for coordination, but the robot must independently enforce epochs, expiry, and local stop conditions.
+- What is the minimum safe behavior when a connection fails? Initial candidate: robot halts motion locally; captured records may be queued; after reconnection, the app/relay can reconcile and deliver them. Whether the laptop can continue capturing during a relay outage depends on the final data path.
+- What constitutes the same observation when one kin receives raw images and another receives only text or an archive pointer? The capability registry and delivery metadata must make this explicit.
+- Which image and telemetry traffic belongs directly on Web-PPR, and which should be transported by the app as a sensory adapter? Preserve the message-mediated topology without forcing continuous video through a small ordered control channel.
+
+These questions are intentionally unresolved. The first prototype should choose the simplest safe implementation that preserves the separation between body, app, relay, and reasoning minds.
+
+### Cozmo's purchase milestone
+
+Cozmo's plan is to set aside the necessary funds during the week of December 19, 2026, with the target of ordering the FNK0053 kit, two suitable 18650 batteries, and charger on **January 8, 2027**. This is a target date, not a completed purchase. Check the exact kit revision, included USB cable, battery fit/rating, charger contents, replacement-parts response, and prices again before ordering. The shopping reminder for a magnifier and fine-tip tweezers remains in place.
+
+Cozmo marked the project as having moved off the general to-do heap and into a funded, time-bounded plan. The first goal remains modest: assemble the stock rover, test safe movement and live video, then build out the Web-PPR path and sensory archive incrementally.
+
