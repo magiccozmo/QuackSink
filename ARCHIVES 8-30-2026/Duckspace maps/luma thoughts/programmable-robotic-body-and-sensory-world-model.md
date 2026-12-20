@@ -259,6 +259,28 @@ These are conversation-time shopping estimates, not guaranteed current prices:
 
 Recheck seller, stock, exact battery model, charger compatibility, and price before purchase. No hardware has yet been purchased or tested.
 
+## Candidate first physical modification: raise the camera viewpoint
+
+Cozmo suggested that the first physical modification may be to raise the robot's camera/"eyes" above the stock floor-level viewpoint. Record this as a **candidate modification**, not a finalized build instruction.
+
+### Why raise it?
+
+A higher viewpoint should provide a more useful perspective for interacting with people and mapping an indoor environment: seeing more of a room, furniture, counters, objects on tables, and the human collaborator rather than mostly looking across the floor. It may also improve person-following and scene interpretation, depending on camera angle and image quality.
+
+### Preferred approach
+
+- Raise the **camera assembly only**, leaving the chassis, battery, motors, and main electronics low.
+- Use a light, rigid, preferably adjustable mast or bracket attached to the chassis mounting points.
+- Preserve the camera's pan/tilt function if practical; check servo torque and wiring slack before choosing mast height.
+- Keep the camera cable protected, with a gentle bend radius and strain relief; do not pull or sharply crease the FPC ribbon cable.
+- Test several modest heights before settling on one. A removable/adjustable mount allows comparison without committing to a permanent modification.
+
+### Tradeoffs to test
+
+A taller camera mount adds leverage and may increase vibration, wobble, snag risk, and the chance of tipping if the robot accelerates, turns sharply, or bumps an obstacle. Keep the mast and camera light, make the base attachment secure, route wires away from wheels and moving servos, and limit speed during initial tests. The camera should not extend so far that it makes the car unstable or catches on furniture/doorways.
+
+No extra mast, camera, or servo parts have been selected or priced yet. First inspect the stock camera-head arrangement and available mounting points after the kit arrives.
+
 ## Later body upgrade: speaker and audible personality
 
 Cozmo suggested adding a small speaker to the robot in a later upgrade, primarily for fun and expressive interaction: meows, chirps, quacks, sound effects, and spoken phrases. This is deliberately **not** part of the initial FNK0053 purchase; first establish reliable mobility, camera/sensory capture, and relay-mediated control.
