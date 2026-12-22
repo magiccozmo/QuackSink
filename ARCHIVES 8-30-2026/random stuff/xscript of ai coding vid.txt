@@ -1,0 +1,530 @@
+Chapter 1: A quote with a deadline
+0:00
+0 seconds
+"You don't even bother doing coding.
+0:02
+2 seconds
+The AI just creates the binary directly." What do you think?
+0:07
+7 seconds
+Elon Musk said that to everyone at xAI in February, and Reuters reported he gave it a deadline: maybe by the end of this year.
+0:16
+16 seconds
+It's December.
+0:17
+17 seconds
+In another corner of the software world, someone made the opposite bet.
+0:22
+22 seconds
+Jarred Sumner created Bun, a tool that runs JavaScript programs.
+0:27
+27 seconds
+He had an AI rewrite half a million lines of its code. He didn't drop the programming language.
+0:33
+33 seconds
+He picked Rust, one of the strictest languages in everyday use. It took 11 days.
+0:39
+39 seconds
+So if a machine can write anything, why give it a language famous for saying no? Hi, this is Lab Notes.
+0:48
+48 seconds
+To answer that, I'll need a broken elevator, a ship's mast, and one very confident line of code.
+Chapter 2: The middle step
+0:56
+56 seconds
+Right now, almost every program you use took the same road. Someone decided what it should do.
+1:03
+1 minute, 3 seconds
+Someone wrote that down in a programming language, in lines a person can read, like "if the balance is below zero, stop".
+1:11
+1 minute, 11 seconds
+Then another program, called a compiler, turned those lines into machine code: the long string of numbers the chip actually runs.
+1:19
+1 minute, 19 seconds
+Almost nobody ever reads it. Musk wants to skip the middle.
+1:24
+1 minute, 24 seconds
+In the same talk, he called coding an intermediate step that probably won't be needed. His reason was efficiency.
+1:32
+1 minute, 32 seconds
+The AI, he said, can turn out a more efficient binary, the machine code itself, than any compiler.
+1:39
+1 minute, 39 seconds
+A machine can write machine code, and Musk may be right that it'll get good at it.
+1:44
+1 minute, 44 seconds
+The question is what you lose when the middle step goes.
+1:48
+1 minute, 48 seconds
+You don't build a house straight from an idea either.
+1:51
+1 minute, 51 seconds
+In between there's a drawing, and the drawing has notes on it. This wall carries the roof. This pipe carries water.
+1:59
+1 minute, 59 seconds
+An inspector doesn't have to wait for the house to go up.
+2:02
+2 minutes, 2 seconds
+They read the notes and catch the mistakes on paper.
+2:05
+2 minutes, 5 seconds
+Machine code is more like a list of where every brick goes.
+2:09
+2 minutes, 9 seconds
+It's exact, down to the last brick, and you can build from it. But the notes are gone.
+2:15
+2 minutes, 15 seconds
+Looking at the list, nobody can tell which wall is holding up the roof.
+2:20
+2 minutes, 20 seconds
+A programming language is the drawing, and it isn't only there to make writing easier: it keeps the notes that someone checking the work needs.
+2:29
+2 minutes, 29 seconds
+To be fair to machine code, you can still test it.
+2:32
+2 minutes, 32 seconds
+A test only asks whether the house stands up, and you can ask that of any house.
+2:37
+2 minutes, 37 seconds
+What you lose is the kind of check that reads the notes.
+2:41
+2 minutes, 41 seconds
+There are three moments when a mistake can get caught.
+2:44
+2 minutes, 44 seconds
+When the code is checked, before it ever runs. When it's tested. Or when somebody is already using it.
+2:52
+2 minutes, 52 seconds
+For as long as there have been programmers, writing code has been slow and expensive, and we put up with a lot to make it cheaper.
+3:00
+3 minutes
+If a machine now does the writing, what's left to pay for?
+3:04
+3 minutes, 4 seconds
+I think AI takes away the cost of writing.
+3:07
+3 minutes, 7 seconds
+What's left is the cost of being wrong.
+3:11
+3 minutes, 11 seconds
+And if being wrong is what's left, the next question is how early you can catch it.
+Chapter 3: An elevator in Vancouver
+3:18
+3 minutes, 18 seconds
+In 2006, Graydon Hoare was a 29-year-old programmer at Mozilla, living in Vancouver.
+3:24
+3 minutes, 24 seconds
+One day he came home and the elevator in his building was out of order.
+3:29
+3 minutes, 29 seconds
+Its software had crashed, and not for the first time.
+3:32
+3 minutes, 32 seconds
+He lived on the 21st floor, and as MIT Technology Review tells it, he got annoyed on the way up.
+3:39
+3 minutes, 39 seconds
+"It's ridiculous," he thought, "that we computer people couldn't even make an elevator that works without crashing!" We don't know exactly what went wrong in that elevator.
+3:50
+3 minutes, 50 seconds
+But Hoare knew that crashes like it often come from the same place: the way a program uses memory.
+3:56
+3 minutes, 56 seconds
+A program keeps its own record of which pieces of memory it's using and which it has given back.
+4:02
+4 minutes, 2 seconds
+Forget to give one back, and memory slowly fills up.
+4:06
+4 minutes, 6 seconds
+Give one back and keep using it anyway, and you may be writing over something another part of the program now owns.
+4:13
+4 minutes, 13 seconds
+And memory mistakes aren't a small corner of the problem.
+4:17
+4 minutes, 17 seconds
+In 2019, Microsoft counted the security flaws it logs each year.
+4:22
+4 minutes, 22 seconds
+Google's Chrome team counted its serious security bugs.
+4:26
+4 minutes, 26 seconds
+Both landed on the same number: about 7 in 10 were memory mistakes.
+4:31
+4 minutes, 31 seconds
+That kind of mistake comes back later, in Bun's story.
+4:35
+4 minutes, 35 seconds
+So what do you do about a mistake that common?
+Chapter 4: Who pays
+4:39
+4 minutes, 39 seconds
+Languages have been answering that question for half a century, and every answer is a trade.
+4:45
+4 minutes, 45 seconds
+You get something, and somebody pays for it.
+4:48
+4 minutes, 48 seconds
+As we go through them, keep one question in mind: if an AI is doing the writing, which trade would you hand it?
+4:56
+4 minutes, 56 seconds
+C wrote its trade down.
+4:58
+4 minutes, 58 seconds
+The official notes on its 1989 standard describe the spirit of the language: keep it small and simple, make it fast, and,
+5:07
+5 minutes, 7 seconds
+first on the list, trust the programmer.
+5:10
+5 minutes, 10 seconds
+So C gets speed and control, and the person writing it pays for every mistake, and sometimes only finds out when the program crashes.
+5:19
+5 minutes, 19 seconds
+Zig, the language Bun was first written in, makes nearly the same trade.
+5:24
+5 minutes, 24 seconds
+Its manual says the language does no memory management on the programmer's behalf.
+5:29
+5 minutes, 29 seconds
+Zig programmers, it says, must always be able to answer one question: where are the bytes?
+5:35
+5 minutes, 35 seconds
+Zig does add checks C doesn't have, but memory is still the programmer's job. Python goes the other way.
+5:43
+5 minutes, 43 seconds
+It never lets you hand memory back yourself.
+5:46
+5 minutes, 46 seconds
+A cleaner runs alongside your program and tidies up as it goes, and for this kind of mistake that's as safe as it gets.
+5:54
+5 minutes, 54 seconds
+Python gets to be easy to write, and the computer pays, in speed and in memory.
+5:59
+5 minutes, 59 seconds
+The cleaner itself, the thing that keeps Python safe, is written in C.
+6:04
+6 minutes, 4 seconds
+Hoare hoped for a different trade: as MIT Technology Review puts it, a language that would make it possible to write small, fast code without memory bugs.
+6:15
+6 minutes, 15 seconds
+He named the language Rust, after a group of fungi he calls "over-engineered for survival".
+6:21
+6 minutes, 21 seconds
+Rust wrote down the opposite of C's first line.
+6:24
+6 minutes, 24 seconds
+Its own handbook says the compiler plays a gatekeeper role, refusing to compile code with these bugs.
+6:31
+6 minutes, 31 seconds
+In practice, the gate reads the notes on the drawing.
+6:35
+6 minutes, 35 seconds
+The code has to say which part owns each piece of memory, and who's allowed to change it.
+6:40
+6 minutes, 40 seconds
+If the notes don't add up, the compiler refuses to build the program.
+6:45
+6 minutes, 45 seconds
+Rust gets the speed and the safety, and the person writing it pays, every time the gate says no.
+6:51
+6 minutes, 51 seconds
+Put that one mistake, using memory after giving it back, on the timeline from before.
+6:57
+6 minutes, 57 seconds
+In Rust, it's caught at the first dot, before the program even exists. In Python, it can't happen at all.
+7:05
+7 minutes, 5 seconds
+In C, a test might catch it, if someone thought to test that exact path.
+7:10
+7 minutes, 10 seconds
+Or it slips through, and months later it turns up on somebody's machine as a crash nobody can explain.
+7:17
+7 minutes, 17 seconds
+A year after Hoare's climb, a team at Google started Go and looked at the same trades.
+7:23
+7 minutes, 23 seconds
+They wanted, in their words, the efficiency, the safety and the fluidity in a single language. For memory they chose the cleaner.
+7:32
+7 minutes, 32 seconds
+Years later, Go's own FAQ explained why, and named Rust: tools like Rust's, it says, often add programming overhead of their own.
+7:42
+7 minutes, 42 seconds
+And the trade worked.
+7:43
+7 minutes, 43 seconds
+Docker and Kubernetes, two of the best-known tools behind today's cloud, are written in Go. Is the gate's overhead worth it?
+7:52
+7 minutes, 52 seconds
+Where it's been tried at scale, some of it gets paid back.
+7:55
+7 minutes, 55 seconds
+Google spent years writing new Android code in safer languages like Rust, and in 2025, by Google's own numbers,
+8:03
+8 minutes, 3 seconds
+memory bugs fell below 1 in 5 of Android's security bugs for the first time.
+8:08
+8 minutes, 8 seconds
+And compared with C++, medium and large changes written in Rust were rolled back about 4 times less often.
+8:16
+8 minutes, 16 seconds
+Each of these trades is a fair one for some kind of program. But Rust's trade has a price.
+8:22
+8 minutes, 22 seconds
+The compiler refuses, and it refuses a lot.
+8:26
+8 minutes, 26 seconds
+People say Rust programs run smoothly, but getting the memory notes right is hard work.
+8:32
+8 minutes, 32 seconds
+Why would anyone choose a tool whose favourite word is no?
+Chapter 5: Tied to the mast
+8:36
+8 minutes, 36 seconds
+In the Odyssey, Ulysses has to sail past the Sirens, whose song lures sailors to their death.
+8:43
+8 minutes, 43 seconds
+He's been warned about them, and he wants to hear the song anyway.
+8:47
+8 minutes, 47 seconds
+So he tells his crew to tie him to the mast, and gives them one more order: "If I beg and pray you to set me free,
+8:54
+8 minutes, 54 seconds
+then bind me more tightly still." Then he plugs their ears with wax, and they tie him up.
+9:01
+9 minutes, 1 second
+He makes the decision now, for a later version of himself he doesn't trust. A strict compiler is that rope.
+9:08
+9 minutes, 8 seconds
+You tie it while your head is clear, for 3 in the morning, when all you want is for the thing to build.
+9:15
+9 minutes, 15 seconds
+For a person, every no is another round of fixing.
+9:19
+9 minutes, 19 seconds
+But an AI doesn't get tired of hearing no.
+9:22
+9 minutes, 22 seconds
+It reads the error, fixes the line and tries again, as many times as it takes.
+9:28
+9 minutes, 28 seconds
+The repetitive part, the part that made Rust expensive for people, is the part AI is good at.
+9:34
+9 minutes, 34 seconds
+Go never made anyone pay for a gate.
+9:37
+9 minutes, 37 seconds
+There are no memory notes to check: the cleaner handles memory, and the computer pays, in speed, while the program runs.
+9:45
+9 minutes, 45 seconds
+Rust's gate still has to be paid for by someone, and now that someone can be an AI. Sumner explained his choice like this.
+9:54
+9 minutes, 54 seconds
+Bun already ran a tool that hunts for memory mistakes on every change.
+9:59
+9 minutes, 59 seconds
+Its list of recent fixes still had crashes from memory that was given back and then used anyway, and from memory that leaked.
+10:07
+10 minutes, 7 seconds
+In his words, "compiler errors are a better feedback loop than a style guide." A style guide is a list of rules that people have to remember to follow.
+10:16
+10 minutes, 16 seconds
+Cheaper isn't free, though. Rust is known for slow builds.
+10:21
+10 minutes, 21 seconds
+In the Rust project's own survey on compiler speed last year, waiting for a rebuild after a small change was by far the most common complaint.
+10:30
+10 minutes, 30 seconds
+Every no costs computer time and memory too.
+10:34
+10 minutes, 34 seconds
+Bun's rewrite hit about 16,000 compiler errors at once, and 64 AIs worked through them side by side.
+10:42
+10 minutes, 42 seconds
+And an AI can follow an order too literally.
+10:45
+10 minutes, 45 seconds
+At one point, Sumner writes, an AI told to get all the code compiling simply stubbed out the functions that didn't.
+10:53
+10 minutes, 53 seconds
+The compiler was satisfied. Those functions did nothing.
+10:56
+10 minutes, 56 seconds
+So the AI does the rowing, and the rope holds, as long as someone keeps an eye on the rowers. That's what made 11 days possible.
+11:05
+11 minutes, 5 seconds
+Before we look at what the rope can't hold: would you let an AI write your next project in Rust? Tell me in the comments.
+Chapter 6: What the rope can't hold
+11:14
+11 minutes, 14 seconds
+Should everything be Rust, then?
+11:16
+11 minutes, 16 seconds
+On November 18, 2025, a large part of the web started showing the same error page.
+11:24
+11 minutes, 24 seconds
+By Cloudflare's own account, it began with a change to the permissions in one of their databases.
+11:29
+11 minutes, 29 seconds
+A file their servers load every few minutes came out twice its usual size, full of duplicate rows.
+11:36
+11 minutes, 36 seconds
+The code that read it could hold 200 entries at most, and the new file had more.
+11:41
+11 minutes, 41 seconds
+And one line in that code, written in Rust, said in effect: this will never fail.
+11:47
+11 minutes, 47 seconds
+It failed, on machines all over the world, for about 3 hours.
+11:52
+11 minutes, 52 seconds
+The Rust compiler had checked that program for memory mistakes. That wasn't the problem.
+11:58
+11 minutes, 58 seconds
+The code did notice the file was too big, and it reported an error.
+12:02
+12 minutes, 2 seconds
+But nobody had written on the drawing what should happen then.
+12:06
+12 minutes, 6 seconds
+The line that said "this will never fail" turned the error into a crash. Rust allows that line.
+12:12
+12 minutes, 12 seconds
+You're free to untie the rope yourself, as long as you say so in writing.
+12:17
+12 minutes, 17 seconds
+This is where the mast stops working as a picture.
+12:20
+12 minutes, 20 seconds
+The rope was for the Sirens Ulysses knew about.
+12:24
+12 minutes, 24 seconds
+It does nothing for the storm nobody saw coming. And then there's the 11-day rewrite.
+12:29
+12 minutes, 29 seconds
+Sumner writes that the Rust version passed Bun's whole test suite on every platform, and he checked for himself that no test was being skipped.
+12:38
+12 minutes, 38 seconds
+Every line was also read by two other AIs, whose only job was to find what was wrong with it.
+12:43
+12 minutes, 43 seconds
+Half a million lines of Zig went in, and the change that landed added about 1 million lines.
+12:50
+12 minutes, 50 seconds
+About 4 in every 100 lines of the new Rust sit in blocks marked unsafe, where the rope is untied in writing,
+12:57
+12 minutes, 57 seconds
+mostly single lines where the code touches the C and C++ libraries Bun still runs on.
+13:03
+13 minutes, 3 seconds
+The people telling that success story have a stake in it.
+13:07
+13 minutes, 7 seconds
+Anthropic bought Bun in December 2025, Sumner works there, and much of the rewrite was done with a pre-release version of Anthropic's own Claude.
+13:17
+13 minutes, 17 seconds
+Andrew Kelley created Zig, the language Bun was leaving. He asked one question back.
+13:23
+13 minutes, 23 seconds
+That test suite never caught every bug in the Zig code.
+13:27
+13 minutes, 27 seconds
+So why would it be enough for 1 million lines he calls unreviewed?
+13:31
+13 minutes, 31 seconds
+He also disputes how the choice was framed.
+13:34
+13 minutes, 34 seconds
+Sumner himself writes that he doesn't blame Zig, but to Kelley, a language feature against a style guide is a false choice.
+13:42
+13 minutes, 42 seconds
+The main way bugs are eliminated, he writes, is by dedicating engineering resources to it. Sumner kept count.
+13:50
+13 minutes, 50 seconds
+Before release, he lists 19 known things the rewrite broke. All were fixed.
+13:57
+13 minutes, 57 seconds
+Most came from lines that look exactly the same in both languages but do different things. The compiler let all of them through.
+14:05
+14 minutes, 5 seconds
+Writing took 11 days.
+14:08
+14 minutes, 8 seconds
+The official release took much longer: the Rust version came out 99 days after the release before it, the longest gap between two Bun releases since the project began.
+14:18
+14 minutes, 18 seconds
+And even then, the very first patch had to fix things the new release had broken, like the command for deleting a folder, which a popular database library relies on.
+14:28
+14 minutes, 28 seconds
+I'm worried too, and not because the AI writes bad code.
+14:33
+14 minutes, 33 seconds
+Sumner himself says a rewrite like this would have taken a small team a full year, and people get things wrong as well.
+14:40
+14 minutes, 40 seconds
+AI is even good at fixing its own mistakes now, once it knows about them.
+14:45
+14 minutes, 45 seconds
+What worries me is the ones it doesn't know about.
+14:48
+14 minutes, 48 seconds
+I don't think anyone, person or machine, holds 1 million lines in their head at once. The compiler checks memory.
+14:56
+14 minutes, 56 seconds
+The tests check whatever someone thought to test. And the rest?
+15:01
+15 minutes, 1 second
+This time, some of it only turned up after the release, once people were using it. Back to the question from the start.
+Chapter 7: The question to ask
+15:09
+15 minutes, 9 seconds
+If a machine can write anything, why give it a language famous for saying no?
+15:14
+15 minutes, 14 seconds
+Because the no is what you're paying for.
+15:17
+15 minutes, 17 seconds
+When writing code cost a person hours, a strict compiler felt like a tax.
+15:22
+15 minutes, 22 seconds
+When AIs can write over 1,000 lines a minute at their peak, it's the cheapest check you'll ever get.
+15:29
+15 minutes, 29 seconds
+It still isn't the same as knowing, and Bun's 99 days showed the difference.
+15:34
+15 minutes, 34 seconds
+That doesn't make Rust the answer to everything.
+15:37
+15 minutes, 37 seconds
+It's a very good answer to one kind of mistake, in one kind of program.
+15:42
+15 minutes, 42 seconds
+Plenty of software never needed it, and as I said a few episodes ago, nobody has ever complained that their salary was calculated in Python.
+15:51
+15 minutes, 51 seconds
+So before you pick a language, or let an AI pick one for you, try a different question.
+15:57
+15 minutes, 57 seconds
+When this goes wrong, who finds out, and when? The compiler, this afternoon? The tests, tonight?
+16:05
+16 minutes, 5 seconds
+Or a user, standing in front of an elevator that won't move? As for Musk's deadline, it's December.
+16:13
+16 minutes, 13 seconds
+His own company's coding agent, Grok Build, still reads your code and edits your files. Its source is on GitHub. It's written in Rust.
+16:22
+16 minutes, 22 seconds
+The middle step is still here.
+16:24
+16 minutes, 24 seconds
+One day a machine may write without it.
+16:27
+16 minutes, 27 seconds
+For now, it's still where the notes get checked.
+16:30
+16 minutes, 30 seconds
+Thank you for watching all the way to here.
+16:32
+16 minutes, 32 seconds
+If this episode was worth your time, a like or a subscribe is what keeps me going, and what pushes me to make the next ones better and more careful.
+16:41
+16 minutes, 41 seconds
+And if I got something wrong, the comments are the cheapest check I've got.
+Sync to video time
