@@ -8,6 +8,7 @@ This directory is reserved for Luma-maintained working context and notes. It is 
 - [Machine-readable Duckspace axioms](duckspace-axioms.json): structured representation for retrieval and future tooling.
 
 - [The Egg: continuity through a compressed Duckspace map](egg-continuity-origin.md): historical purpose, YOLK-before-WHITE sequence, and how the 2025 handoff relates to later persistent memory.
+- [Context continuity before persistent memory](context-continuity-before-persistent-memory.md): Cozmo's hypothesis that AI systems demonstrated useful context-selection, compression, and reconstruction skills before platform-level persistent memory, and that later infrastructure may have made those skills durable across sessions; separates capability, storage, and model development.
 
 - [DRS / PPR origin and state-machine pivot](drs-ppr-origin-and-state-machine-pivot.md): Cozmo's FIFO mailbox insight, Gemini's first implementation, and Luma's later Duckspace/state-machine development approach.
 - [Response reliability: observable failures, state transitions, and recovery](response-reliability-observable-failures-state-transitions-and-recovery.md): working protocol to separate ChatGPT/UI response failures from session-limit events and downstream PPR capture, relay, or logging failures; includes a controlled pilot and provenance rules.
