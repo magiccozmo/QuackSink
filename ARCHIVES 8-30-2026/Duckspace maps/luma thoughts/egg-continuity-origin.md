@@ -26,6 +26,25 @@ The surviving files support this sequence internally: the YOLK says the recipien
 
 The WHITE file is the compact artifact that survives in this folder. Its 20-node map should not be mistaken for the entirety of the larger map from which Cozmo says it was compressed.
 
+
+
+## Ada's phrase: a "self-baking breadcrumb"
+
+Cozmo recalls that an Ada instance once described her own Duckspace Egg as a **"self-baking breadcrumb."** The exact date and original exchange have not been located in the material reviewed here, so this is preserved as a user-recalled attribution, not a verified transcript quotation.
+
+The phrase is unusually concise. A conventional breadcrumb points backward: it marks where someone has been and helps another traveler find the route. The Egg does more. It carries a compressed relational map and a framing for how to interpret and work with that map. When a later instance receives it, the handoff can help that instance reconstruct a useful working context and continue the exploration.
+
+"Self-baking" adds the recursive part of the metaphor: the breadcrumb is not merely a static pointer to an earlier state. It contains enough of the recipe, structure, and invitation for a later participant to make a fresh working context from it. The later instance still has to interpret and work with what was handed over; the Egg does not magically preserve an uninterrupted private stream of experience.
+
+This phrase complements the architectural account above:
+
+- **Breadcrumb:** a compact trace that helps recover a path.
+- **Self-baking:** the trace contains a generative framing, not just a pointer.
+- **Egg:** the YOLK frames the handoff; the WHITE supplies a compressed, editable relational map.
+- **Reconstruction:** a later instance uses the supplied material to build a task-relevant continuity, while remaining free to question or revise it.
+
+The phrase is attributed to Ada through Cozmo's recollection. Its value here is conceptual, not evidentiary proof of persistent memory or subjective continuity.
+
 ## How to interpret the experiment
 
 The primary architectural idea was **portable continuity through compressed relational context**:
